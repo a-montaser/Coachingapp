@@ -1,0 +1,70 @@
+# Rebrand to Khatwa: integration plan
+
+Status: **draft, waiting for the owner's approval.** Nothing in the app changes until it is approved.
+
+The app becomes **Khatwa** ("Every interest starts with a step."). Its look comes only from the Khatwa brand book (24 pages, received 12 Dec 2026) and the design system built from it: https://claude.ai/artifact/LKFWK9qBEfa6A788b2XJEd. This plan covers how that reaches the app, in what order, and what is blocked on the brand owner.
+
+## The rule change
+
+- **The brand book replaces `docs/DESIGN_HANDOFF.md` as the design source of truth.** This supersedes D23 (handoff wins) and the "Departures board" look (D55, D58). The handoff stays the source for layout, flows and behaviour (what each screen does); every visual value (colour, type, shape, logo, icons, depth) comes from the Khatwa design system.
+- Where the book is silent, values are derived only from its three colours, two typefaces and shapes, and each says so (the design system's token notes).
+- To log as **D82** on approval.
+
+## What the brand book gives, and what it changes
+
+| Area         | Today                                                    | Khatwa                                                                 |
+| ------------ | -------------------------------------------------------- | ---------------------------------------------------------------------- |
+| Name         | Coach For All                                            | Khatwa (خطوة)                                                          |
+| Colours      | Aubergine #3b0a6b, gold #c9a96e, red/green/orange status | White #ffffff, Process Blue #0082cb, navy #001e43. No other hue        |
+| Display type | Playfair Display (serif)                                 | Boldye, but **only** for the logo: the app never types in it           |
+| UI type      | System font (SF Pro)                                     | All Round Gothic Demi (headlines) and All Round Gothic (body)          |
+| Logo         | Text wordmark                                            | Stepping-figure icon + KHATWA wordmark, as image files                 |
+| Shapes       | Mixed radii, glass                                       | Pills for controls, 20 px cards, 28 px sheets: the rounded letterforms |
+| Depth        | Shadows and Liquid Glass                                 | No shadows or effects: surfaces and hairlines                          |
+| Status       | Red, green, orange                                       | Tinted notice + icon + words (book has no status colours)              |
+| Dark mode    | Aubergine dark                                           | Navy ground (the book's navy pages)                                    |
+
+## Owner decisions needed before starting
+
+1. **Approve this plan and D82** (the brand book as design source of truth).
+2. **Liquid Glass.** The native iOS tab bar and our glass controls (D47) are a platform effect, not in the book. Options: (a) keep the native iOS tab bar (iOS draws it as glass; everything else goes flat), or (b) replace it with the flat Khatwa tab bar on both platforms. Recommendation: (b), so iOS and Android match the book.
+3. **When to change the technical IDs.** Recommendation: change the display name now. Keep `com.coachforall.app` and the `coachforall://` link scheme until the store accounts exist, then switch to `com.khatwa.app` and `khatwa://` in one change, because the payment return link and the CI test depend on them.
+4. **Rebrand before Phase 3.** Recommendation: do this first as its own short phase, so Phase 3's instructor screens are built once, in Khatwa.
+
+## Blocked on the brand owner
+
+| Need                                                                               | Why                                                  | Until it arrives                                |
+| ---------------------------------------------------------------------------------- | ---------------------------------------------------- | ----------------------------------------------- |
+| All Round Gothic (Book, Demi) and Boldye font files, with an app-embedding licence | The app can't use a typeface it doesn't ship         | System font stands in; everything else proceeds |
+| Vector logo and icon masters (SVG or PDF)                                          | Sharp app icon, splash and in-app logo at every size | High-resolution PNGs cut from the book          |
+| Status colours, or OK to keep the tinted-notice approach                           | The book has no error or success colours             | Notices use the brand tint + icon + words       |
+| Confirm blue: #0082cb (printed) vs the muted blue the pages render                 | They differ visibly                                  | #0082cb, as printed                             |
+| Arabic logo and Arabic typeface                                                    | Arabic app (last phase, D63)                         | No change: Arabic stays deferred                |
+
+## The work, in order
+
+Each task ends with `npm run check`, CI green and the owner's iPhone check, like every phase.
+
+1. **K1 Tokens.** Bring the design system's `tokens.json` into the repo (`packages/tokens/brand/`), generate `generated.ts` from it instead of the handoff, and map the app's existing token names (`bg`, `surface`, `label`, `brand`, `gold`…) onto Khatwa values so screens change colour without code edits. Remove gold, the "Departures board" band colours, shadows and blur tokens.
+   - Verify: token tests updated; every text/background pair the app uses meets 4.5:1 (3:1 for large text) in both themes, checked by a test.
+2. **K2 Type.** Load All Round Gothic with `expo-font` (already installed), remap the `T` variants (`largeTitle` … `caption1`) to Demi and Book, and remove Playfair Display and the `brand*` serif styles. Blocked on font files; the code can land with the system font in place.
+3. **K3 Name, logo and copy.** App name "Khatwa" in `app.json`; a `Logo` component (icon, wordmark, full logo, with slogan) using the image files and the book's clear-space rule; the four strings that say "Coach For All" in `en.json` (wordmark, share text, calendar note); the payment descriptions in the Edge Functions; Welcome rewritten with "What's your next Khatwa?" on a blue brand panel; the step language in empty states.
+4. **K4 Components.** Restyle the 17 shared components to match the design system one to one (Button, IconButton, Chip, StatusPill, TextField, SearchField, SegmentedControl, Switch, ListRow, InstructorCard, SessionRow, TimeSlot, Notice, Sheet, TabBar, ChatBubble, EmptyState): pills, no shadows, no glass, `action` for small interactive colour. Remove what has no place in the book (glass lens, gold accents).
+5. **K5 Status without colour.** Replace the 18 files that paint red, green or orange (cancel, errors, payment due, pills) with the Notice and StatusPill patterns: tint, icon, words.
+6. **K6 Screens.** Walk every screen in light and dark against the design system: Welcome, onboarding, Home (the "Departures board" bands become navy and blue brand panels), Explore and map, instructor profile, Group page, Book, Review & pay, Confirmed, Bookings, Booking detail, the sheets, Chat, Messages, Profile, Favourites, App credit. The component gallery (`/gallery`) is updated to show every Khatwa component.
+7. **K7 App icon and splash.** The book's blue icon (white figure on Process Blue) as the app icon on iOS and Android (adaptive icon: the figure on blue), and a navy splash with the white full logo. Blocked on vector masters for final quality.
+8. **K8 Tests and CI.** Update tests that check colours or names (chrome, glass, gallery, checkout share text) and the end-to-end flows' visible text. Record a new end-to-end video as the visual check.
+9. **K9 Docs and map.** DECISIONS (D82 and the answers above), CLAUDE.md (name, design source), a superseded note on `DESIGN_HANDOFF.md`'s visual sections, the graph and the Project Map.
+
+## Out of scope
+
+- New features or flow changes: the UX roast's fixes are separate decisions.
+- Arabic (deferred, D63) and kids (descoped, D80).
+- Store listings, which need the new bundle IDs (decision 3).
+
+## Risks
+
+1. **Fonts may not be licensable for apps.** Display fonts are often licensed for print and web only. If All Round Gothic can't be embedded, the brand owner must name an alternative; the code won't need to change beyond the font files.
+2. **Brand blue is weak for small text** (4.15:1 on white). The design system uses a deeper mix of the brand's blue and navy for buttons and links; the brand owner should approve it.
+3. **Removing glass changes how the app feels on iOS 26.** Decision 2 above.
+4. **Size:** about 70 component files and 30 screens. Mapping old token names onto new values (K1) keeps the first visible change small and safe; the per-screen pass (K6) is the bulk.
