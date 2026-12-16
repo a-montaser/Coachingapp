@@ -151,7 +151,7 @@ export const component = {
     holdMs: 450,
     fadeMs: 350,
   },
-  welcome: { heroHeight: 560, logoHeight: 150 }, // §7.1; logo with slogan on the brand panel (D82)
+  welcome: { logoHeight: 150 }, // §7.1; logo with slogan on the brand panel (D82)
   homeWordmarkHeight: 18, // §7.4: the KHATWA wordmark image on the band (D82)
   homeBand: { overlap: 28, bounce: 600 }, // owner revision D55: next-session card overlap; pull-down cover
   emptyState: { iconTile: 56, iconSize: 26 /* provisional */ }, // §5

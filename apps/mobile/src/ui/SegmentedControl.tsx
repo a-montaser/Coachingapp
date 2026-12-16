@@ -21,7 +21,7 @@ const seg = component.segmented;
  * springs onto the segment it is let go on.
  */
 export function SegmentedControl({ segments, selectedIndex, onChange, accessibilityLabel }: Props) {
-  const { c, shadow, scheme } = useTheme();
+  const { c } = useTheme();
   const lens = useGlassLens({
     count: segments.length,
     index: selectedIndex,
@@ -42,9 +42,8 @@ export function SegmentedControl({ segments, selectedIndex, onChange, accessibil
             radius={radius.pill}
             top={seg.padding}
             bottom={seg.padding}
-            // Dark: surface sits too close to the track; iOS lifts the thumb with a lighter fill.
-            fill={scheme === 'dark' ? c.glassSelected : c.surface}
-            shadow={shadow.thumb}
+            // Khatwa (D82): the chosen segment is solid brand, like chosen chips; light grey was hard to see.
+            fill={c.brand}
           />
           {segments.map((label, i) => {
             const selected = i === selectedIndex;
@@ -62,7 +61,7 @@ export function SegmentedControl({ segments, selectedIndex, onChange, accessibil
                   fit={1}
                   variant="subheadline"
                   weight={seg.weight}
-                  color={selected ? c.label : c.glassLabel}
+                  color={selected ? c.onBrand : c.label2}
                   numberOfLines={1}
                 >
                   {label}

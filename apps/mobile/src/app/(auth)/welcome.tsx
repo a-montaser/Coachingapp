@@ -16,7 +16,7 @@ export default function Welcome() {
   const w = component.welcome;
   return (
     <View style={[styles.screen, { backgroundColor: c.surface }]}>
-      <View style={[styles.hero, { height: w.heroHeight, backgroundColor: c.brand }]}>
+      <View style={[styles.hero, { backgroundColor: c.brand }]}>
         <Logo kind="logoSlogan" color={c.onBrand} height={w.logoHeight} label={t('brand.logo')} />
       </View>
       <View style={[styles.top, { top: insets.top + space.space2 }]}>
@@ -46,7 +46,8 @@ export default function Welcome() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
-  hero: { alignItems: 'center', justifyContent: 'center' },
+  // The brand panel takes whatever the text leaves, so small screens keep the headline on white (CI, 16 Dec).
+  hero: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   top: {
     position: 'absolute',
     start: layout.sideMargin,
@@ -56,7 +57,6 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-end',
   },
   panel: {
-    flex: 1,
     marginTop: -radius.lg,
     borderTopStartRadius: radius.lg,
     borderTopEndRadius: radius.lg,
