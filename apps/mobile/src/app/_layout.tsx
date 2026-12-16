@@ -5,7 +5,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect, useState } from 'react';
 import { LogBox, StyleSheet } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
-import { type as typeScale } from '@cfa/tokens';
+import { font } from '@cfa/tokens';
 import { useProfile, useSession } from '@/data/auth';
 import { useApplyDraftAfterSignUp } from '@/data/onboarding';
 import { queryClient } from '@/data/queryClient';
@@ -14,6 +14,15 @@ import { useSettings } from '@/theme/settings';
 import { useApplyThemeOverride, useTheme } from '@/theme/useTheme';
 import { useSheetOptions } from '@/ui/Sheet';
 import { Toast, useToast } from '@/ui/Toast';
+
+// Khatwa's All Round Gothic (D82). The trial files are git-ignored: without them (CI) Metro returns an
+// empty module and the app keeps the system font (metro.config.js); T falls back when a face isn't loaded.
+const BRAND_FONTS = Object.fromEntries(
+  [
+    [font.book, require('../../assets/fonts/AllRoundGothic-Book.otf')],
+    [font.demi, require('../../assets/fonts/AllRoundGothic-Demi.otf')],
+  ].filter(([, file]) => typeof file === 'number'),
+) as Record<string, number>;
 
 // CI end-to-end runs (T20): dev warning boxes must not cover the buttons Maestro taps.
 if (process.env.EXPO_PUBLIC_E2E === '1') LogBox.ignoreAllLogs();
@@ -87,10 +96,8 @@ export default function RootLayout() {
   // Wait for saved theme/language/category so the first frame is already right (R3.2).
   const [hydrated, setHydrated] = useState(useSettings.persist.hasHydrated());
   useEffect(() => useSettings.persist.onFinishHydration(() => setHydrated(true)), []);
-  const [fontsLoaded] = useFonts({
-    [typeScale.brandHero.fontFamily]: require('../../assets/fonts/PlayfairDisplay-SemiBold.ttf'),
-  });
-  if (!fontsLoaded || !hydrated) return null;
+  const [fontsLoaded, fontError] = useFonts(BRAND_FONTS);
+  if ((!fontsLoaded && !fontError) || !hydrated) return null;
   return (
     <QueryClientProvider client={queryClient}>
       <GestureHandlerRootView style={[styles.root, { direction }]}>

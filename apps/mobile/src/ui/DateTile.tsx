@@ -12,20 +12,20 @@ export function DateTile({ date, past = false }: { date: Date; past?: boolean })
   const { c } = useTheme();
   const lang = useLang();
   const fg = past ? c.label2 : c.brandText;
-  const caps = { fontSize: d.capsSize, fontWeight: d.capsWeight } as const;
+  const caps = { fontSize: d.capsSize } as const;
   return (
     <View
       accessible
       accessibilityLabel={formatFullDate(date, lang)}
       style={[styles.tile, { backgroundColor: past ? c.surface2 : c.brandTint }]}
     >
-      <T fit={1} variant="caption1" color={fg} style={caps}>
+      <T fit={1} variant="caption1" color={fg} weight={d.capsWeight} style={caps}>
         {formatWeekday(date, lang).toUpperCase()}
       </T>
-      <T fit={1} variant="title2" color={fg} style={{ fontSize: d.daySize, fontWeight: d.dayWeight }}>
+      <T fit={1} variant="title2" color={fg} weight={d.dayWeight} style={{ fontSize: d.daySize }}>
         {formatDayOfMonth(date, lang)}
       </T>
-      <T fit={1} variant="caption1" color={fg} style={caps}>
+      <T fit={1} variant="caption1" color={fg} weight={d.capsWeight} style={caps}>
         {formatMonth(date, lang).toUpperCase()}
       </T>
     </View>

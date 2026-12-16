@@ -1,5 +1,4 @@
 import { act, fireEvent, render, renderHook, screen } from '@testing-library/react-native';
-import { isLiquidGlassAvailable } from 'expo-glass-effect';
 import { AccessibilityInfo } from 'react-native';
 import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 import { light, motion } from '@cfa/tokens';
@@ -11,12 +10,6 @@ import { NavigationBar } from './NavigationBar';
 import { useSheetOptions } from './Sheet';
 import { TabBar, useMinimiseOnScroll, useTabBarBottom } from './TabBar';
 import { Toast } from './Toast';
-
-jest.mock('expo-glass-effect', () => ({
-  ...jest.requireActual('expo-glass-effect'),
-  isLiquidGlassAvailable: jest.fn(() => true),
-  isGlassEffectAPIAvailable: jest.fn(() => true),
-}));
 
 beforeEach(() =>
   useSettings.setState({
@@ -60,9 +53,9 @@ test('TabBar: five tabs, active one selected, unread count in the Messages label
   expect(screen.getByRole('tab', { name: 'Home' })).toBeSelected();
   await fireEvent.press(screen.getByRole('tab', { name: 'Messages, 3 unread' }));
   expect(onSelect).toHaveBeenCalledWith('messages');
-  // Glass carries no colour: the badge is glass-label on bg, not danger (§4.2, DS .glass .badge).
+  // Khatwa (D82): attention is brand blue, never red.
   expect(screen.getByText('3', { includeHiddenElements: true }).parent).toHaveStyle({
-    backgroundColor: light.glassLabel,
+    backgroundColor: light.brand,
   });
 });
 
@@ -120,15 +113,10 @@ test('BottomActionBar puts caption and price on glass labels next to the action'
   expect(screen.getByRole('button', { name: 'Reserve' })).toBeOnTheScreen();
 });
 
-test('sheet content: transparent over native glass, solid glass-frosted otherwise', async () => {
-  const native = await renderHook(() => useSheetOptions());
-  expect(native.result.current.presentation).toBe('formSheet');
-  expect(native.result.current.contentStyle.backgroundColor).toBe('transparent');
-
-  jest.mocked(isLiquidGlassAvailable).mockReturnValue(false);
-  const fallback = await renderHook(() => useSheetOptions());
-  expect(fallback.result.current.contentStyle.backgroundColor).toBe(light.glassFrosted);
-  jest.mocked(isLiquidGlassAvailable).mockReturnValue(true);
+test('sheet content is solid glass-frosted, flat on every platform (D82)', async () => {
+  const sheet = await renderHook(() => useSheetOptions());
+  expect(sheet.result.current.presentation).toBe('formSheet');
+  expect(sheet.result.current.contentStyle.backgroundColor).toBe(light.glassFrosted);
 });
 
 test('Text inside Toast stays visible under Reduce Motion (no animation, content always shown)', async () => {

@@ -1,20 +1,18 @@
-// Reads docs/DESIGN_HANDOFF.md §3 tables and writes src/generated.ts.
+// Reads docs/BRAND.md §3 tables (Khatwa, D82) and writes src/generated.ts.
 // Usage: node scripts/generate.ts [--check]
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { font } from '../src/manual.ts';
 
 const root = join(import.meta.dirname, '..');
-const handoffPath = join(root, '../../docs/DESIGN_HANDOFF.md');
+const brandPath = join(root, '../../docs/BRAND.md');
 const outPath = join(root, 'src/generated.ts');
-
-// Name the bundled Playfair Display 600 font is registered under (see apps/mobile font loading).
-export const PLAYFAIR = 'PlayfairDisplay-SemiBold';
 
 type Rows = string[][];
 
 function section(md: string, heading: string): string {
   const start = md.indexOf(`\n${heading}`);
-  if (start < 0) throw new Error(`Handoff is missing "${heading}"`);
+  if (start < 0) throw new Error(`Brand file is missing "${heading}"`);
   const rest = md.slice(start + heading.length + 1);
   const end = rest.search(/\n#{2,3} /);
   return end < 0 ? rest : rest.slice(0, end);
@@ -106,7 +104,7 @@ export function build(md: string) {
 
   const type: Record<string, Record<string, string | number>> = {};
   for (const [name, sizeLine, weight] of tableRows(section(md, '### 3.3 Type scale'))) {
-    const sl = /^(Playfair )?(\d+) \/ (\d+)$/.exec(sizeLine!);
+    const sl = /^(?:(Demi|Book) )?(\d+) \/ (\d+)$/.exec(sizeLine!);
     if (!sl) throw new Error(`Unparsed size/line "${sizeLine}"`);
     const style: Record<string, string | number> = {
       fontSize: Number(sl[2]),
@@ -115,7 +113,7 @@ export function build(md: string) {
     };
     const tracking = /tracking ([+-][\d.]+)/.exec(weight!);
     if (tracking) style.letterSpacing = Number(tracking[1]);
-    if (sl[1]) style.fontFamily = PLAYFAIR;
+    if (sl[1]) style.fontFamily = sl[1] === 'Demi' ? font.demi : font.book;
     type[name!] = style;
   }
 
@@ -127,7 +125,7 @@ export function render(md: string): string {
   const out = (name: string, v: unknown) =>
     `export const ${name} = ${JSON.stringify(v, null, 2)} as const;\n`;
   return (
-    '// GENERATED from docs/DESIGN_HANDOFF.md §3 by scripts/generate.ts. Do not edit; run `npm run tokens`.\n\n' +
+    '// GENERATED from docs/BRAND.md §3 by scripts/generate.ts. Do not edit; run `npm run tokens`.\n\n' +
     out('light', t.light) +
     out('dark', t.dark) +
     out('shadow', t.shadow) +
@@ -140,7 +138,7 @@ export function render(md: string): string {
 }
 
 if (import.meta.main) {
-  const next = render(readFileSync(handoffPath, 'utf8'));
+  const next = render(readFileSync(brandPath, 'utf8'));
   if (process.argv.includes('--check')) {
     if (readFileSync(outPath, 'utf8') !== next) {
       console.error('packages/tokens/src/generated.ts is stale. Run `npm run tokens`.');

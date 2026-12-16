@@ -2,7 +2,7 @@ import { StyleSheet, TextInput, View } from 'react-native';
 import { component, radius, space, type as scale } from '@cfa/tokens';
 import { useTheme } from '@/theme/useTheme';
 import { Glass } from './Glass';
-import { T } from './T';
+import { face, T } from './T';
 import { IconButton } from './IconButton';
 
 type Props = {
@@ -38,7 +38,7 @@ export function Composer({ value, onChangeText, onSend, placeholder, sendLabel, 
           testID="composer-input"
           multiline
           maxLength={maxLength}
-          style={[styles.input, scale.body, { color: c.glassLabel }]}
+          style={[styles.input, scale.body, face('body'), { color: c.glassLabel }]}
         />
       </Glass>
       <IconButton

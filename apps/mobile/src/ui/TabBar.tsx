@@ -18,7 +18,7 @@ import { useLang } from '@/i18n';
 import { formatNumber } from '@/i18n/format';
 import { useA11y } from '@/theme/useA11y';
 import { useTheme } from '@/theme/useTheme';
-import { Glass, GlassGroup, glassMode, liquidAvailable } from './Glass';
+import { Glass } from './Glass';
 import { GlassLens, useGlassLens } from './GlassLens';
 import { T } from './T';
 import { TAB_ICON } from './tabIcons';
@@ -96,7 +96,7 @@ export function useTabBarBottom() {
   return indicatorTop + tb.aboveHomeIndicator;
 }
 
-/** §4.4 floating glass tab bar (prototype "Shared · Floating glass tab bar"), on iOS and Android (D43). */
+/** §4.4 floating tab bar, flat (D82) (prototype "Shared · Floating glass tab bar"), on iOS and Android (D43). */
 export function TabBar({
   active,
   onSelect,
@@ -110,8 +110,6 @@ export function TabBar({
   const { reduceMotion } = useA11y();
   const lang = useLang();
   const bottom = useTabBarBottom();
-  const { reduceTransparency } = useA11y();
-  const liquid = glassMode(Platform.OS, liquidAvailable(), reduceTransparency) === 'liquid';
   // The iOS 26 lens under the finger (D49): swells, follows a drag, springs onto the tab let go on.
   const lens = useGlassLens({
     count: tabs.length,
@@ -130,17 +128,22 @@ export function TabBar({
   const content = (tab: TabKey, selected: boolean) => (
     <View style={styles.tabInner}>
       <View>
-        <TabIcon tab={tab} color={c.glassLabel} />
+        <TabIcon tab={tab} color={selected ? c.brandText : c.label2} />
         {tab === 'messages' && unreadMessages > 0 && (
-          // Glass carries no colour: the badge on glass is glass-label, not danger (§4.2, DS .glass .badge).
-          <View style={[styles.badge, { backgroundColor: c.glassLabel }]}>
-            <T variant="caption1" weight="700" color={c.bg}>
+          // Khatwa (D82): one blue for everything that asks for attention, never red.
+          <View style={[styles.badge, { backgroundColor: c.brand }]}>
+            <T variant="caption1" weight="700" color={c.onBrand}>
               {formatNumber(unreadMessages, lang)}
             </T>
           </View>
         )}
       </View>
-      <T variant="caption1" weight={selected ? '700' : tb.labelWeight} color={c.glassLabel} fit={1}>
+      <T
+        variant="caption1"
+        weight={selected ? '700' : tb.labelWeight}
+        color={selected ? c.brandText : c.label2}
+        fit={1}
+      >
         {t(`tabs.${tab}`)}
       </T>
     </View>
@@ -151,18 +154,18 @@ export function TabBar({
     return (
       <Animated.View key="min" entering={pop} style={[styles.wrap, { bottom }, styles.minRow]}>
         <Pressable accessibilityRole="button" accessibilityLabel={label(active)} onPress={onRestore}>
-          <Glass radius={radius.pill} interactive>
+          <Glass radius={radius.pill}>
             <View style={[styles.minTab, { backgroundColor: c.glassSelected }]}>
-              <TabIcon tab={active} color={c.glassLabel} />
-              <T variant="subheadline" weight="600" color={c.glassLabel} fit={1}>
+              <TabIcon tab={active} color={c.brandText} />
+              <T variant="subheadline" weight="600" color={c.brandText} fit={1}>
                 {t(`tabs.${active}`)}
               </T>
             </View>
           </Glass>
         </Pressable>
         <Pressable accessibilityRole="button" accessibilityLabel={label(jump)} onPress={() => onSelect(jump)}>
-          <Glass radius={radius.pill} interactive style={styles.round}>
-            <TabIcon tab={jump} color={c.glassLabel} />
+          <Glass radius={radius.pill} style={styles.round}>
+            <TabIcon tab={jump} color={c.label2} />
           </Glass>
         </Pressable>
       </Animated.View>
@@ -173,38 +176,35 @@ export function TabBar({
     <Animated.View key="full" entering={pop} style={[styles.wrap, { bottom }]}>
       {/* iOS 26: a still glass bar; the selection is its own interactive glass lens that blends with
           the bar (GlassEffectContainer) and slides between tabs. */}
-      <GlassGroup spacing={tb.padding * 2}>
-        <Glass radius={radius.pill}>
-          <GestureDetector gesture={lens.gesture}>
-            <View testID="tab-bar" accessibilityRole="tablist" style={styles.bar} onLayout={lens.onLayout}>
-              <GlassLens
-                lens={lens}
-                radius={radius.pill}
-                top={tb.padding}
-                bottom={tb.padding}
-                liquid={liquid}
-                fill={liquid ? undefined : c.glassSelected}
-              />
-              {tabs.map((tab) => {
-                const selected = tab === active;
-                return (
-                  // Touch is the lens's gesture; the Pressable keeps VoiceOver and Switch Control activation.
-                  <Pressable
-                    key={tab}
-                    accessibilityRole="tab"
-                    accessibilityLabel={label(tab)}
-                    accessibilityState={{ selected }}
-                    onPress={() => onSelect(tab)}
-                    style={styles.tab}
-                  >
-                    {content(tab, selected)}
-                  </Pressable>
-                );
-              })}
-            </View>
-          </GestureDetector>
-        </Glass>
-      </GlassGroup>
+      <Glass radius={radius.pill}>
+        <GestureDetector gesture={lens.gesture}>
+          <View testID="tab-bar" accessibilityRole="tablist" style={styles.bar} onLayout={lens.onLayout}>
+            <GlassLens
+              lens={lens}
+              radius={radius.pill}
+              top={tb.padding}
+              bottom={tb.padding}
+              fill={c.glassSelected}
+            />
+            {tabs.map((tab) => {
+              const selected = tab === active;
+              return (
+                // Touch is the lens's gesture; the Pressable keeps VoiceOver and Switch Control activation.
+                <Pressable
+                  key={tab}
+                  accessibilityRole="tab"
+                  accessibilityLabel={label(tab)}
+                  accessibilityState={{ selected }}
+                  onPress={() => onSelect(tab)}
+                  style={styles.tab}
+                >
+                  {content(tab, selected)}
+                </Pressable>
+              );
+            })}
+          </View>
+        </GestureDetector>
+      </Glass>
     </Animated.View>
   );
 }

@@ -2,7 +2,7 @@ import type { ComponentProps } from 'react';
 import { StyleSheet, TextInput, View } from 'react-native';
 import { component, radius, space, type as scale } from '@cfa/tokens';
 import { useTheme } from '@/theme/useTheme';
-import { T } from './T';
+import { face, T } from './T';
 
 type Props = Omit<ComponentProps<typeof TextInput>, 'style'> & {
   /** Shown above the field and read as its name; omit for a placeholder-only field (Book's note). */
@@ -31,6 +31,7 @@ export function TextField({ label, error, multiline, placeholder, ...input }: Pr
         style={[
           styles.input,
           scale.body,
+          face('body'),
           multiline && styles.multi,
           { backgroundColor: c.surface, color: c.label },
           error ? { borderWidth: component.otp.ring, borderColor: c.danger } : null,

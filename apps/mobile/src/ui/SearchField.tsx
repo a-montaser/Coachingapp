@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, TextInput, View } from 'react-native';
+import { face } from './T';
 import { component, radius, space, type as scale } from '@cfa/tokens';
 import { useTheme } from '@/theme/useTheme';
 import { Glass } from './Glass';
@@ -35,7 +36,7 @@ export function SearchField({ value, onChangeText, placeholder, onFocus, autoFoc
         placeholderTextColor={c.label2}
         accessibilityLabel={placeholder}
         returnKeyType="search"
-        style={[styles.input, scale.body, { color: ink }]}
+        style={[styles.input, scale.body, face('body'), { color: ink }]}
       />
       {value.length > 0 && (
         <IconButton

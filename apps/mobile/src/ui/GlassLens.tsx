@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { StyleSheet, type LayoutChangeEvent } from 'react-native';
+import { StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 import { Gesture } from 'react-native-gesture-handler';
 import Animated, {
   useAnimatedStyle,
@@ -11,7 +11,6 @@ import { scheduleOnRN } from 'react-native-worklets';
 import { motion } from '@cfa/tokens';
 import { useIsRTL } from '@/i18n';
 import { useA11y } from '@/theme/useA11y';
-import { Glass } from './Glass';
 
 type Lens = {
   /** Put on the track (a GestureDetector's child) to learn its width. */
@@ -116,17 +115,12 @@ export function useGlassLens({
   };
 }
 
-/**
- * The lens itself, drawn under the labels. On native Liquid Glass it is interactive glass; `fill` (a
- * resting thumb, e.g. the segmented control's surface) fades while touched so the glass shows through.
- * Without native glass the fill stays.
- */
+/** The lens itself, drawn under the labels: a flat `fill` thumb (D82). */
 export function GlassLens({
   lens,
   radius,
   top,
   bottom,
-  liquid,
   fill,
   shadow,
 }: {
@@ -134,8 +128,7 @@ export function GlassLens({
   radius: number;
   top: number;
   bottom: number;
-  liquid: boolean;
-  fill?: string;
+  fill: string;
   shadow?: string;
 }) {
   const { pos, goal, pressed, width } = lens;
@@ -150,21 +143,12 @@ export function GlassLens({
       ],
     };
   });
-  // Opacity on a plain View only: fading a parent of native glass breaks it (D20).
-  const rest = useAnimatedStyle(() => ({ opacity: liquid ? 1 - pressed.get() : 1 }));
   if (width === 0) return null;
   return (
     <Animated.View pointerEvents="none" style={[styles.lens, { top, bottom, width }, move]}>
-      {liquid && <Glass radius={radius} interactive style={styles.fill} />}
-      {fill && (
-        <Animated.View
-          style={[
-            StyleSheet.absoluteFill,
-            { borderRadius: radius, backgroundColor: fill, boxShadow: shadow },
-            rest,
-          ]}
-        />
-      )}
+      <View
+        style={[StyleSheet.absoluteFill, { borderRadius: radius, backgroundColor: fill, boxShadow: shadow }]}
+      />
     </Animated.View>
   );
 }
@@ -172,5 +156,4 @@ export function GlassLens({
 const styles = StyleSheet.create({
   // A physical left edge: the slot already accounts for right-to-left.
   lens: { position: 'absolute', left: 0 },
-  fill: { flex: 1 },
 });

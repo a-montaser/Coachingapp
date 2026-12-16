@@ -24,3 +24,7 @@ supabase/.temp/
 # Impeccable session files (choice pages, sketches); surfaces/ and config stay tracked
 apps/mobile/.impeccable/mocks/
 apps/mobile/.impeccable/questions/
+
+# The owner's brand files hold trial fonts that must not reach the public repo (D82).
+Branding files/
+drive-download-*.zip

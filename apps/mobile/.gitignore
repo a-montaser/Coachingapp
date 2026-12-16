@@ -39,3 +39,6 @@ yarn-error.*
 # generated native folders
 /ios
 /android
+
+# Khatwa trial fonts: not licensed for redistribution and this repo is public (D82)
+assets/fonts/AllRoundGothic-*.otf

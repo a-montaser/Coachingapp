@@ -54,9 +54,7 @@ export function CategoryButton({
       {onBand ? (
         <View style={{ borderRadius: radius.pill, backgroundColor: c.bandControl }}>{inner}</View>
       ) : (
-        <Glass radius={radius.pill} interactive>
-          {inner}
-        </Glass>
+        <Glass radius={radius.pill}>{inner}</Glass>
       )}
     </Pressable>
   );

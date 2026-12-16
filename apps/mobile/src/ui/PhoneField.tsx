@@ -3,7 +3,7 @@ import { StyleSheet, TextInput, View } from 'react-native';
 import { component, radius, space, type as scale } from '@cfa/tokens';
 import { formatEgMobile } from '@/data/auth';
 import { useTheme } from '@/theme/useTheme';
-import { T } from './T';
+import { face, T } from './T';
 
 type Props = { digits: string; onChangeDigits: (digits: string) => void; error?: string | null };
 
@@ -35,7 +35,7 @@ export function PhoneField({ digits, onChangeDigits, error }: Props) {
           accessibilityLabel={t('auth.phoneLabel')}
           accessibilityHint={error ?? undefined}
           autoFocus
-          style={[styles.input, scale.title3, { color: c.label }]}
+          style={[styles.input, scale.title3, face('title3'), { color: c.label }]}
         />
       </View>
       {error && (

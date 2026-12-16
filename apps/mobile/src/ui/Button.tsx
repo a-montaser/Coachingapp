@@ -1,8 +1,7 @@
-import { ActivityIndicator, Platform, Pressable, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
 import { component, radius, space, touch } from '@cfa/tokens';
-import { useA11y } from '@/theme/useA11y';
 import { useTheme } from '@/theme/useTheme';
-import { Glass, glassMode, liquidAvailable } from './Glass';
+import { Glass } from './Glass';
 import { T } from './T';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'plain' | 'destructive' | 'destructiveFilled';
@@ -45,17 +44,11 @@ export function Button({
   const inactive = disabled || busy;
   // Owner revision (D55): solid, clearly different kinds of button; glass only over photos and heroes.
   const glass = !disabled && overMedia && (variant === 'primary' || variant === 'secondary');
-  const { reduceTransparency } = useA11y();
-  // Over media the label goes light only while the glass is see-through; the solid frosted fallback
-  // (Reduce Transparency, Android) keeps the normal glass label.
-  const seeThrough = glassMode(Platform.OS, liquidAvailable(), reduceTransparency) !== 'frosted';
 
   const color = disabled
     ? c.label3
     : glass
-      ? seeThrough
-        ? c.onBrand
-        : c.glassLabel
+      ? c.glassLabel
       : variant === 'primary'
         ? c.onBrand
         : variant === 'secondary' || variant === 'plain'
@@ -105,12 +98,7 @@ export function Button({
       ]}
     >
       {glass ? (
-        <Glass
-          radius={radius.pill}
-          prominent={variant === 'primary'}
-          variant={overMedia ? 'clear' : 'regular'}
-          interactive
-        >
+        <Glass radius={radius.pill} prominent={variant === 'primary'}>
           {content}
         </Glass>
       ) : (
@@ -140,6 +128,5 @@ const styles = StyleSheet.create({
   content: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: space.space2 },
   label: { textAlign: 'center' },
   reason: { textAlign: 'center', marginTop: b.reasonGap },
-  // Never dim glass itself (expo-glass-effect: opacity < 1 breaks the material); plain fills only.
   pressed: { opacity: 0.85, transform: [{ scale: 0.97 }] },
 });

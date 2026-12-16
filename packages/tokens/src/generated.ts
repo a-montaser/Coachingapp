@@ -1,97 +1,97 @@
-// GENERATED from docs/DESIGN_HANDOFF.md §3 by scripts/generate.ts. Do not edit; run `npm run tokens`.
+// GENERATED from docs/BRAND.md §3 by scripts/generate.ts. Do not edit; run `npm run tokens`.
 
 export const light = {
   "bg": "#ffffff",
-  "surface": "#faf9fc",
-  "surface2": "#f1eaf8",
-  "label": "#14101c",
-  "label2": "#6e6878",
-  "label3": "#b9b2c2",
-  "separator": "#ece8f1",
-  "brand": "#3b0a6b",
-  "brandText": "#3b0a6b",
-  "brandTint": "#f1eaf8",
+  "surface": "#f5f6f7",
+  "surface2": "#e6f2fa",
+  "label": "#001e43",
+  "label2": "#4d627b",
+  "label3": "#8c9aaa",
+  "separator": "#e0e4e8",
+  "brand": "#0064a2",
+  "brandText": "#0064a2",
+  "brandTint": "#e6f2fa",
   "onBrand": "#ffffff",
-  "band": "#3b0a6b",
+  "band": "#001e43",
   "bandLabel": "#ffffff",
-  "bandLabel2": "#d9c9ec",
+  "bandLabel2": "#b8c0ca",
   "bandControl": "rgba(255,255,255,0.16)",
-  "board": "#24083f",
+  "board": "#001e43",
   "boardLine": "rgba(255,255,255,0.08)",
-  "gold": "#c9a96e",
-  "goldInk": "#7a5a1e",
-  "goldTint": "#f7efdf",
-  "success": "#248a3d",
-  "successTint": "#e3f4e7",
-  "warning": "#c93400",
-  "warningTint": "#fff0e0",
-  "danger": "#d70015",
-  "glassFill": "rgba(255,255,255,0.10)",
-  "glassClear": "rgba(255,255,255,0.06)",
-  "glassTint": "rgba(255,255,255,0.10)",
-  "glassLabel": "#000000",
-  "glassTintLabel": "#000000",
-  "glassStroke": "rgba(255,255,255,0.90)",
-  "glassHighlight": "rgba(255,255,255,0.95)",
-  "glassSelected": "rgba(255,255,255,0.55)",
-  "glassFrosted": "#f7f5fa",
-  "scrim": "rgba(0,0,0,0.28)"
+  "gold": "#0082cb",
+  "goldInk": "#0064a2",
+  "goldTint": "#e6f2fa",
+  "success": "#0064a2",
+  "successTint": "#e6f2fa",
+  "warning": "#001e43",
+  "warningTint": "#e6f2fa",
+  "danger": "#001e43",
+  "glassFill": "#ffffff",
+  "glassClear": "#ffffff",
+  "glassTint": "#ffffff",
+  "glassLabel": "#001e43",
+  "glassTintLabel": "#001e43",
+  "glassStroke": "#e0e4e8",
+  "glassHighlight": "rgba(255,255,255,0)",
+  "glassSelected": "#e6f2fa",
+  "glassFrosted": "#ffffff",
+  "scrim": "rgba(0,30,67,0.32)"
 } as const;
 export const dark = {
-  "bg": "#0f0a16",
-  "surface": "#1a1324",
-  "surface2": "#261b33",
-  "label": "#f5f1fa",
-  "label2": "#aba3b8",
-  "label3": "#6b6276",
-  "separator": "rgba(255,255,255,0.10)",
-  "brand": "#7a3fc4",
-  "brandText": "#c9a8f0",
-  "brandTint": "#2a1745",
-  "onBrand": "#ffffff",
-  "band": "#24083f",
+  "bg": "#001e43",
+  "surface": "#0f2c4e",
+  "surface2": "#00325e",
+  "label": "#ffffff",
+  "label2": "#b8c0ca",
+  "label3": "#66788e",
+  "separator": "#294261",
+  "brand": "#59aedd",
+  "brandText": "#59aedd",
+  "brandTint": "#00325e",
+  "onBrand": "#001e43",
+  "band": "#0f2c4e",
   "bandLabel": "#ffffff",
-  "bandLabel2": "#cdb9e6",
+  "bandLabel2": "#b8c0ca",
   "bandControl": "rgba(255,255,255,0.12)",
-  "board": "#24083f",
+  "board": "#0f2c4e",
   "boardLine": "rgba(255,255,255,0.10)",
-  "gold": "#d4b47a",
-  "goldInk": "#e2c58e",
-  "goldTint": "#2e2414",
-  "success": "#30d158",
-  "successTint": "#0f2a17",
-  "warning": "#ff9f0a",
-  "warningTint": "#3a2610",
-  "danger": "#ff453a",
-  "glassFill": "rgba(255,255,255,0.06)",
-  "glassClear": "rgba(255,255,255,0.04)",
-  "glassTint": "rgba(255,255,255,0.06)",
+  "gold": "#59aedd",
+  "goldInk": "#59aedd",
+  "goldTint": "#00325e",
+  "success": "#59aedd",
+  "successTint": "#00325e",
+  "warning": "#ffffff",
+  "warningTint": "#00325e",
+  "danger": "#ffffff",
+  "glassFill": "#0f2c4e",
+  "glassClear": "#0f2c4e",
+  "glassTint": "#0f2c4e",
   "glassLabel": "#ffffff",
   "glassTintLabel": "#ffffff",
-  "glassStroke": "rgba(255,255,255,0.24)",
-  "glassHighlight": "rgba(255,255,255,0.35)",
-  "glassSelected": "rgba(255,255,255,0.14)",
-  "glassFrosted": "#221a2c",
-  "scrim": "rgba(0,0,0,0.50)"
+  "glassStroke": "#294261",
+  "glassHighlight": "rgba(255,255,255,0)",
+  "glassSelected": "#00325e",
+  "glassFrosted": "#0f2c4e",
+  "scrim": "rgba(0,30,67,0.72)"
 } as const;
 export const shadow = {
   "light": {
-    "glass": "0px 6px 22px rgba(0,0,0,0.08), inset 0px 1px 1px rgba(255,255,255,0.95), inset 0px -1px 1px rgba(255,255,255,0.40)",
-    "card": "0px 8px 24px rgba(46,16,101,0.06)",
-    "primary": "0px 10px 24px rgba(59,10,107,0.22)",
-    "thumb": "0px 1px 2px rgba(0,0,0,0.10), 0px 3px 8px rgba(0,0,0,0.08)"
+    "glass": "0px 0px 0px rgba(0,0,0,0)",
+    "card": "0px 0px 0px rgba(0,0,0,0)",
+    "primary": "0px 0px 0px rgba(0,0,0,0)",
+    "thumb": "0px 0px 0px rgba(0,0,0,0)"
   },
   "dark": {
-    "glass": "0px 6px 22px rgba(0,0,0,0.40), inset 0px 1px 1px rgba(255,255,255,0.28), inset 0px -1px 1px rgba(255,255,255,0.10)",
-    "card": "0px 8px 24px rgba(0,0,0,0.35)",
-    "primary": "0px 10px 24px rgba(0,0,0,0.45)",
-    "thumb": "0px 1px 2px rgba(0,0,0,0.50)"
+    "glass": "0px 0px 0px rgba(0,0,0,0)",
+    "card": "0px 0px 0px rgba(0,0,0,0)",
+    "primary": "0px 0px 0px rgba(0,0,0,0)",
+    "thumb": "0px 0px 0px rgba(0,0,0,0)"
   }
 } as const;
 export const radius = {
   "sm": 12,
   "md": 20,
-  "lg": 34,
+  "lg": 28,
   "pill": 999,
   "device": 55
 } as const;
@@ -113,71 +113,80 @@ export const type = {
   "largeTitle": {
     "fontSize": 34,
     "lineHeight": 41,
-    "fontWeight": "700",
-    "letterSpacing": 0.4
+    "fontWeight": "600",
+    "fontFamily": "AllRoundGothic-Demi"
   },
   "title1": {
     "fontSize": 28,
     "lineHeight": 34,
-    "fontWeight": "700"
+    "fontWeight": "600",
+    "fontFamily": "AllRoundGothic-Demi"
   },
   "title2": {
     "fontSize": 22,
     "lineHeight": 28,
-    "fontWeight": "700"
+    "fontWeight": "600",
+    "fontFamily": "AllRoundGothic-Demi"
   },
   "title3": {
     "fontSize": 20,
     "lineHeight": 25,
-    "fontWeight": "600"
+    "fontWeight": "600",
+    "fontFamily": "AllRoundGothic-Demi"
   },
   "headline": {
     "fontSize": 17,
     "lineHeight": 22,
-    "fontWeight": "600"
+    "fontWeight": "600",
+    "fontFamily": "AllRoundGothic-Demi"
   },
   "body": {
     "fontSize": 17,
     "lineHeight": 22,
-    "fontWeight": "400"
+    "fontWeight": "400",
+    "fontFamily": "AllRoundGothic-Book"
   },
   "callout": {
     "fontSize": 16,
     "lineHeight": 21,
-    "fontWeight": "400"
+    "fontWeight": "400",
+    "fontFamily": "AllRoundGothic-Book"
   },
   "subheadline": {
     "fontSize": 15,
     "lineHeight": 20,
-    "fontWeight": "400"
+    "fontWeight": "400",
+    "fontFamily": "AllRoundGothic-Book"
   },
   "footnote": {
     "fontSize": 13,
     "lineHeight": 18,
-    "fontWeight": "400"
+    "fontWeight": "400",
+    "fontFamily": "AllRoundGothic-Book"
   },
   "caption1": {
     "fontSize": 12,
     "lineHeight": 16,
-    "fontWeight": "500"
+    "fontWeight": "600",
+    "fontFamily": "AllRoundGothic-Demi"
   },
   "brandHero": {
     "fontSize": 36,
     "lineHeight": 40,
     "fontWeight": "600",
-    "fontFamily": "PlayfairDisplay-SemiBold"
+    "fontFamily": "AllRoundGothic-Demi"
   },
   "brandTitle": {
     "fontSize": 30,
     "lineHeight": 34,
     "fontWeight": "600",
-    "fontFamily": "PlayfairDisplay-SemiBold"
+    "fontFamily": "AllRoundGothic-Demi"
   },
   "brandConfirm": {
     "fontSize": 32,
     "lineHeight": 36,
     "fontWeight": "600",
-    "fontFamily": "PlayfairDisplay-SemiBold"
+    "fontFamily": "AllRoundGothic-Demi"
   },
   "arBody": {
     "fontSize": 17,

@@ -1,6 +1,6 @@
 # Rebrand to Khatwa: integration plan
 
-Status: **draft, waiting for the owner's approval.** Nothing in the app changes until it is approved.
+Status: **approved by the owner on 16 Dec 2026 (D82), in progress.** All four decisions below went as recommended: D82, the flat tab bar on both platforms (b), display name now with the IDs kept, rebrand before Phase 3. Status colours: use the tint + icon + words approach for now. Arabic logo and typeface: being made by the brand owner.
 
 The app becomes **Khatwa** ("Every interest starts with a step."). Its look comes only from the Khatwa brand book (24 pages, received 12 Dec 2026) and the design system built from it: https://claude.ai/artifact/LKFWK9qBEfa6A788b2XJEd. This plan covers how that reaches the app, in what order, and what is blocked on the brand owner.
 
@@ -49,7 +49,7 @@ The owner's `Branding files/` folder (kept outside git) has vector PDFs of all 1
 
 Each task ends with `npm run check`, CI green and the owner's iPhone check, like every phase.
 
-1. **K1 Tokens.** Bring the design system's `tokens.json` into the repo (`packages/tokens/brand/`), generate `generated.ts` from it instead of the handoff, and map the app's existing token names (`bg`, `surface`, `label`, `brand`, `gold`…) onto Khatwa values so screens change colour without code edits. Remove gold, the "Departures board" band colours, shadows and blur tokens.
+1. **K1 Tokens.** Write the design system's tokens as `docs/BRAND.md` (same table format as the handoff's §3), generate `generated.ts` from it instead of the handoff, and map the app's existing token names (`bg`, `surface`, `label`, `brand`, `gold`…) onto Khatwa values so screens change colour without code edits. Remove gold, the "Departures board" band colours, shadows and blur tokens.
    - Verify: token tests updated; every text/background pair the app uses meets 4.5:1 (3:1 for large text) in both themes, checked by a test.
 2. **K2 Type.** Load All Round Gothic with `expo-font` (already installed), remap the `T` variants (`largeTitle` … `caption1`) to Demi and Book, and remove Playfair Display and the `brand*` serif styles. Uses the cleaned trial files (see Brand files) in `apps/mobile/assets/fonts/`; the licensed files drop in later with no code change.
 3. **K3 Name, logo and copy.** App name "Khatwa" in `app.json`; a `Logo` component (icon, wordmark, full logo, with slogan) using the image files and the book's clear-space rule; the four strings that say "Coach For All" in `en.json` (wordmark, share text, calendar note); the payment descriptions in the Edge Functions; Welcome rewritten with "What's your next Khatwa?" on a blue brand panel; the step language in empty states.

@@ -1,15 +1,10 @@
 import { Tabs, router, usePathname } from 'expo-router';
 import { useEffect } from 'react';
-import { NativeTabs } from 'expo-router/native-tabs';
 import { useTranslation } from 'react-i18next';
-import { useLang } from '@/i18n';
-import { formatNumber } from '@/i18n/format';
-import { Platform } from 'react-native';
 import { useMyInstructorId, useSession } from '@/data/auth';
 import { notifyMessage, useChatRealtime, useOpenChatFromNotification, useThreads } from '@/data/chat';
 import { useReminderSync } from '@/data/reminders';
 import { TabBar, restoreTabBar, useTabBarMinimised, type TabKey } from '@/ui/TabBar';
-import { TAB_ICON } from '@/ui/tabIcons';
 import { showToast } from '@/ui/Toast';
 
 const ROUTE: Record<TabKey, string> = {
@@ -24,14 +19,11 @@ const ORDER: TabKey[] = ['home', 'explore', 'bookings', 'messages', 'profile'];
 const INSTRUCTOR_TABS: TabKey[] = ['messages', 'profile'];
 
 /**
- * iOS: Apple's own tab bar, so the Liquid Glass and its selection animation are the system's (owner, D47)
- * with the prototype's icons (D48). It minimises on scroll down (§4.4).
- * Known limit (D29): under JS-level RTL (D26) the native tab order does not mirror in Arabic.
- * Android: the prototype's floating glass TabBar (D43), minimising while a tab scrolls down.
+ * The app's own flat tab bar on iOS and Android (D82, replacing the native iOS tabs of D47), with the
+ * prototype's icons (D48). It minimises while a tab scrolls down (§4.4) and mirrors in Arabic.
  */
 export default function TabsLayout() {
   const { t } = useTranslation();
-  const lang = useLang();
   const minimised = useTabBarMinimised();
   useReminderSync();
   // Back on a tab (a tab switch, or coming back from a pushed screen): show the bar again. It only reacts
@@ -59,22 +51,6 @@ export default function TabsLayout() {
   }, [isInstructor, pathname]);
   // Wait for the answer: changing which tabs exist later would remount the tab navigator.
   if (instructor.isLoading) return null;
-
-  if (Platform.OS === 'ios') {
-    return (
-      <NativeTabs minimizeBehavior="onScrollDown">
-        {ORDER.map((tab) => (
-          <NativeTabs.Trigger key={tab} name={ROUTE[tab]} hidden={!tabs.includes(tab)}>
-            <NativeTabs.Trigger.Icon src={TAB_ICON[tab]} renderingMode="template" />
-            <NativeTabs.Trigger.Label>{t(`tabs.${tab}`)}</NativeTabs.Trigger.Label>
-            {tab === 'messages' && unread > 0 && (
-              <NativeTabs.Trigger.Badge>{formatNumber(unread, lang)}</NativeTabs.Trigger.Badge>
-            )}
-          </NativeTabs.Trigger>
-        ))}
-      </NativeTabs>
-    );
-  }
 
   return (
     <Tabs

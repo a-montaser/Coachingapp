@@ -2,6 +2,8 @@
 
 Version 1.0 · 17 October 2026 · Source of truth for UX, UI, design system and business rules.
 
+> **Khatwa rebrand (DECISIONS D82, 16 Dec 2026):** the app is now Khatwa. For anything visual (colour, type, shape, logo, icons, depth, glass), the Khatwa brand book and `docs/BRAND.md` replace this file: §3 values and §4 Liquid Glass no longer apply, and every bar and control is flat. This file still rules layout, flows and behaviour.
+
 This file describes what the app must look like and how it must behave. It was written from the approved design canvases and the working HTML prototype. Where this file and the canvases disagree, this file wins. Where something is undecided it is marked **[OPEN]** or shown as a bracketed placeholder such as `[late-cancellation policy]`; never invent a value for those.
 
 ---
@@ -42,6 +44,8 @@ This file describes what the app must look like and how it must behave. It was w
 ---
 
 ## 3. Design tokens (exact values)
+
+> Superseded by `docs/BRAND.md` (D82). Kept for history.
 
 Implement tokens once, in code, and reference them everywhere. No raw hex values in components.
 
@@ -135,6 +139,8 @@ Support Dynamic Type up to accessibility sizes. Never truncate a price or a time
 ---
 
 ## 4. Materials and the rules of Liquid Glass
+
+> Superseded (D82): no glass anywhere. Bars and floating controls are flat `glass-frosted` with a `glass-stroke` outline. Kept for history.
 
 ### 4.1 Where glass goes
 Glass is **only the navigation layer**: tab bar, navigation bars, back/close buttons that float over content, search fields, segmented controls, sheets, map controls, the bottom action bar. **Content is never glass:** cards, lists, photos, chat bubbles and text are solid `surface`.

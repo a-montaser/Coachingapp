@@ -37,7 +37,7 @@ export function InterestTile({ label, icon, code, selected, onPress, width }: Pr
       {icon ? (
         <Icon name={icon} size={tile.iconSize} color={ink} />
       ) : (
-        <T fit={1} style={styles.code} color={ink}>
+        <T fit={1} weight={tile.codeWeight} style={styles.code} color={ink}>
           {code}
         </T>
       )}
@@ -62,7 +62,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'flex-start',
   },
-  code: { fontSize: tile.codeSize, lineHeight: tile.iconSize, fontWeight: tile.codeWeight },
+  code: { fontSize: tile.codeSize, lineHeight: tile.iconSize },
   tick: {
     position: 'absolute',
     top: tile.tickInset,

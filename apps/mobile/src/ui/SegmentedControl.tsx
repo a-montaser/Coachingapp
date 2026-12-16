@@ -1,9 +1,8 @@
-import { Platform, Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import { GestureDetector } from 'react-native-gesture-handler';
 import { component, radius, touch } from '@cfa/tokens';
-import { useA11y } from '@/theme/useA11y';
 import { useTheme } from '@/theme/useTheme';
-import { Glass, glassMode, liquidAvailable } from './Glass';
+import { Glass } from './Glass';
 import { GlassLens, useGlassLens } from './GlassLens';
 import { T } from './T';
 
@@ -23,8 +22,6 @@ const seg = component.segmented;
  */
 export function SegmentedControl({ segments, selectedIndex, onChange, accessibilityLabel }: Props) {
   const { c, shadow, scheme } = useTheme();
-  const { reduceTransparency } = useA11y();
-  const liquid = glassMode(Platform.OS, liquidAvailable(), reduceTransparency) === 'liquid';
   const lens = useGlassLens({
     count: segments.length,
     index: selectedIndex,
@@ -45,7 +42,6 @@ export function SegmentedControl({ segments, selectedIndex, onChange, accessibil
             radius={radius.pill}
             top={seg.padding}
             bottom={seg.padding}
-            liquid={liquid}
             // Dark: surface sits too close to the track; iOS lifts the thumb with a lighter fill.
             fill={scheme === 'dark' ? c.glassSelected : c.surface}
             shadow={shadow.thumb}

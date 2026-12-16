@@ -35,6 +35,9 @@ export const motion = {
   lensSquash: 0.12, // matching loss of height
 } as const;
 
+// The bundled All Round Gothic files (D82): Demi for headlines and labels, Book for body text.
+export const font = { demi: 'AllRoundGothic-Demi', book: 'AllRoundGothic-Book' } as const;
+
 export const icon = { regular: 22, small: 17, xsmall: 14 } as const; // DS .ic / .ic.s / .ic.xs
 
 // Apple's home indicator: 5 pt tall, 8 pt above the screen edge, inside the bottom safe-area inset.
