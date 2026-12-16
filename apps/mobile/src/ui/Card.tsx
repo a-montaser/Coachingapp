@@ -20,7 +20,7 @@ type Props = {
   onAccessibilityAction?: (name: string) => void;
 };
 
-/** Solid content surface, radius 20, soft purple shadow (owner revision D55; §4.1 content is never glass). */
+/** Solid content surface, radius 20, flat: no shadow (D82; §4.1 content is never glass). */
 export function Card({
   children,
   style,

@@ -14,7 +14,7 @@ type Props = {
   placeholder: string;
   onFocus?: () => void;
   autoFocus?: boolean;
-  /** On Home's aubergine band: a solid field (owner revision D55) rather than glass over purple. */
+  /** On Home's navy band: a solid field (owner revision D55) rather than glass over navy. */
   onBand?: boolean;
 };
 

@@ -27,7 +27,7 @@ export function Chip({
   disabled = false,
 }: Props) {
   const { c } = useTheme();
-  // Owner revision (D55): white with a hairline at rest, filled aubergine when chosen (prototype .chip).
+  // Owner revision (D55): white with a hairline at rest, filled brand blue when chosen (prototype .chip).
   const bg = selected ? c.brand : c.bg;
   return (
     <Pressable

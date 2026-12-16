@@ -9,7 +9,7 @@ import { T } from './T';
 
 const f = component.filterButton;
 
-/** Explore's Filters button (owner's prototype): a filled aubergine square, with the active count. */
+/** Explore's Filters button (owner's prototype): a filled brand square, with the active count. */
 export function FilterButton({ count, onPress }: { count: number; onPress: () => void }) {
   const { c } = useTheme();
   const { t } = useTranslation();

@@ -30,7 +30,7 @@ const WEEK = Array.from({ length: 7 }, (_, i) => new Date(Date.UTC(2026, 9, 17 +
 
 /**
  * Month calendar (owner revision D54), Saturday first, Cairo dates: a dot under days that have open times
- * or bookings, the chosen day filled aubergine, today ringed. Replaces the two-week day strip.
+ * or bookings, the chosen day filled brand blue, today ringed. Replaces the two-week day strip.
  */
 export function MonthCalendar({
   offset,

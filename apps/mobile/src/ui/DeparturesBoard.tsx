@@ -19,7 +19,7 @@ export type DepartureRow = {
 };
 
 /**
- * Home's "Starting soon near you" board (owner's pick, D58): a dark aubergine panel like a departures
+ * Home's "Starting soon near you" board (owner's pick, D58): a dark navy panel like a departures
  * board, start times in gold down the leading edge, soonest first. Each row opens that class.
  */
 export function DeparturesBoard({ title, rows }: { title: string; rows: DepartureRow[] }) {

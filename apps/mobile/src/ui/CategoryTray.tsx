@@ -19,8 +19,8 @@ const tr = component.tray;
 const cb = component.categoryButton;
 
 /**
- * §6.2 trigger: glass capsule, top-right of Home, "Hobbies ⌄". `onBand`: on Home's aubergine band it is a
- * light capsule with white text instead (owner revision D55), so it never puts black glass text on purple.
+ * §6.2 trigger: glass capsule, top-right of Home, "Hobbies ⌄". `onBand`: on Home's navy band it is a
+ * light capsule with white text instead (owner revision D55), so it never puts dark text on navy.
  */
 export function CategoryButton({
   category,
@@ -184,7 +184,11 @@ export function CategoryTray({ visible, selected, onSelect, onClose }: Props) {
             aria-modal
             accessibilityViewIsModal
             accessibilityLabel={t('category.trayTitle')}
-            style={[styles.card, { backgroundColor: c.surface, boxShadow: tray.shadow }, cardStyle]}
+            style={[
+              styles.card,
+              { backgroundColor: c.bg, borderColor: c.separator, borderWidth: StyleSheet.hairlineWidth },
+              cardStyle,
+            ]}
           >
             <View style={styles.header}>
               <View style={styles.flex}>

@@ -67,7 +67,7 @@ export default function Home() {
   const people = useInstructorCards(category).data ?? [];
   const groups = useGroupSessions(category).data ?? [];
   const mine = useMyCategoryBookings(userId, category).data;
-  // Light status bar text over the aubergine band while Home is on screen.
+  // Light status bar text over the navy band while Home is on screen.
   useFocusEffect(
     useCallback(() => {
       setStatusBarStyle('light');

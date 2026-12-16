@@ -7,15 +7,16 @@ const mp = component.mapPin;
 
 /** §7.5 price pin ("390 EGP"); the selected one is `brand` and slightly larger. */
 export function MapPin({ label, selected }: { label: string; selected: boolean }) {
-  const { c, shadow } = useTheme();
+  const { c } = useTheme();
   return (
     <View
       style={[
         styles.pin,
-        { boxShadow: shadow.card },
+        // Flat (D82): a hairline keeps a white pin readable on a light map tile.
+        { borderWidth: StyleSheet.hairlineWidth, borderColor: c.separator },
         selected
           ? { backgroundColor: c.brand, transform: [{ scale: mp.selectedScale }] }
-          : { backgroundColor: c.surface },
+          : { backgroundColor: c.bg },
       ]}
     >
       <T variant="footnote" weight="700" color={selected ? c.onBrand : c.label}>

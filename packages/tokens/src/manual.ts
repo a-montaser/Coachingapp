@@ -1,11 +1,10 @@
 // Values the handoff gives in prose (§4–§8), not in the §3 tables. Each cites its section.
 // `DS` = the "Coach For All — Liquid Glass" design system (cfa components/bundle.css) on the design canvas,
-// the reference for details the handoff leaves out (DECISIONS D23).
+// the reference for sizes the handoff leaves out (DECISIONS D23). Colours and type are Khatwa's (D82).
 // `provisional` = in neither; listed in the phase report for design to confirm.
 
 export const tray = {
-  dim: 'rgba(0,0,0,0.45)', // §3.1 note, §6.2
-  shadow: '0px 18px 50px rgba(0,0,0,0.28)', // §6.2
+  dim: 'rgba(0,30,67,0.45)', // §6.2; navy, not black (D82)
 } as const;
 
 export const layout = {
