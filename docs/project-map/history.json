@@ -1,5 +1,88 @@
 [
  {
+  "at": "2026-12-16T13:38:49.357Z",
+  "commit": "19dde50",
+  "note": "Every component brought in line with the Khatwa design system: white cards with grey edges, grey fields with outlines, new outline colour, capital status pills (D84)",
+  "nodes": 1779,
+  "links": 5817,
+  "communities": 82,
+  "added": [
+   {
+    "id": "docs_brand_control_border",
+    "l": "control-border token (#7a8a9d / #738398; DS control-border: outlines of fields, chips, secondary buttons, time slots, switch off track)",
+    "c": 18,
+    "f": "docs/BRAND.md"
+   },
+   {
+    "id": "docs_brand_separator_line",
+    "l": "separator token = DS line (card and list edges, row dividers, tab bar edge)",
+    "c": 18,
+    "f": "docs/BRAND.md"
+   },
+   {
+    "id": "docs_brand_surface_sunken",
+    "l": "surface-2 token = DS surface-sunken (#f5f6f7 / #001a3b)",
+    "c": 18,
+    "f": "docs/BRAND.md"
+   },
+   {
+    "id": "docs_brand_surface_white",
+    "l": "surface token = white (#ffffff / #0f2c4e), always with a separator edge",
+    "c": 18,
+    "f": "docs/BRAND.md"
+   },
+   {
+    "id": "docs_decisions_caps_status_pills",
+    "l": "Caps StatusPill (.04em tracking; Confirmed tick, waiting clock, over sunken)",
+    "c": 18,
+    "f": "docs/DECISIONS.md"
+   },
+   {
+    "id": "docs_decisions_ds_buttons",
+    "l": "DS buttons (52/36 high, Demi; secondary control-border outline; destructive text variant, never red)",
+    "c": 18,
+    "f": "docs/DECISIONS.md"
+   },
+   {
+    "id": "docs_decisions_line_edged_cards",
+    "l": "Cards and list groups: white surface with 1 px line edge, no shadow",
+    "c": 18,
+    "f": "docs/DECISIONS.md"
+   },
+   {
+    "id": "docs_decisions_segmented_white_pill",
+    "l": "SegmentedControl chosen segment: white pill with control-border edge (reverses solid blue of 4db94bd)",
+    "c": 18,
+    "f": "docs/DECISIONS.md"
+   },
+   {
+    "id": "docs_decisions_sunken_fields",
+    "l": "Sunken fields (fields, search, phone, OTP: surface-sunken fill, 1.5 control-border, pill, 52)",
+    "c": 18,
+    "f": "docs/DECISIONS.md"
+   },
+   {
+    "id": "docs_decisions_d84",
+    "l": "D84: Design-system conformance pass (control-border token, white surfaces, sunken fields, DS buttons, caps status pills)",
+    "c": 18,
+    "f": "docs/DECISIONS.md"
+   },
+   {
+    "id": "apps_mobile_e2e_phase2_explore_scroll_timeout",
+    "l": "Explore scroll to Nour waits up to 3 minutes (slow CI emulator)",
+    "c": 9,
+    "f": "apps/mobile/e2e/phase2.yaml"
+   }
+  ],
+  "removed": [],
+  "linkDelta": 41,
+  "files": [
+   "apps/mobile/e2e/phase2.yaml",
+   "docs/BRAND.md",
+   "docs/DECISIONS.md"
+  ]
+ },
+ {
   "at": "2026-12-16T13:12:21.537Z",
   "commit": "e6839ec",
   "note": "Opening animation (D83): the Khatwa figure turns into the K and the other letters slide out to spell KHATWA; the device checklist now covers the Khatwa look",
