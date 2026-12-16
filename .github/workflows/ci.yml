@@ -145,7 +145,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: e2e-screenshots
-          path: e2e-output/shots # gathered by apps/mobile/e2e/ci.sh
+          path: e2e-shots # gathered by apps/mobile/e2e/ci.sh
           if-no-files-found: warn
       - name: Keep the Maestro output and Metro log
         if: failure()

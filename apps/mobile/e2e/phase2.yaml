@@ -15,11 +15,13 @@ appId: com.coachforall.app
 - assertVisible: 'Category: Sports. Change category'
 - tapOn: 'Explore'
 - tapOn: 'Lessons'
+# Nour's first time is four days out, so her card sits near the end of a long list; on the slow CI emulator
+# 60 s of scrolling wasn't always enough (16 Dec), so this waits up to 3 minutes.
 - scrollUntilVisible:
     element: 'Add Nour El-Sayed to favourites'
     direction: DOWN
     centerElement: true
-    timeout: 60000
+    timeout: 180000
 - tapOn: 'Add Nour El-Sayed to favourites'
 - assertVisible: 'Remove Nour El-Sayed from favourites'
 - takeScreenshot: e2e-output/shots/p2-01-explore-lessons-fav
