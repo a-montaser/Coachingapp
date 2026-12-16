@@ -2,7 +2,7 @@
 
 The same journey CI runs on the Android emulator (`apps/mobile/e2e/phase1.yaml`, then `phase2.yaml`), by hand on your iPhone in Expo Go against the hosted project, now in the Khatwa look (D82). About 30 minutes. Tick each line as you go; anything that doesn't match, screenshot it.
 
-**What Khatwa should look like everywhere:** only white, blue and navy (no purple, gold, red, green or orange); headings and text in All Round Gothic (rounded letters); flat surfaces with thin grey lines, no glass, blur or shadows. Problems are shown with a ⚠︎ icon and words, never with red.
+**What Khatwa should look like everywhere:** only white, blue and navy (no purple, gold, red, green or orange); headings and text in All Round Gothic (rounded letters); white cards and lists with a thin grey edge, no glass, blur or shadows; text fields, search and the segmented track are light grey with a darker grey outline, and the chosen segment is a white pill with an outline (D84). Status pills are in capitals. Warnings show a ⚠︎ icon and errors an ⓘ icon, always with words, never red.
 
 ## Before you start
 
@@ -38,7 +38,7 @@ The same journey CI runs on the Android emulator (`apps/mobile/e2e/phase1.yaml`,
    - **Remind me** opens the reminder sheet (a flat white sheet).
    - **Back to Home** returns to Home with the tab bar.
 6. **Book a 1:1:** Home → an instructor (e.g. Dina Samir) → a **Next available** chip ("Tomorrow 09:00 · 1:1 on the oud"-style) → Continue → Pay → "You're in."
-7. **Bookings:** both bookings are under Upcoming. The **Confirmed** pill has a tick; a **Waiting for … to confirm** or **Payment due** pill (if any) has a ⚠︎ icon. Try the filter button and the **Calendar** segment (blue dots on booked days).
+7. **Bookings:** both bookings are under Upcoming. The **Confirmed** pill has a tick; a **Waiting for … to confirm** or **Payment due** pill (if any) is light blue with a clock icon; past ones are grey. Try the filter button and the **Calendar** segment (blue dots on booked days).
 8. **Cancel with credit:** open the workshop (more than 24 h away) → Cancel booking → the sheet says you get it back as app credit → confirm → toast "Booking cancelled · … added to your credit".
 9. **Cancel without credit:** if you have a booking starting within 24 h, Cancel booking → "Less than 24 hours to go" → confirm → no credit.
 10. **Reschedule:** on another upcoming booking more than 24 h away → Booking detail → Reschedule → pick a new time → Move booking.
