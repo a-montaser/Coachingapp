@@ -145,7 +145,10 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: e2e-screenshots
-          path: e2e-output/shots
+          # Maestro may resolve takeScreenshot paths from the flow file's folder rather than the repo root.
+          path: |
+            e2e-output/shots
+            apps/mobile/e2e/e2e-output/shots
           if-no-files-found: warn
       - name: Keep the Maestro output and Metro log
         if: failure()
