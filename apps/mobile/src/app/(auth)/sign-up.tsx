@@ -1,4 +1,4 @@
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet } from 'react-native';
@@ -28,7 +28,9 @@ export default function SignUp() {
   const [digits, setDigits] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  const isNew = useOnboardingDraft((s) => s.completed);
+  // Welcome's Sign in never asks for a name, even after setup was finished earlier in this session.
+  const signIn = useLocalSearchParams<{ signIn?: string }>().signIn === '1';
+  const isNew = useOnboardingDraft((s) => s.completed) && !signIn;
   const [name, setName] = useState('');
   const [nameError, setNameError] = useState<string | null>(null);
 

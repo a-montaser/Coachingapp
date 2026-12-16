@@ -7,9 +7,10 @@ import { authErrorKey, formatEgMobile, isValidEgMobile } from './auth';
 
 jest.mock('expo-router', () => ({
   router: { push: jest.fn(), replace: jest.fn(), back: jest.fn(), navigate: jest.fn() },
-  useLocalSearchParams: () => ({ phone: '1002345678' }),
+  useLocalSearchParams: () => mockParams,
 }));
 const mockRouter = jest.requireMock('expo-router').router;
+let mockParams: Record<string, string> = { phone: '1002345678' };
 const mockSend = jest.fn();
 const mockVerify = jest.fn();
 jest.mock('./auth', () => ({
@@ -73,6 +74,12 @@ test('a new learner also gives a first name, kept for the account; sign-in asks 
   useOnboardingDraft.getState().reset();
   await render(<SignUp />);
   expect(screen.queryByLabelText('Your first name')).toBeNull();
+  // Welcome's Sign in never asks for a name, even with a finished setup still on the device.
+  useOnboardingDraft.setState({ completed: true });
+  mockParams = { signIn: '1' };
+  await render(<SignUp />);
+  expect(screen.queryByLabelText('Your first name')).toBeNull();
+  mockParams = { phone: '1002345678' };
 });
 
 test('Verify auto-submits at 6 digits; a wrong code clears the boxes with an error', async () => {

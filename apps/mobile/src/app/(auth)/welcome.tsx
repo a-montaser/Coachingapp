@@ -26,7 +26,7 @@ export default function Welcome() {
           size="small"
           variant="secondary"
           overMedia
-          onPress={() => router.push('/sign-up')}
+          onPress={() => router.push({ pathname: '/sign-up', params: { signIn: '1' } })}
         />
       </View>
       <View

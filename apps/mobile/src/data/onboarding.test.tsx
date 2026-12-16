@@ -230,7 +230,7 @@ describe('onboarding before sign-up (D34)', () => {
     await fireEvent.press(screen.getByRole('button', { name: 'Get started' }));
     expect(mockRouter.push).toHaveBeenCalledWith('/categories');
     await fireEvent.press(screen.getByRole('button', { name: 'Sign in' }));
-    expect(mockRouter.push).toHaveBeenCalledWith('/sign-up');
+    expect(mockRouter.push).toHaveBeenCalledWith({ pathname: '/sign-up', params: { signIn: '1' } });
   });
 
   test('signed out, Levels and Who & where save nothing and end on Sign up with the answers kept', async () => {
