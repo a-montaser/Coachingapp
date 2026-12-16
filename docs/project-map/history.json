@@ -1,5 +1,26 @@
 [
  {
+  "at": "2026-12-16T13:57:06.737Z",
+  "commit": "e6f24cd",
+  "note": "Skip on the levels page ends the whole setup (D85); Sign in never asks for a name; a failed text message says so",
+  "nodes": 1780,
+  "links": 5818,
+  "communities": 82,
+  "added": [
+   {
+    "id": "docs_decisions_d85",
+    "l": "D85: Skip on the onboarding levels page ends the whole setup",
+    "c": 10,
+    "f": "docs/DECISIONS.md"
+   }
+  ],
+  "removed": [],
+  "linkDelta": 1,
+  "files": [
+   "docs/DECISIONS.md"
+  ]
+ },
+ {
   "at": "2026-12-16T13:38:49.357Z",
   "commit": "19dde50",
   "note": "Every component brought in line with the Khatwa design system: white cards with grey edges, grey fields with outlines, new outline colour, capital status pills (D84)",
