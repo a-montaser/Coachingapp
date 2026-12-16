@@ -132,3 +132,25 @@ appId: com.coachforall.app
 - takeScreenshot: e2e-output/shots/p2-12-sign-out-sheet
 - tapOn: 'Stay signed in'
 - assertVisible: 'App credit.*'
+
+# 18. Dark mode (D82: the navy ground), every tab photographed for the visual check
+- scrollUntilVisible:
+    element: 'Appearance'
+    direction: DOWN
+    centerElement: true
+- tapOn: 'Appearance'
+- tapOn: 'Dark'
+- takeScreenshot: e2e-output/shots/p2-13-dark-appearance
+- back
+- takeScreenshot: e2e-output/shots/p2-14-dark-profile
+- scrollUntilVisible:
+    element: 'Home'
+    direction: UP
+- tapOn: 'Home'
+- takeScreenshot: e2e-output/shots/p2-15-dark-home
+- tapOn: 'Explore'
+- takeScreenshot: e2e-output/shots/p2-16-dark-explore
+- tapOn: 'Bookings'
+- takeScreenshot: e2e-output/shots/p2-17-dark-bookings
+- tapOn: 'Messages'
+- takeScreenshot: e2e-output/shots/p2-18-dark-messages
