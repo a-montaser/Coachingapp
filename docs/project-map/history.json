@@ -1,5 +1,26 @@
 [
  {
+  "at": "2026-12-16T14:09:38.254Z",
+  "commit": "fe1de4e",
+  "note": "Skip on every setup page ends the whole setup; flat status strip, plain back button, visible progress bar; test sign-in numbers extended",
+  "nodes": 1781,
+  "links": 5839,
+  "communities": 82,
+  "added": [
+   {
+    "id": "apps_mobile_src_data_onboarding_useskipsetup",
+    "l": "useSkipSetup()",
+    "c": 38,
+    "f": "apps/mobile/src/data/onboarding.ts"
+   }
+  ],
+  "removed": [],
+  "linkDelta": 21,
+  "files": [
+   "apps/mobile/src/data/onboarding.ts"
+  ]
+ },
+ {
   "at": "2026-12-16T13:57:06.737Z",
   "commit": "e6f24cd",
   "note": "Skip on the levels page ends the whole setup (D85); Sign in never asks for a name; a failed text message says so",
