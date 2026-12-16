@@ -95,11 +95,11 @@ export function InstructorCard({
               <Icon
                 name={p.favourite ? 'heartFill' : 'heart'}
                 size={component.iconButton.iconSize}
-                color={p.favourite ? c.danger : c.label2}
+                color={p.favourite ? c.brandText : c.label2}
               />
             </Pressable>
           ) : (
-            p.favourite && <Icon name="heartFill" size={component.iconButton.iconSize} color={c.danger} />
+            p.favourite && <Icon name="heartFill" size={component.iconButton.iconSize} color={c.brandText} />
           )}
         </View>
         <T variant="footnote" color={c.label2}>

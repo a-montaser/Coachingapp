@@ -22,10 +22,12 @@ appId: com.coachforall.app
     timeout: 60000
 - tapOn: 'Add Nour El-Sayed to favourites'
 - assertVisible: 'Remove Nour El-Sayed from favourites'
+- takeScreenshot: e2e-output/shots/p2-01-explore-lessons-fav
 
 # 12. Message her; her reply arrives live (Realtime)
 - tapOn: 'Padel, Nour El-Sayed.*'
 - assertVisible: 'Remove Nour El-Sayed from favourites' # the profile's heart is on too
+- takeScreenshot: e2e-output/shots/p2-02-instructor-profile
 - tapOn: 'Message'
 - tapOn:
     id: 'composer-input'
@@ -37,6 +39,7 @@ appId: com.coachforall.app
 - extendedWaitUntil:
     visible: 'Yes, Cedar Court is covered. See you on court!'
     timeout: 60000
+- takeScreenshot: e2e-output/shots/p2-03-chat
 - back
 
 # 13. Book her 1:1 for two weeks in a row, paid at once (here from the app credit)
@@ -53,8 +56,10 @@ appId: com.coachforall.app
     centerElement: true
 - tapOn: 'Repeat weekly'
 - assertVisible: '2 weeks · .*'
+- takeScreenshot: e2e-output/shots/p2-04-book-repeat
 - tapOn: 'Continue'
 - assertVisible: 'Review & pay'
+- takeScreenshot: e2e-output/shots/p2-05-review-credit
 - tapOn: '(Pay [0-9,]+ EGP|Confirm booking)'
 - tapOn:
     text: 'Allow'
@@ -62,6 +67,7 @@ appId: com.coachforall.app
 - extendedWaitUntil:
     visible: "You're on the court."
     timeout: 60000
+- takeScreenshot: e2e-output/shots/p2-06-confirmed
 - scrollUntilVisible:
     element: 'Back to Home'
     direction: DOWN
@@ -83,22 +89,26 @@ appId: com.coachforall.app
 - tapOn: 'Cancel booking'
 - tapOn: 'Cancel every week'
 - assertVisible: '.*1,300 EGP.*'
+- takeScreenshot: e2e-output/shots/p2-07-cancel-every-week
 - tapOn:
     id: 'cancel-confirm'
 - assertVisible: '(Booking cancelled.*|No upcoming sessions)'
 
 # 15. Rate the finished 1:1 (helper.sh) from Past
 - tapOn: 'Past'
+- takeScreenshot: e2e-output/shots/p2-08-past
 - scrollUntilVisible:
     element: 'Rate session'
     direction: DOWN
     centerElement: true
 - tapOn: 'Rate session'
 - tapOn: '5 stars'
+- takeScreenshot: e2e-output/shots/p2-09-rate-sheet
 - tapOn: 'Send rating'
 - extendedWaitUntil:
     visible: 'Rated 5★'
     timeout: 30000
+- takeScreenshot: e2e-output/shots/p2-10-rated
 
 # 16. Nour is in Profile → Favourites
 - tapOn: 'Profile'
@@ -108,6 +118,7 @@ appId: com.coachforall.app
     centerElement: true
 - tapOn: 'Favourites'
 - assertVisible: '.*Nour El-Sayed.*'
+- takeScreenshot: e2e-output/shots/p2-11-favourites
 
 # 17. Sign out sheet fits its content (D81): both buttons show on a small screen; staying keeps the session
 - back
@@ -118,5 +129,6 @@ appId: com.coachforall.app
 - tapOn: 'Sign out'
 - assertVisible: 'Sign out?'
 - assertVisible: 'Stay signed in'
+- takeScreenshot: e2e-output/shots/p2-12-sign-out-sheet
 - tapOn: 'Stay signed in'
 - assertVisible: 'App credit.*'

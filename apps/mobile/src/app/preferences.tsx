@@ -21,6 +21,7 @@ import { Button } from '@/ui/Button';
 import { Chip } from '@/ui/Chip';
 import { NavigationBar } from '@/ui/NavigationBar';
 import { Section } from '@/ui/Section';
+import { ErrorText } from '@/ui/ErrorText';
 import { T } from '@/ui/T';
 
 /**
@@ -118,11 +119,7 @@ export default function Preferences() {
             </Section>
           );
         })}
-        {error && (
-          <T variant="footnote" color={c.danger} accessibilityLiveRegion="polite">
-            {t('common.genericError')}
-          </T>
-        )}
+        {error && <ErrorText>{t('common.genericError')}</ErrorText>}
         <Button label={t('onboarding.saveChanges')} variant="primary" busy={saving} onPress={save} />
       </ScrollView>
       <NavigationBar title={t('preferences.title')} onBack={() => router.back()} />

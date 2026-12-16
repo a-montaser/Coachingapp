@@ -3,6 +3,7 @@ import { StyleSheet, TextInput, View } from 'react-native';
 import { component, radius, space, type as scale } from '@cfa/tokens';
 import { formatEgMobile } from '@/data/auth';
 import { useTheme } from '@/theme/useTheme';
+import { ErrorText } from './ErrorText';
 import { face, T } from './T';
 
 type Props = { digits: string; onChangeDigits: (digits: string) => void; error?: string | null };
@@ -38,11 +39,7 @@ export function PhoneField({ digits, onChangeDigits, error }: Props) {
           style={[styles.input, scale.title3, face('title3'), { color: c.label }]}
         />
       </View>
-      {error && (
-        <T variant="footnote" color={c.danger} accessibilityLiveRegion="polite">
-          {error}
-        </T>
-      )}
+      {error && <ErrorText>{error}</ErrorText>}
     </View>
   );
 }

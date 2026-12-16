@@ -112,9 +112,12 @@ export function ChatBubble({
           )}
           {failed && (
             <Pressable accessibilityRole="button" onPress={failed.onRetry} hitSlop={space.space3}>
-              <T variant="caption1" weight="600" color={c.danger}>
-                {failed.label}
-              </T>
+              <View style={styles.failed}>
+                <Icon name="alert" size={component.notice.iconSize} color={c.danger} />
+                <T variant="caption1" weight="600" color={c.danger}>
+                  {failed.label}
+                </T>
+              </View>
             </Pressable>
           )}
         </Animated.View>
@@ -142,4 +145,5 @@ const styles = StyleSheet.create({
     paddingVertical: space.space1,
   },
   sending: { opacity: 0.6 },
+  failed: { flexDirection: 'row', alignItems: 'center', gap: space.space1 },
 });

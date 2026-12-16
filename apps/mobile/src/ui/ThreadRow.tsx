@@ -58,7 +58,7 @@ export function ThreadRow({ name, time, context, lastMessage, unread, unreadLabe
             {lastMessage ?? ''}
           </T>
           {bold && (
-            <View style={[styles.badge, { backgroundColor: c.danger }]}>
+            <View style={[styles.badge, { backgroundColor: c.brand }]}>
               <T variant="caption1" weight="700" color={c.onBrand}>
                 {unread}
               </T>

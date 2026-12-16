@@ -235,7 +235,12 @@ export default function Review() {
         <Section title={t('review.promo')} variant="headline">
           {promo ? (
             <View style={styles.promoRow}>
-              <T variant="subheadline" color={c.success} style={styles.grow} accessibilityLiveRegion="polite">
+              <T
+                variant="subheadline"
+                color={c.brandText}
+                style={styles.grow}
+                accessibilityLiveRegion="polite"
+              >
                 {t('review.promoApplied', { code: promo.code, pct: formatNumber(promo.pct, lang) })}
               </T>
               <Button label={t('review.remove')} size="small" onPress={() => setPromo(null)} />

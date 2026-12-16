@@ -12,6 +12,7 @@ import { useTheme } from '@/theme/useTheme';
 import { Button } from '@/ui/Button';
 import { IconTile } from '@/ui/IconTile';
 import { SheetHeader } from '@/ui/SheetHeader';
+import { ErrorText } from '@/ui/ErrorText';
 import { T } from '@/ui/T';
 
 /**
@@ -58,11 +59,7 @@ export default function DemoCheckout() {
         {t('demoPay.booking', { ref })}
       </T>
       <T color={c.label2}>{t('demoPay.body')}</T>
-      {error && (
-        <T variant="footnote" color={c.danger} accessibilityLiveRegion="polite">
-          {t('common.genericError')}
-        </T>
-      )}
+      {error && <ErrorText>{t('common.genericError')}</ErrorText>}
       <Button
         label={t('demoPay.pay', { amount: formatPrice(Number(amount), lang) })}
         variant="primary"

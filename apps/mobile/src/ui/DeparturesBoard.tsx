@@ -35,7 +35,7 @@ export function DeparturesBoard({ title, rows }: { title: string; rows: Departur
       <T
         variant="footnote"
         weight="700"
-        color={c.gold}
+        color={c.bandLabel2}
         accessibilityRole="header"
         accessibilityLabel={title}
         style={[styles.title, { letterSpacing: d.titleTracking }]}
@@ -55,7 +55,7 @@ export function DeparturesBoard({ title, rows }: { title: string; rows: Departur
           ]}
         >
           <View style={styles.when}>
-            <T variant="title3" weight="700" color={c.gold} style={styles.digits}>
+            <T variant="title3" weight="700" color={c.bandLabel} style={styles.digits}>
               {r.time}
             </T>
             {r.day ? (

@@ -20,6 +20,7 @@ import { Button } from '@/ui/Button';
 import { Chip } from '@/ui/Chip';
 import { NavigationBar } from '@/ui/NavigationBar';
 import { Progress } from '@/ui/Progress';
+import { ErrorText } from '@/ui/ErrorText';
 import { T } from '@/ui/T';
 
 type Pref = Profile['instructor_pref'];
@@ -142,11 +143,7 @@ export default function WhoWhereScreen() {
         <T variant="footnote" color={c.label2}>
           {t('onboarding.changeLater')}
         </T>
-        {error && (
-          <T variant="footnote" color={c.danger} accessibilityLiveRegion="polite">
-            {t('common.genericError')}
-          </T>
-        )}
+        {error && <ErrorText>{t('common.genericError')}</ErrorText>}
         <Button
           label={t('onboarding.showPicks')}
           variant="primary"

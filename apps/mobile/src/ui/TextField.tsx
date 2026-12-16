@@ -2,6 +2,7 @@ import type { ComponentProps } from 'react';
 import { StyleSheet, TextInput, View } from 'react-native';
 import { component, radius, space, type as scale } from '@cfa/tokens';
 import { useTheme } from '@/theme/useTheme';
+import { ErrorText } from './ErrorText';
 import { face, T } from './T';
 
 type Props = Omit<ComponentProps<typeof TextInput>, 'style'> & {
@@ -37,11 +38,7 @@ export function TextField({ label, error, multiline, placeholder, ...input }: Pr
           error ? { borderWidth: component.otp.ring, borderColor: c.danger } : null,
         ]}
       />
-      {error && (
-        <T variant="footnote" color={c.danger} accessibilityLiveRegion="polite">
-          {error}
-        </T>
-      )}
+      {error && <ErrorText>{error}</ErrorText>}
     </View>
   );
 }

@@ -10,6 +10,7 @@ import { formatNumber } from '@/i18n/format';
 import { useTheme } from '@/theme/useTheme';
 import { IconButton } from '@/ui/IconButton';
 import { OtpBoxes } from '@/ui/OtpBoxes';
+import { ErrorText } from '@/ui/ErrorText';
 import { T } from '@/ui/T';
 import { TextLink } from '@/ui/TextLink';
 
@@ -75,11 +76,7 @@ export default function Verify() {
         <TextLink label={t('auth.changeNumber')} onPress={() => router.back()} />
       </View>
       <OtpBoxes value={code} onChange={onChange} disabled={busy} />
-      {error && (
-        <T variant="footnote" color={c.danger} accessibilityLiveRegion="assertive">
-          {error}
-        </T>
-      )}
+      {error && <ErrorText urgent>{error}</ErrorText>}
       {busy && (
         <T variant="footnote" color={c.label2}>
           {t('auth.verifying')}

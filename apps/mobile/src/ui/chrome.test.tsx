@@ -4,9 +4,12 @@ import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 import { light, motion } from '@cfa/tokens';
 import '@/i18n';
 import { useSettings } from '@/theme/settings';
+import { Banner } from './Banner';
 import { BottomActionBar } from './BottomActionBar';
 import { Button } from './Button';
+import { ErrorText } from './ErrorText';
 import { NavigationBar } from './NavigationBar';
+import { Pill } from './Pill';
 import { useSheetOptions } from './Sheet';
 import { TabBar, useMinimiseOnScroll, useTabBarBottom } from './TabBar';
 import { Toast } from './Toast';
@@ -135,4 +138,18 @@ test('TabBar for a signed-in instructor: Messages and Profile only; minimised it
   await render(<TabBar active="messages" onSelect={onSelect} tabs={['messages', 'profile']} minimised />);
   await fireEvent.press(screen.getByRole('button', { name: 'Profile' }));
   expect(onSelect).toHaveBeenCalledWith('profile');
+});
+
+test('status without colour (D82): warnings and errors carry an alert icon, confirmed a tick', async () => {
+  // SF Symbol names reach the native view as props, so the rendered tree shows which icon is drawn.
+  const tree = () => JSON.stringify(screen.toJSON());
+  await render(<Banner text="Payment failed" />);
+  expect(tree()).toContain('exclamationmark.triangle');
+  await render(<ErrorText>Wrong code</ErrorText>);
+  expect(tree()).toContain('exclamationmark.triangle');
+  expect(screen.getByText('Wrong code')).toBeOnTheScreen();
+  await render(<Pill label="Confirmed" tone="ok" />);
+  expect(tree()).toContain('checkmark');
+  await render(<Pill label="Ends soon" tone="neutral" />);
+  expect(tree()).not.toContain('checkmark');
 });

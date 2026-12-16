@@ -66,7 +66,8 @@ export const component = {
   }, // §5, DS .btn .why
   iconButton: { size: 44, iconSize: icon.regular }, // §5, DS .icbtn
   chip: { height: 36, weight: '600', padding: 14, outline: 1 }, // §5, DS .chip
-  pill: { height: 24, weight: '600', padding: 10 }, // §5, DS .pill
+  pill: { height: 24, weight: '600', padding: 10, iconSize: 12, gap: 4 }, // §5, DS .pill; status icon (D82)
+  notice: { iconSize: 16 }, // D82: alert icon on banners and inline errors
   monthCalendar: { day: 40, dot: 5, dotGap: 2, cellPad: 2, todayRing: 1.5 }, // owner revision D54
   // Home's "Starting soon near you" board (owner's pick, D58): up to 4 rows, today and tomorrow, within 15 km.
   departures: { rows: 4, nearKm: 15, timeWidth: 58, padH: 14, padV: 10, titleTracking: 1.5 },

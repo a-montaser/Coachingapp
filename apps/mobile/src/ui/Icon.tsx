@@ -30,6 +30,8 @@ const names = {
   plus: { ios: 'plus', android: 'add' },
   minus: { ios: 'minus', android: 'remove' },
   check: { ios: 'checkmark', android: 'check' },
+  // Status without a status colour (D82): the shape says "needs attention".
+  alert: { ios: 'exclamationmark.triangle', android: 'warning' },
   family: { ios: 'person.2', android: 'group' },
   language: { ios: 'globe', android: 'language' },
   appearance: { ios: 'circle.lefthalf.filled', android: 'contrast' },

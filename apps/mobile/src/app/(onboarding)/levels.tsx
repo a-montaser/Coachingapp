@@ -22,6 +22,7 @@ import { IconTile } from '@/ui/IconTile';
 import { disciplineIcon } from '@/ui/Icon';
 import { NavigationBar } from '@/ui/NavigationBar';
 import { Progress } from '@/ui/Progress';
+import { ErrorText } from '@/ui/ErrorText';
 import { T } from '@/ui/T';
 
 /**
@@ -103,11 +104,7 @@ export default function Levels() {
           );
         })}
 
-        {error && (
-          <T variant="footnote" color={c.danger} accessibilityLiveRegion="polite">
-            {t('common.genericError')}
-          </T>
-        )}
+        {error && <ErrorText>{t('common.genericError')}</ErrorText>}
         <Button
           label={edit ? t('onboarding.saveChanges') : t('onboarding.continue')}
           variant="primary"

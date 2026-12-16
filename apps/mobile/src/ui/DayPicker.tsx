@@ -82,7 +82,7 @@ export function DayPicker({
                 {formatDayOfMonth(day.date, lang)}
               </T>
               <View
-                style={[styles.dot, day.hasTimes && { backgroundColor: selected ? c.onBrand : c.success }]}
+                style={[styles.dot, day.hasTimes && { backgroundColor: selected ? c.onBrand : c.brand }]}
               />
             </Pressable>
           );
