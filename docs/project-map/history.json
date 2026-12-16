@@ -1,5 +1,141 @@
 [
  {
+  "at": "2026-12-16T13:12:21.537Z",
+  "commit": "e6839ec",
+  "note": "Opening animation (D83): the Khatwa figure turns into the K and the other letters slide out to spell KHATWA; the device checklist now covers the Khatwa look",
+  "nodes": 1768,
+  "links": 5776,
+  "communities": 78,
+  "added": [
+   {
+    "id": "apps_mobile_src_ui_splashintro_box",
+    "l": "box()",
+    "c": 26,
+    "f": "apps/mobile/src/ui/SplashIntro.tsx"
+   },
+   {
+    "id": "apps_mobile_src_ui_splashintro_piece",
+    "l": "Piece()",
+    "c": 26,
+    "f": "apps/mobile/src/ui/SplashIntro.tsx"
+   },
+   {
+    "id": "apps_mobile_src_ui_splashintro_splashintro",
+    "l": "SplashIntro()",
+    "c": 26,
+    "f": "apps/mobile/src/ui/SplashIntro.tsx"
+   },
+   {
+    "id": "apps_mobile_package_dependencies_expo_splash_screen",
+    "l": "expo-splash-screen",
+    "c": 19,
+    "f": "apps/mobile/package.json"
+   },
+   {
+    "id": "apps_mobile_src_ui_splashintro",
+    "l": "SplashIntro.tsx",
+    "c": 26,
+    "f": "apps/mobile/src/ui/SplashIntro.tsx"
+   },
+   {
+    "id": "apps_mobile_src_ui_splashintro_body",
+    "l": "BODY",
+    "c": 26,
+    "f": "apps/mobile/src/ui/SplashIntro.tsx"
+   },
+   {
+    "id": "apps_mobile_src_ui_splashintro_drawer",
+    "l": "DRAWER",
+    "c": 26,
+    "f": "apps/mobile/src/ui/SplashIntro.tsx"
+   },
+   {
+    "id": "apps_mobile_src_ui_splashintro_head",
+    "l": "HEAD",
+    "c": 26,
+    "f": "apps/mobile/src/ui/SplashIntro.tsx"
+   },
+   {
+    "id": "apps_mobile_src_ui_splashintro_letters",
+    "l": "LETTERS",
+    "c": 26,
+    "f": "apps/mobile/src/ui/SplashIntro.tsx"
+   },
+   {
+    "id": "apps_mobile_src_ui_splashintro_splash_steps",
+    "l": "SPLASH_STEPS",
+    "c": 26,
+    "f": "apps/mobile/src/ui/SplashIntro.tsx"
+   },
+   {
+    "id": "apps_mobile_src_ui_splashintro_styles",
+    "l": "styles",
+    "c": 26,
+    "f": "apps/mobile/src/ui/SplashIntro.tsx"
+   },
+   {
+    "id": "apps_mobile_src_ui_splashintro_test",
+    "l": "SplashIntro.test.tsx",
+    "c": 26,
+    "f": "apps/mobile/src/ui/SplashIntro.test.tsx"
+   },
+   {
+    "id": "ref_expo_splash_screen",
+    "l": "expo-splash-screen",
+    "c": 26,
+    "f": "apps/mobile/package.json"
+   },
+   {
+    "id": "docs_decisions_splashintro",
+    "l": "SplashIntro opening animation (figure to K to KHATWA, fades to the app)",
+    "c": 4,
+    "f": "docs/DECISIONS.md"
+   },
+   {
+    "id": "specs_phase_2_manual_test_khatwa_look",
+    "l": "What Khatwa should look like: white, blue and navy only; All Round Gothic; flat, no glass or shadows; warning icon and words instead of red",
+    "c": 4,
+    "f": "specs/phase-2/manual-test.md"
+   },
+   {
+    "id": "specs_phase_2_manual_test_part0_khatwa",
+    "l": "Part 0: Khatwa first impressions (splash animation, Welcome, All Round Gothic fonts)",
+    "c": 4,
+    "f": "specs/phase-2/manual-test.md"
+   },
+   {
+    "id": "docs_decisions_d83",
+    "l": "D83: Opening animation and splash (expo-splash-screen; white figure on Process Blue; SplashIntro: figure turns into the K, HATWA slides out to spell KHATWA, about 2.5 s; Reduce Motion shows wordmark still; Paymob billing-name deploy deferred)",
+    "c": 4,
+    "f": "docs/DECISIONS.md"
+   },
+   {
+    "id": "_github_workflows_ci_e2e_screenshots_artifact",
+    "l": "e2e-screenshots artifact upload (every journey step, light and dark, D82)",
+    "c": 5,
+    "f": ".github/workflows/ci.yml"
+   }
+  ],
+  "removed": [
+   {
+    "id": "specs_rebrand_plan_iphone_check",
+    "l": "Owner iPhone check for the rebrand (10 steps, Expo Go)",
+    "c": 10,
+    "f": "specs/rebrand/plan.md"
+   }
+  ],
+  "linkDelta": 45,
+  "files": [
+   ".github/workflows/ci.yml",
+   "apps/mobile/package.json",
+   "apps/mobile/src/ui/SplashIntro.test.tsx",
+   "apps/mobile/src/ui/SplashIntro.tsx",
+   "docs/DECISIONS.md",
+   "specs/phase-2/manual-test.md",
+   "specs/rebrand/plan.md"
+  ]
+ },
+ {
   "at": "2026-12-16T11:41:05.612Z",
   "commit": "658ae86",
   "note": "Khatwa rebrand (D82): brand tokens, All Round Gothic, flat look with the app's own tab bar on iOS, Khatwa logo and name, status shown with icons and words, new app icon, screenshots of every journey step in CI",
