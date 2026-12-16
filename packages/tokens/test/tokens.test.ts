@@ -12,7 +12,7 @@ test('every §3.1 colour exists in both themes with the exact brand value', () =
     .slice(md.indexOf('### 3.1 Colour'), md.indexOf('### 3.2'))
     .split('\n')
     .filter((l) => l.startsWith('| `'));
-  assert.equal(rows.length, 35); // the app's token names, Khatwa values (D82)
+  assert.equal(rows.length, 36); // the app's token names, Khatwa values (D82)
   for (const row of rows) {
     const [token, l, d] = row
       .split('|')
@@ -120,6 +120,7 @@ test('text on its surfaces meets WCAG AA 4.5:1 in both themes (rebrand K1)', () 
     ['label', 'surface2'],
     ['label2', 'bg'],
     ['label2', 'surface'],
+    ['label2', 'surface2'],
     ['brandText', 'bg'],
     ['brandText', 'surface'],
     ['brandText', 'brandTint'],
@@ -137,4 +138,8 @@ test('text on its surfaces meets WCAG AA 4.5:1 in both themes (rebrand K1)', () 
       const r = ratio(theme[fg], theme[bg]);
       assert.ok(r >= 4.5, `${name} ${fg} on ${bg} is ${r.toFixed(2)}:1`);
     }
+  // Control outlines are non-text UI: WCAG 1.4.11 asks 3:1 against what they sit on.
+  for (const theme of [tokens.light, tokens.dark])
+    for (const bg of ['bg', 'surface', 'surface2'] as const)
+      assert.ok(ratio(theme.controlBorder, theme[bg]) >= 3, `controlBorder on ${bg}`);
 });

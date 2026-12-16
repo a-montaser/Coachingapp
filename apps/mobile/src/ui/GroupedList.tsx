@@ -27,24 +27,31 @@ const g = component.groupedList;
 export function GroupedList({ rows }: { rows: GroupedRow[] }) {
   const { c } = useTheme();
   return (
-    <View style={[styles.list, { backgroundColor: c.surface }]}>
+    // DS ListRow group (D84): surface, 1 px line edge, radius-card; brand-tint icon tiles; headline titles.
+    <View style={[styles.list, { backgroundColor: c.surface, borderColor: c.separator }]}>
       {rows.map((row, i) => {
         const body = (
           <View style={styles.row}>
             {row.icon && (
-              <View style={[styles.tile, { backgroundColor: c.surface2 }]}>
-                <Icon name={row.icon} size={g.iconSize} color={c.label} />
+              <View style={[styles.tile, { backgroundColor: c.brandTint }]}>
+                <Icon name={row.icon} size={g.iconSize} color={c.brandText} />
               </View>
             )}
             <View style={styles.text}>
-              <T color={row.destructive ? c.danger : c.label}>{row.title}</T>
+              <T variant="headline" color={row.destructive ? c.brandText : c.label}>
+                {row.title}
+              </T>
               {row.subtitle && (
-                <T variant="footnote" color={c.label2}>
+                <T variant="subheadline" color={c.label2}>
                   {row.subtitle}
                 </T>
               )}
             </View>
-            {row.value && <T color={c.label2}>{row.value}</T>}
+            {row.value && (
+              <T variant="subheadline" color={c.label2}>
+                {row.value}
+              </T>
+            )}
             {row.selected !== undefined
               ? row.selected && <Icon name="check" size={g.iconSize} color={c.label} />
               : (row.trailing ?? (row.onPress && <Icon name="forward" size={g.iconSize} color={c.label2} />))}
@@ -81,7 +88,7 @@ export function GroupedList({ rows }: { rows: GroupedRow[] }) {
 }
 
 const styles = StyleSheet.create({
-  list: { borderRadius: radius.md, overflow: 'hidden' },
+  list: { borderRadius: radius.md, borderWidth: 1, overflow: 'hidden' },
   row: {
     minHeight: g.rowMinHeight,
     paddingHorizontal: g.padding,
@@ -98,5 +105,5 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   text: { flex: 1 },
-  hairline: { height: StyleSheet.hairlineWidth },
+  hairline: { height: 1 },
 });

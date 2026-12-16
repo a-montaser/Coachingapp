@@ -1,7 +1,6 @@
 import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
 import { component, radius, space, touch } from '@cfa/tokens';
 import { useTheme } from '@/theme/useTheme';
-import { Glass } from './Glass';
 import { T } from './T';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'plain' | 'destructive' | 'destructiveFilled';
@@ -18,7 +17,7 @@ type Props = {
   /** Inline spinner, e.g. "Processing" on Review & pay (§7.9). */
   busy?: boolean;
   accessibilityHint?: string;
-  /** Glass over a photo or a dark hero (Welcome's Sign in): clear glass and a light label, so it stays legible. */
+  /** On a brand panel or a photo (Welcome's Sign in, the booking map): DS on-brand, white with navy text. */
   overMedia?: boolean;
   /** For end-to-end tests where two buttons share a label (e.g. Cancel booking on a page and its sheet). */
   testID?: string;
@@ -38,30 +37,30 @@ export function Button({
   overMedia = false,
   testID,
 }: Props) {
-  const { c, shadow } = useTheme();
+  const { c } = useTheme();
   const small = size === 'small';
   const height = small ? b.smallHeight : b.height;
   const inactive = disabled || busy;
-  // Owner revision (D55): solid, clearly different kinds of button; glass only over photos and heroes.
-  const glass = !disabled && overMedia && (variant === 'primary' || variant === 'secondary');
-
+  // DS Button (D84): primary = action, secondary = control-border outline, plain = quiet (brand tint),
+  // destructive = the text variant (never red), on-brand = white with navy text.
+  const onBrand = !disabled && overMedia;
   const color = disabled
     ? c.label3
-    : glass
-      ? c.glassLabel
+    : onBrand
+      ? b.onBrand.ink
       : variant === 'primary'
         ? c.onBrand
-        : variant === 'secondary' || variant === 'plain'
-          ? c.brandText
-          : c.danger;
+        : c.brandText;
   const fill = disabled
     ? c.surface2
-    : variant === 'primary'
-      ? c.brand
-      : variant === 'plain' || variant === 'destructiveFilled'
-        ? c.surface2
-        : undefined;
-  const outline = !disabled && !glass && variant === 'secondary';
+    : onBrand
+      ? b.onBrand.fill
+      : variant === 'primary'
+        ? c.brand
+        : variant === 'plain' || variant === 'destructiveFilled'
+          ? c.brandTint
+          : undefined;
+  const outline = !disabled && !onBrand && variant === 'secondary';
 
   const content = (
     <View
@@ -71,7 +70,7 @@ export function Button({
       <T
         fit={2}
         variant={small ? 'subheadline' : 'headline'}
-        weight={variant === 'primary' ? b.primaryWeight : b.weight}
+        weight={b.weight}
         color={color}
         style={styles.label}
       >
@@ -91,19 +90,12 @@ export function Button({
       onPress={onPress}
       hitSlop={(touch - height) / 2 > 0 ? (touch - height) / 2 : undefined}
       style={({ pressed }) => [
-        !glass && { backgroundColor: fill, borderRadius: radius.pill },
-        outline && { borderWidth: b.outline, borderColor: c.brandText },
-        !glass && !disabled && variant === 'primary' && { boxShadow: shadow.primary },
-        pressed && !glass && styles.pressed,
+        { backgroundColor: fill, borderRadius: radius.pill },
+        outline && { borderWidth: b.outline, borderColor: c.controlBorder },
+        pressed && styles.pressed,
       ]}
     >
-      {glass ? (
-        <Glass radius={radius.pill} prominent={variant === 'primary'}>
-          {content}
-        </Glass>
-      ) : (
-        content
-      )}
+      {content}
     </Pressable>
   );
   if (!disabled || !reason) return button;

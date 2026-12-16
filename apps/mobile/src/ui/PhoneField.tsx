@@ -17,8 +17,12 @@ export function PhoneField({ digits, onChangeDigits, error }: Props) {
       <View
         style={[
           styles.field,
-          { backgroundColor: c.surface },
-          error ? { borderWidth: component.otp.ring, borderColor: c.danger } : null,
+          // DS TextField (D84): sunken pill, control-border; 2.5 ink ring on error.
+          {
+            backgroundColor: c.surface2,
+            borderWidth: error ? component.textField.errorRing : component.textField.outline,
+            borderColor: error ? c.label : c.controlBorder,
+          },
         ]}
       >
         <T variant="headline" color={c.label2}>
@@ -47,13 +51,13 @@ export function PhoneField({ digits, onChangeDigits, error }: Props) {
 const styles = StyleSheet.create({
   wrap: { gap: space.space2 },
   field: {
-    minHeight: component.phoneField.minHeight,
-    borderRadius: radius.md,
+    minHeight: component.textField.height,
+    borderRadius: radius.pill,
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: space.space4,
     gap: space.space3,
   },
-  divider: { width: StyleSheet.hairlineWidth, alignSelf: 'stretch', marginVertical: space.space3 },
+  divider: { width: 1, alignSelf: 'stretch', marginVertical: space.space3 },
   input: { flex: 1, paddingVertical: 0, textAlign: 'auto' },
 });

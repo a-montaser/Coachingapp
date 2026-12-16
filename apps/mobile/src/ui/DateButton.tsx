@@ -31,14 +31,17 @@ export function DateButton({ date, state, selected, disabled = false, onPress, a
       onPress={onPress}
       style={[
         styles.date,
-        { borderColor: selected ? c.brand : c.separator, backgroundColor: selected ? c.brand : c.surface },
+        {
+          borderColor: selected ? c.brand : c.controlBorder,
+          backgroundColor: selected ? c.brand : c.surface,
+        },
         disabled && styles.full,
       ]}
     >
-      <T fit={1} variant="caption1" weight="700" color={ink}>
+      <T fit={1} variant="caption1" weight="600" color={ink}>
         {formatWeekday(date, lang).toUpperCase()}
       </T>
-      <T fit={1} weight="700" color={ink} style={styles.day}>
+      <T fit={1} weight="600" color={ink} style={styles.day}>
         {formatDayOfMonth(date, lang)}
       </T>
       <T fit={1} variant="caption1" color={ink}>

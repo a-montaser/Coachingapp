@@ -20,7 +20,7 @@ type Props = {
   onAccessibilityAction?: (name: string) => void;
 };
 
-/** Solid content surface, radius 20, flat: no shadow (D82; §4.1 content is never glass). */
+/** DS Card (D84): surface with a 1 px line edge, radius 20, no shadow. */
 export function Card({
   children,
   style,
@@ -29,9 +29,9 @@ export function Card({
   accessibilityActions,
   onAccessibilityAction,
 }: Props) {
-  const { c, shadow } = useTheme();
-  // The shadow sits on the outer view; the inner one clips photos to the card's corners.
-  const look = [styles.card, { backgroundColor: c.surface, boxShadow: shadow.card }];
+  const { c } = useTheme();
+  // The outer view draws the edge; the inner one clips photos to the card's corners.
+  const look = [styles.card, { backgroundColor: c.surface, borderColor: c.separator }];
   const inner = <View style={[styles.clip, style]}>{children}</View>;
   if (!onPress) return <View style={look}>{inner}</View>;
   return (
@@ -49,7 +49,7 @@ export function Card({
 }
 
 const styles = StyleSheet.create({
-  card: { borderRadius: radius.md },
+  card: { borderRadius: radius.md, borderWidth: 1 },
   clip: { borderRadius: radius.md, overflow: 'hidden' },
   pressed: { opacity: 0.85 },
 });

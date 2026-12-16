@@ -82,7 +82,7 @@ export function InstructorCard({
       </View>
       <View style={styles.body}>
         <View style={styles.titleRow}>
-          <T variant="title3" style={styles.flex}>
+          <T variant="headline" style={styles.flex}>
             {p.discipline}
           </T>
           {onFavourite ? (
@@ -102,18 +102,18 @@ export function InstructorCard({
             p.favourite && <Icon name="heartFill" size={component.iconButton.iconSize} color={c.brandText} />
           )}
         </View>
-        <T variant="footnote" color={c.label2}>
+        <T variant="subheadline" color={c.label2}>
           {p.name}
         </T>
         {p.levels ? <Pill label={p.levels} tone="next" /> : null}
         <View style={styles.metaRow}>
-          <Icon name="star" size={ic.starSize} color={c.gold} />
-          <T variant="footnote" color={c.label2} style={styles.flex}>
+          <Icon name="star" size={ic.starSize} color={c.label} />
+          <T variant="subheadline" color={c.label2} style={styles.flex}>
             {[rating, place].filter(Boolean).join(' · ')}
           </T>
         </View>
         {next ? (
-          <T variant="footnote" weight="600" color={c.brandText}>
+          <T variant="subheadline" weight="600" color={c.brandText}>
             {next}
           </T>
         ) : null}

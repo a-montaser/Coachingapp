@@ -5,7 +5,7 @@ import { useIsRTL } from '@/i18n';
 import { useTheme } from '@/theme/useTheme';
 
 export type TypeVariant = keyof typeof scale;
-type Weight = '400' | '500' | '600' | '700';
+type Weight = '400' | '600'; // Book and Demi: the only All Round Gothic files (D82, D84)
 
 // §3.3: Arabic body and names use taller lines for diacritics.
 const arabic: Partial<Record<TypeVariant, TypeVariant>> = { body: 'arBody', headline: 'arHeadline' };

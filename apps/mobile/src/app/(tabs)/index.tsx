@@ -187,7 +187,7 @@ export default function Home() {
             {/* The screen's heading, now that the wordmark is an image. */}
             <T variant="brandTitle" color={c.bandLabel} accessibilityRole="header">
               {name ? t(`home.greeting.${period}`, { name }) : t(`home.greeting.${period}Anon`)}
-              <T variant="brandTitle" color={c.gold}>
+              <T variant="brandTitle" color={c.bandLabel}>
                 .
               </T>
             </T>

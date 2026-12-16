@@ -23,7 +23,7 @@ export function LevelOption({ level, title, description, selected, onPress }: Pr
       onPress={onPress}
       style={({ pressed }) => [
         styles.row,
-        { backgroundColor: c.surface },
+        { backgroundColor: c.surface, borderWidth: 1, borderColor: c.separator },
         selected && { borderWidth: component.interestTile.selectedBorder, borderColor: c.brand },
         pressed && styles.pressed,
       ]}

@@ -123,6 +123,8 @@ export function GlassLens({
   bottom,
   fill,
   shadow,
+  border,
+  borderWidth,
 }: {
   lens: Lens;
   radius: number;
@@ -130,6 +132,8 @@ export function GlassLens({
   bottom: number;
   fill: string;
   shadow?: string;
+  border?: string;
+  borderWidth?: number;
 }) {
   const { pos, goal, pressed, width } = lens;
   const move = useAnimatedStyle(() => {
@@ -147,7 +151,16 @@ export function GlassLens({
   return (
     <Animated.View pointerEvents="none" style={[styles.lens, { top, bottom, width }, move]}>
       <View
-        style={[StyleSheet.absoluteFill, { borderRadius: radius, backgroundColor: fill, boxShadow: shadow }]}
+        style={[
+          StyleSheet.absoluteFill,
+          {
+            borderRadius: radius,
+            backgroundColor: fill,
+            boxShadow: shadow,
+            borderColor: border,
+            borderWidth,
+          },
+        ]}
       />
     </Animated.View>
   );

@@ -29,12 +29,12 @@ export function DeparturesBoard({ title, rows }: { title: string; rows: Departur
       style={[
         styles.board,
         { backgroundColor: c.board },
-        scheme === 'dark' && { borderWidth: StyleSheet.hairlineWidth, borderColor: c.boardLine },
+        scheme === 'dark' && { borderWidth: 1, borderColor: c.boardLine },
       ]}
     >
       <T
         variant="footnote"
-        weight="700"
+        weight="600"
         color={c.bandLabel2}
         accessibilityRole="header"
         accessibilityLabel={title}
@@ -55,7 +55,7 @@ export function DeparturesBoard({ title, rows }: { title: string; rows: Departur
           ]}
         >
           <View style={styles.when}>
-            <T variant="title3" weight="700" color={c.bandLabel} style={styles.digits}>
+            <T variant="title3" weight="600" color={c.bandLabel} style={styles.digits}>
               {r.time}
             </T>
             {r.day ? (
@@ -65,7 +65,7 @@ export function DeparturesBoard({ title, rows }: { title: string; rows: Departur
             ) : null}
           </View>
           <View style={styles.text}>
-            <T variant="subheadline" weight="700" color={c.bandLabel}>
+            <T variant="subheadline" weight="600" color={c.bandLabel}>
               {r.title}
             </T>
             <T variant="footnote" color={c.bandLabel2}>
@@ -87,7 +87,7 @@ const styles = StyleSheet.create({
     gap: d.padH,
     paddingHorizontal: d.padH,
     paddingVertical: d.padV,
-    borderTopWidth: StyleSheet.hairlineWidth,
+    borderTopWidth: 1,
   },
   when: { width: d.timeWidth },
   digits: { fontVariant: ['tabular-nums'] },

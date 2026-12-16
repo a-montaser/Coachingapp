@@ -148,8 +148,8 @@ export default function InstructorProfile() {
               {[disciplineLabel, p.levels].filter(Boolean).join(' · ')}
             </T>
             <View style={styles.facts}>
-              <Icon name="star" size={component.instructorCard.starSize} color={c.gold} />
-              <T variant="footnote" weight="700">
+              <Icon name="star" size={component.instructorCard.starSize} color={c.label} />
+              <T variant="footnote" weight="600">
                 {n(p.rating_avg)}
               </T>
               <T variant="footnote">

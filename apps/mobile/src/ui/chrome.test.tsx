@@ -140,16 +140,18 @@ test('TabBar for a signed-in instructor: Messages and Profile only; minimised it
   expect(onSelect).toHaveBeenCalledWith('profile');
 });
 
-test('status without colour (D82): warnings and errors carry an alert icon, confirmed a tick', async () => {
+test('status without colour (D82, D84): warnings an alert icon, errors an info icon, confirmed a tick, waiting a clock', async () => {
   // SF Symbol names reach the native view as props, so the rendered tree shows which icon is drawn.
   const tree = () => JSON.stringify(screen.toJSON());
   await render(<Banner text="Payment failed" />);
   expect(tree()).toContain('exclamationmark.triangle');
   await render(<ErrorText>Wrong code</ErrorText>);
-  expect(tree()).toContain('exclamationmark.triangle');
+  expect(tree()).toContain('info.circle');
   expect(screen.getByText('Wrong code')).toBeOnTheScreen();
   await render(<Pill label="Confirmed" tone="ok" />);
   expect(tree()).toContain('checkmark');
+  await render(<Pill label="Payment due" tone="warn" />);
+  expect(tree()).toContain('clock');
   await render(<Pill label="Ends soon" tone="neutral" />);
   expect(tree()).not.toContain('checkmark');
 });

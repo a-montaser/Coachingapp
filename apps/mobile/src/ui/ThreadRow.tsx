@@ -50,7 +50,7 @@ export function ThreadRow({ name, time, context, lastMessage, unread, unreadLabe
         <View style={styles.line}>
           <T
             variant="subheadline"
-            weight={bold ? '700' : undefined}
+            weight={bold ? '600' : undefined}
             color={bold ? c.label : c.label2}
             numberOfLines={1}
             style={styles.grow}
@@ -59,7 +59,7 @@ export function ThreadRow({ name, time, context, lastMessage, unread, unreadLabe
           </T>
           {bold && (
             <View style={[styles.badge, { backgroundColor: c.brand }]}>
-              <T variant="caption1" weight="700" color={c.onBrand}>
+              <T variant="caption1" weight="600" color={c.onBrand}>
                 {unread}
               </T>
             </View>

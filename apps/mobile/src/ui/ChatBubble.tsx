@@ -29,7 +29,7 @@ type Props = {
 const cb = component.chatBubble;
 const sw = component.replySwipe;
 
-/** §5 Chat bubble: max width 260, radius 20 with a 6 pt tail corner; theirs `surface-2`, mine `brand`. */
+/** DS Chat (D84): radius 20 with a 6 pt tail; theirs sunken/ink, mine action; a quote is a 2 pt rule. */
 export function ChatBubble({
   mine,
   body,
@@ -87,18 +87,12 @@ export function ChatBubble({
             {quote && (
               <Pressable
                 onPress={quote.onPress}
-                style={[
-                  styles.quote,
-                  {
-                    backgroundColor: mine ? c.brandTint : c.surface,
-                    borderStartColor: mine ? c.gold : c.brand,
-                  },
-                ]}
+                style={[styles.quote, { borderStartColor: mine ? c.onBrand : c.brand }]}
               >
-                <T variant="caption1" weight="700" numberOfLines={1}>
+                <T variant="caption1" weight="600" color={mine ? c.onBrand : c.label} numberOfLines={1}>
                   {quote.name}
                 </T>
-                <T variant="footnote" color={c.label2} numberOfLines={2}>
+                <T variant="footnote" color={mine ? c.onBrand : c.label2} numberOfLines={2}>
                   {quote.text}
                 </T>
               </Pressable>
@@ -106,15 +100,15 @@ export function ChatBubble({
             <T color={mine ? c.onBrand : c.label}>{body}</T>
           </View>
           {footer && !failed && (
-            <T variant="caption1" color={c.label2}>
+            <T variant="footnote" color={c.label2}>
               {footer}
             </T>
           )}
           {failed && (
             <Pressable accessibilityRole="button" onPress={failed.onRetry} hitSlop={space.space3}>
               <View style={styles.failed}>
-                <Icon name="alert" size={component.notice.iconSize} color={c.danger} />
-                <T variant="caption1" weight="600" color={c.danger}>
+                <Icon name="info" size={component.notice.iconSize} color={c.label} />
+                <T variant="footnote" weight="600" color={c.label}>
                   {failed.label}
                 </T>
               </View>
@@ -140,7 +134,6 @@ const styles = StyleSheet.create({
   },
   quote: {
     borderStartWidth: sw.quoteBar,
-    borderRadius: sw.quoteRadius,
     paddingHorizontal: space.space2,
     paddingVertical: space.space1,
   },

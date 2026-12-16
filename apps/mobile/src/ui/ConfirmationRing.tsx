@@ -38,9 +38,9 @@ export function ConfirmationRing({ label }: { label: string }) {
   const tickStyle = useAnimatedStyle(() => ({ transform: [{ scale: tick.value }] }));
   return (
     <View accessible accessibilityRole="image" accessibilityLabel={label} style={styles.box}>
-      <Animated.View style={[styles.ring, { borderColor: c.gold }, ringStyle]} />
+      <Animated.View style={[styles.ring, { borderColor: c.brand }, ringStyle]} />
       <Animated.View style={tickStyle}>
-        <Icon name="check" size={r.tickSize} color={c.gold} />
+        <Icon name="check" size={r.tickSize} color={c.brandText} />
       </Animated.View>
     </View>
   );

@@ -16,8 +16,9 @@ export default function Welcome() {
   const w = component.welcome;
   return (
     <View style={[styles.screen, { backgroundColor: c.surface }]}>
-      <View style={[styles.hero, { backgroundColor: c.brand }]}>
-        <Logo kind="logoSlogan" color={c.onBrand} height={w.logoHeight} label={t('brand.logo')} />
+      {/* DS brand panel (D84): Process Blue with the white logo, the same in both themes. */}
+      <View style={[styles.hero, { backgroundColor: component.splash.bg }]}>
+        <Logo kind="logoSlogan" color={component.splash.ink} height={w.logoHeight} label={t('brand.logo')} />
       </View>
       <View style={[styles.top, { top: insets.top + space.space2 }]}>
         <Button

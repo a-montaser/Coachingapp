@@ -26,15 +26,12 @@ export function SessionRow({ date, title, meta, highlight, price, onPress, divid
       accessibilityRole="button"
       accessibilityLabel={[title, meta, highlight, price].filter(Boolean).join(', ')}
       onPress={onPress}
-      style={[
-        styles.row,
-        divided && { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: c.separator },
-      ]}
+      style={[styles.row, divided && { borderTopWidth: 1, borderTopColor: c.separator }]}
     >
       <DateTile date={date} />
       <View style={styles.text}>
         <T variant="headline">{title}</T>
-        <T variant="footnote" color={c.label2}>
+        <T variant="subheadline" color={c.label2}>
           {meta}
         </T>
         {highlight && (
@@ -43,7 +40,7 @@ export function SessionRow({ date, title, meta, highlight, price, onPress, divid
           </T>
         )}
       </View>
-      <T variant="subheadline" weight={component.price.weight} color={c.brandText}>
+      <T variant="headline" weight={component.price.weight}>
         {price}
       </T>
     </Pressable>

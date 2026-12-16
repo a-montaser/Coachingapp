@@ -65,7 +65,7 @@ export default function Verify() {
       keyboardShouldPersistTaps="handled"
       contentContainerStyle={[styles.body, { paddingTop: insets.top + space.space2, backgroundColor: c.bg }]}
     >
-      <IconButton icon="back" accessibilityLabel={t('common.back')} floating onPress={() => router.back()} />
+      <IconButton icon="back" accessibilityLabel={t('common.back')} onPress={() => router.back()} />
       <T variant="largeTitle" accessibilityRole="header">
         {t('auth.codeTitle')}
       </T>

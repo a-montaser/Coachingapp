@@ -64,7 +64,7 @@ export function NavigationBar({
 
   const action = (a: NavAction) =>
     a.icon ? (
-      <IconButton icon={a.icon} accessibilityLabel={a.label} onPress={a.onPress} color={c.glassLabel} />
+      <IconButton icon={a.icon} accessibilityLabel={a.label} onPress={a.onPress} />
     ) : (
       <Pressable accessibilityRole="button" onPress={a.onPress} style={styles.textAction}>
         <T variant="headline" weight="400" color={c.glassLabel}>

@@ -31,7 +31,7 @@ export function FilterButton({ count, onPress }: { count: number; onPress: () =>
       {count > 0 && (
         // Page-coloured badge with brand text: Process Blue under it was below 4.5:1 for the count (D82).
         <View style={[styles.badge, { backgroundColor: c.bg, borderColor: c.brand }]}>
-          <T variant="caption1" weight="700" color={c.brandText} fit={1}>
+          <T variant="caption1" weight="600" color={c.brandText} fit={1}>
             {formatNumber(count, lang)}
           </T>
         </View>

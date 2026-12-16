@@ -2,7 +2,6 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { GestureDetector } from 'react-native-gesture-handler';
 import { component, radius, touch } from '@cfa/tokens';
 import { useTheme } from '@/theme/useTheme';
-import { Glass } from './Glass';
 import { GlassLens, useGlassLens } from './GlassLens';
 import { T } from './T';
 
@@ -29,7 +28,8 @@ export function SegmentedControl({ segments, selectedIndex, onChange, accessibil
     onChange,
   });
   return (
-    <Glass radius={radius.pill}>
+    // DS SegmentedControl (D84): sunken track; the chosen segment is a surface pill with a control-border edge.
+    <View style={[styles.box, { backgroundColor: c.surface2 }]}>
       <GestureDetector gesture={lens.gesture}>
         <View
           accessibilityRole="tablist"
@@ -42,8 +42,9 @@ export function SegmentedControl({ segments, selectedIndex, onChange, accessibil
             radius={radius.pill}
             top={seg.padding}
             bottom={seg.padding}
-            // Khatwa (D82): the chosen segment is solid brand, like chosen chips; light grey was hard to see.
-            fill={c.brand}
+            fill={c.surface}
+            border={c.controlBorder}
+            borderWidth={seg.outline}
           />
           {segments.map((label, i) => {
             const selected = i === selectedIndex;
@@ -60,8 +61,8 @@ export function SegmentedControl({ segments, selectedIndex, onChange, accessibil
                 <T
                   fit={1}
                   variant="subheadline"
-                  weight={seg.weight}
-                  color={selected ? c.onBrand : c.label2}
+                  weight={selected ? seg.selectedWeight : seg.weight}
+                  color={selected ? c.label : c.label2}
                   numberOfLines={1}
                 >
                   {label}
@@ -71,11 +72,12 @@ export function SegmentedControl({ segments, selectedIndex, onChange, accessibil
           })}
         </View>
       </GestureDetector>
-    </Glass>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
+  box: { borderRadius: radius.pill },
   track: { flexDirection: 'row', minHeight: seg.height, padding: seg.padding },
   segment: { flex: 1, borderRadius: radius.pill, alignItems: 'center', justifyContent: 'center' },
 });

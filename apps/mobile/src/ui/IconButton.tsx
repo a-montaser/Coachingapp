@@ -1,7 +1,6 @@
 import { Pressable, StyleSheet, View } from 'react-native';
 import { component, radius } from '@cfa/tokens';
 import { useTheme } from '@/theme/useTheme';
-import { Glass } from './Glass';
 import { Icon, type IconName } from './Icon';
 
 type Props = {
@@ -9,10 +8,8 @@ type Props = {
   /** Required: icon-only buttons are always labelled (§5, §12). */
   accessibilityLabel: string;
   onPress: () => void;
-  /** Glass when it floats over content (§5). */
+  /** Over a photo, the map or a brand panel: DS white ground with a navy icon, in both themes. */
   floating?: boolean;
-  /** Variant of the clear glass over photos and maps. */
-  overMedia?: boolean;
   color?: string;
   disabled?: boolean;
   /** For the end-to-end journey (Maestro). */
@@ -20,25 +17,11 @@ type Props = {
 };
 
 const size = component.iconButton.size;
+const onMedia = component.button.onBrand;
 
-export function IconButton({
-  icon,
-  accessibilityLabel,
-  onPress,
-  floating,
-  overMedia,
-  color,
-  disabled,
-  testID,
-}: Props) {
+/** DS IconButton (D84): 44 pill, sunken ground with an ink icon; white with navy over media. */
+export function IconButton({ icon, accessibilityLabel, onPress, floating, color, disabled, testID }: Props) {
   const { c } = useTheme();
-  const glyph = (
-    <Icon
-      name={icon}
-      size={component.iconButton.iconSize}
-      color={color ?? (floating ? c.glassLabel : c.label)}
-    />
-  );
   return (
     <Pressable
       accessibilityRole="button"
@@ -48,13 +31,13 @@ export function IconButton({
       disabled={disabled}
       onPress={onPress}
     >
-      {floating ? (
-        <Glass radius={radius.pill} style={styles.box}>
-          {glyph}
-        </Glass>
-      ) : (
-        <View style={styles.box}>{glyph}</View>
-      )}
+      <View style={[styles.box, { backgroundColor: floating ? onMedia.fill : c.surface2 }]}>
+        <Icon
+          name={icon}
+          size={component.iconButton.iconSize}
+          color={disabled ? c.label3 : (color ?? (floating ? onMedia.ink : c.label))}
+        />
+      </View>
     </Pressable>
   );
 }

@@ -54,12 +54,7 @@ export default function SignUp() {
           { paddingTop: insets.top + space.space2, backgroundColor: c.bg },
         ]}
       >
-        <IconButton
-          icon="back"
-          accessibilityLabel={t('common.back')}
-          floating
-          onPress={() => router.back()}
-        />
+        <IconButton icon="back" accessibilityLabel={t('common.back')} onPress={() => router.back()} />
         <T variant="largeTitle" accessibilityRole="header">
           {t('auth.phoneTitle')}
         </T>

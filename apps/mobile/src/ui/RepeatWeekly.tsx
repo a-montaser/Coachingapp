@@ -23,7 +23,7 @@ export function RepeatWeekly({ weeks, max, onChange, title, subtitle, span, labe
   const { c } = useTheme();
   const on = weeks > 1;
   return (
-    <View style={[styles.box, { backgroundColor: c.surface }]}>
+    <View style={[styles.box, { backgroundColor: c.surface, borderWidth: 1, borderColor: c.separator }]}>
       <View style={styles.row}>
         <View style={styles.grow}>
           <T>{title}</T>

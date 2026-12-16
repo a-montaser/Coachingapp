@@ -132,7 +132,7 @@ export function TabBar({
         {tab === 'messages' && unreadMessages > 0 && (
           // Khatwa (D82): one blue for everything that asks for attention, never red.
           <View style={[styles.badge, { backgroundColor: c.brand }]}>
-            <T variant="caption1" weight="700" color={c.onBrand}>
+            <T variant="caption1" weight="600" color={c.onBrand} style={styles.small}>
               {formatNumber(unreadMessages, lang)}
             </T>
           </View>
@@ -140,8 +140,9 @@ export function TabBar({
       </View>
       <T
         variant="caption1"
-        weight={selected ? '700' : tb.labelWeight}
+        weight={tb.labelWeight}
         color={selected ? c.brandText : c.label2}
+        style={styles.small}
         fit={1}
       >
         {t(`tabs.${tab}`)}
@@ -155,7 +156,7 @@ export function TabBar({
       <Animated.View key="min" entering={pop} style={[styles.wrap, { bottom }, styles.minRow]}>
         <Pressable accessibilityRole="button" accessibilityLabel={label(active)} onPress={onRestore}>
           <Glass radius={radius.pill}>
-            <View style={[styles.minTab, { backgroundColor: c.glassSelected }]}>
+            <View style={styles.minTab}>
               <TabIcon tab={active} color={c.brandText} />
               <T variant="subheadline" weight="600" color={c.brandText} fit={1}>
                 {t(`tabs.${active}`)}
@@ -184,7 +185,8 @@ export function TabBar({
               radius={radius.pill}
               top={tb.padding}
               bottom={tb.padding}
-              fill={c.glassSelected}
+              // DS TabBar (D84): no selected background; the lens keeps only the drag behaviour.
+              fill="transparent"
             />
             {tabs.map((tab) => {
               const selected = tab === active;
@@ -211,6 +213,7 @@ export function TabBar({
 
 const styles = StyleSheet.create({
   wrap: { position: 'absolute', start: tb.inset, end: tb.inset },
+  small: { fontSize: tb.labelSize, lineHeight: tb.badgeSize },
   bar: { flexDirection: 'row', minHeight: tb.height, padding: tb.padding },
   tab: { flex: 1, borderRadius: radius.pill, minHeight: tb.tabHeight, justifyContent: 'center' },
   tabInner: { alignItems: 'center', gap: space.space1 / 2, paddingHorizontal: space.space1 },

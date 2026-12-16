@@ -42,7 +42,7 @@ const BAR_CLEARANCE =
  * `?slot=` preselects that date (from Home, Explore or the instructor's list).
  */
 export default function Workshop() {
-  const { c, shadow } = useTheme();
+  const { c } = useTheme();
   const { t } = useTranslation();
   const lang = useLang();
   const insets = useSafeAreaInsets();
@@ -257,7 +257,10 @@ export default function Workshop() {
 
           <View style={styles.facts}>
             {facts.map((f) => (
-              <View key={f.key} style={[styles.fact, { backgroundColor: c.surface, boxShadow: shadow.card }]}>
+              <View
+                key={f.key}
+                style={[styles.fact, { backgroundColor: c.surface, borderColor: c.separator }]}
+              >
                 <IconTile icon={f.icon} />
                 <T variant="headline">{f.title}</T>
                 <T variant="footnote" color={c.label2}>
@@ -305,5 +308,12 @@ const styles = StyleSheet.create({
   pill: { flexDirection: 'row' },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: space.space2 },
   facts: { flexDirection: 'row', flexWrap: 'wrap', gap: space.space3 },
-  fact: { flexGrow: 1, flexBasis: '40%', borderRadius: radius.lg, padding: space.space4, gap: space.space1 },
+  fact: {
+    flexGrow: 1,
+    flexBasis: '40%',
+    borderRadius: radius.md,
+    borderWidth: 1,
+    padding: space.space4,
+    gap: space.space1,
+  },
 });

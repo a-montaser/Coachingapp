@@ -6,7 +6,6 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { component, layout, motion, radius, space } from '@cfa/tokens';
 import { useA11y } from '@/theme/useA11y';
 import { useTheme } from '@/theme/useTheme';
-import { Glass } from './Glass';
 import { Icon, type IconName } from './Icon';
 import { T } from './T';
 
@@ -19,7 +18,7 @@ export const showToast = (message: string) => useToast.setState({ message });
 
 type Props = { message: string; icon?: IconName; visible: boolean; onHide: () => void };
 
-/** §5, §8: glass capsule near the top, holds ~2.6 s, announced to VoiceOver. */
+/** §8 toast near the top, holds ~2.6 s, announced to VoiceOver; it looks like a DS Notice (D84). */
 export function Toast({ message, icon, visible, onHide }: Props) {
   const { c } = useTheme();
   const { reduceMotion } = useA11y();
@@ -41,14 +40,12 @@ export function Toast({ message, icon, visible, onHide }: Props) {
       pointerEvents="none"
       style={[styles.wrap, { top: insets.top + space.space2 }]}
     >
-      <Glass radius={radius.pill}>
-        <View style={styles.row} accessibilityLiveRegion="polite">
-          {icon && <Icon name={icon} size={component.button.iconSize} color={c.glassLabel} />}
-          <T variant="subheadline" weight={component.toast.weight} color={c.glassLabel}>
-            {message}
-          </T>
-        </View>
-      </Glass>
+      <View style={[styles.row, { backgroundColor: c.brandTint }]} accessibilityLiveRegion="polite">
+        <Icon name={icon ?? 'info'} size={component.notice.iconSize} color={c.label} />
+        <T variant="callout" color={c.label} style={styles.text}>
+          {message}
+        </T>
+      </View>
     </Animated.View>
   );
 }
@@ -59,7 +56,9 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: space.space2,
-    paddingHorizontal: space.space4,
-    paddingVertical: space.space3,
+    borderRadius: radius.md,
+    paddingHorizontal: component.notice.padH,
+    paddingVertical: component.notice.padV,
   },
+  text: { flexShrink: 1 },
 });

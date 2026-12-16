@@ -75,17 +75,17 @@ Each task ends with `npm run check`, CI green and the owner's iPhone check, like
 
 ## Progress (16 Dec 2026)
 
-| Task                | State                            | Evidence                                                                                                                                                                                  |
-| ------------------- | -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| K1 Tokens           | Done                             | `docs/BRAND.md` → `generated.ts`; token tests incl. a WCAG 4.5:1 check of 13 text/background pairs in both themes                                                                         |
-| K2 Type             | Done                             | All Round Gothic Book/Demi via `T` and the text fields; trial files git-ignored, system font without them                                                                                 |
-| K3 Name, logo, copy | Done                             | "Khatwa" display name; `Logo` component on Welcome and Home; share, calendar and Paymob strings                                                                                           |
-| K4 Components       | Done for colour, depth and shape | Flat `Glass`, flat tab bar on iOS, no shadows, hairlines on tray and map pins                                                                                                             |
-| K5 Status           | Done                             | Alert icon + words on Banner, `ErrorText` (8 screens), failed chat messages; tick on confirmed pills; blue badges                                                                         |
-| K6 Screens          | Code pass done                   | Contrast fixes (departures board, Filters badge); visual check from the CI screenshots and the owner's iPhone                                                                             |
-| K7 Icon and splash  | Done                             | Icon; native splash (figure on blue) and the opening animation, figure → K → KHATWA (D83)                                                                                                 |
-| K8 Tests and CI     | Done                             | 174 jest tests; CI run 49782318494 green (checks, database, Edge Functions, Android journey); the journey now saves a screenshot of every step and a dark-mode pass to `e2e-output/shots` |
-| K9 Docs             | Done                             | D82, CLAUDE.md, PRODUCT.md, DESIGN.md note, this table, `manual-test.md`                                                                                                                  |
+| Task                | State                      | Evidence                                                                                                                                                                                  |
+| ------------------- | -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| K1 Tokens           | Done                       | `docs/BRAND.md` → `generated.ts`; token tests incl. a WCAG 4.5:1 check of 13 text/background pairs in both themes                                                                         |
+| K2 Type             | Done                       | All Round Gothic Book/Demi via `T` and the text fields; trial files git-ignored, system font without them                                                                                 |
+| K3 Name, logo, copy | Done                       | "Khatwa" display name; `Logo` component on Welcome and Home; share, calendar and Paymob strings                                                                                           |
+| K4 Components       | Done, DS conformance (D84) | Every `ui/` component checked against the design system's component specs: control-border, sunken fields, caps status pills, line-edged cards                                             |
+| K5 Status           | Done                       | Alert icon on warnings, info icon on errors (D84); tick on Confirmed, clock on waiting pills; blue badges                                                                                 |
+| K6 Screens          | Code pass done             | Contrast fixes (departures board, Filters badge); visual check from the CI screenshots and the owner's iPhone                                                                             |
+| K7 Icon and splash  | Done                       | Icon; native splash (figure on blue) and the opening animation, figure → K → KHATWA (D83)                                                                                                 |
+| K8 Tests and CI     | Done                       | 174 jest tests; CI run 49782318494 green (checks, database, Edge Functions, Android journey); the journey now saves a screenshot of every step and a dark-mode pass to `e2e-output/shots` |
+| K9 Docs             | Done                       | D82, CLAUDE.md, PRODUCT.md, DESIGN.md note, this table, `manual-test.md`                                                                                                                  |
 
 ### Owner's iPhone check
 

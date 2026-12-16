@@ -187,7 +187,7 @@ export default function Explore() {
 
       <View style={styles.resultRow}>
         <T variant="footnote" color={c.label2} style={styles.grow} accessibilityLiveRegion="polite">
-          <T variant="footnote" weight="700">
+          <T variant="footnote" weight="600">
             {t(workshopsTab ? 'explore.workshops' : 'explore.coaches', {
               count,
               n: formatNumber(count, lang),

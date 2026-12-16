@@ -186,7 +186,7 @@ export function CategoryTray({ visible, selected, onSelect, onClose }: Props) {
             accessibilityLabel={t('category.trayTitle')}
             style={[
               styles.card,
-              { backgroundColor: c.bg, borderColor: c.separator, borderWidth: StyleSheet.hairlineWidth },
+              { backgroundColor: c.bg, borderColor: c.separator, borderWidth: 1 },
               cardStyle,
             ]}
           >
@@ -267,7 +267,7 @@ const styles = StyleSheet.create({
   header: { flexDirection: 'row', alignItems: 'flex-start', gap: space.space3, paddingBottom: tr.headerGap },
   flex: { flex: 1 },
   close: { width: tr.closeSize, height: tr.closeSize, alignItems: 'center', justifyContent: 'center' },
-  hairline: { height: StyleSheet.hairlineWidth },
+  hairline: { height: 1 },
   row: { minHeight: tr.rowHeight, flexDirection: 'row', alignItems: 'center', gap: tr.rowGap },
   rowLabel: { fontSize: tr.labelSize, letterSpacing: tr.labelTracking },
   radio: {

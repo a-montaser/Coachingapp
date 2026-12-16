@@ -26,8 +26,12 @@ export function OtpBoxes({ value, onChange, disabled }: Props) {
             key={i}
             style={[
               styles.box,
-              { backgroundColor: c.surface },
-              current && { borderWidth: otp.ring, borderColor: c.brand },
+              // DS field look (D84): sunken, control-border; the current box takes an action ring.
+              {
+                backgroundColor: c.surface2,
+                borderWidth: current ? otp.ring : component.textField.outline,
+                borderColor: current ? c.brand : c.controlBorder,
+              },
             ]}
           >
             <T variant="title2" accessibilityElementsHidden importantForAccessibility="no">
@@ -61,7 +65,7 @@ const styles = StyleSheet.create({
   box: {
     flex: 1,
     height: otp.boxHeight,
-    borderRadius: radius.md,
+    borderRadius: radius.sm,
     alignItems: 'center',
     justifyContent: 'center',
   },

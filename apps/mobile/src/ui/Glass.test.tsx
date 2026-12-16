@@ -17,7 +17,7 @@ beforeEach(() =>
   }),
 );
 
-test('chrome is flat (D82): solid glass-frosted with a glass-stroke hairline, in light and dark', async () => {
+test('chrome is flat (D82): solid glass-frosted with a 1 pt glass-stroke line (D84), in light and dark', async () => {
   await render(
     <Glass radius={20}>
       <Text>x</Text>
@@ -26,7 +26,7 @@ test('chrome is flat (D82): solid glass-frosted with a glass-stroke hairline, in
   let style = flat(screen.getByText('x').parent?.props.style);
   expect(style).toMatchObject({
     backgroundColor: light.glassFrosted,
-    borderWidth: 0.5,
+    borderWidth: 1,
     borderColor: light.glassStroke,
   });
 

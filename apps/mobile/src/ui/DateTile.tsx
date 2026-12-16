@@ -7,17 +7,19 @@ import { T } from './T';
 
 const d = component.dateTile;
 
-/** §5 Date tile: brand-tint / brand-text; past bookings use neutral grey. */
+/** DS time block (D84): navy with white in light, brand tint with ink in dark; past bookings sunken grey. */
 export function DateTile({ date, past = false }: { date: Date; past?: boolean }) {
-  const { c } = useTheme();
+  const { c, scheme } = useTheme();
   const lang = useLang();
-  const fg = past ? c.label2 : c.brandText;
-  const caps = { fontSize: d.capsSize } as const;
+  const dark = scheme === 'dark';
+  const fg = past ? c.label2 : dark ? c.label : c.bandLabel;
+  const bg = past ? c.surface2 : dark ? c.brandTint : c.band;
+  const caps = { fontSize: d.capsSize, letterSpacing: d.capsTracking } as const;
   return (
     <View
       accessible
       accessibilityLabel={formatFullDate(date, lang)}
-      style={[styles.tile, { backgroundColor: past ? c.surface2 : c.brandTint }]}
+      style={[styles.tile, { backgroundColor: bg }]}
     >
       <T fit={1} variant="caption1" color={fg} weight={d.capsWeight} style={caps}>
         {formatWeekday(date, lang).toUpperCase()}

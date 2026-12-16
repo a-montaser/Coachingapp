@@ -1,5 +1,5 @@
 import { StyleSheet, View } from 'react-native';
-import { component, radius, space } from '@cfa/tokens';
+import { component, space } from '@cfa/tokens';
 import { useTheme } from '@/theme/useTheme';
 import { Button } from './Button';
 import { Icon, type IconName } from './Icon';
@@ -9,18 +9,18 @@ type Props = { icon: IconName; title: string; body: string; action?: { label: st
 
 const e = component.emptyState;
 
-/** §5 Empty state: centred 56 pt round icon tile, headline, one footnote sentence, one plain small button. */
+/** DS EmptyState (D84): 64 brand-tint mark with a link icon, title-3, one subheadline sentence, one small button. */
 export function EmptyState({ icon, title, body, action }: Props) {
   const { c } = useTheme();
   return (
     <View style={styles.wrap}>
-      <View style={[styles.tile, { backgroundColor: c.surface2 }]}>
-        <Icon name={icon} size={e.iconSize} color={c.label2} />
+      <View style={[styles.tile, { backgroundColor: c.brandTint }]}>
+        <Icon name={icon} size={e.iconSize} color={c.brandText} />
       </View>
-      <T variant="headline" style={styles.center} accessibilityRole="header">
+      <T variant="title3" style={styles.center} accessibilityRole="header">
         {title}
       </T>
-      <T variant="footnote" color={c.label2} style={styles.center}>
+      <T variant="subheadline" color={c.label2} style={styles.center}>
         {body}
       </T>
       {action && <Button label={action.label} size="small" onPress={action.onPress} />}
@@ -33,7 +33,7 @@ const styles = StyleSheet.create({
   tile: {
     width: e.iconTile,
     height: e.iconTile,
-    borderRadius: radius.pill,
+    borderRadius: e.radius,
     alignItems: 'center',
     justifyContent: 'center',
   },

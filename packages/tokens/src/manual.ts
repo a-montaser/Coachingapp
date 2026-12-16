@@ -45,45 +45,49 @@ export const homeIndicator = { height: 5, fromBottom: 8 } as const;
 export const component = {
   text: { minFontScale: 0.75 /* provisional: how far a label may shrink instead of breaking a word */ },
   glass: {
-    rim: 0.5,
+    rim: 1, // DS: 1 px line edge on bars and cards (D84)
     rimProminent: 1,
     frostedProminentBorder: 1.5,
     contrastRim: 1.5,
-    prominentWeight: '700',
+    prominentWeight: '600',
     sheenOpacity: 0.35,
   }, // §4.2, §4.3, DS .glass::before
   button: {
-    height: 54, // owner revision (D55): the prototype's fuller pill
-    smallHeight: 38,
+    height: 52, // DS control-height (D84)
+    smallHeight: 36, // DS .btn.sm
     weight: '600',
-    primaryWeight: '700',
-    outline: 1,
+    primaryWeight: '600',
+    outline: 1.5, // DS secondary: 1.5 control-border
+    // DS on-brand: white with navy text on a brand panel or photo, the same in both themes.
+    onBrand: { fill: '#ffffff', ink: '#001e43' },
     padding: 24,
     smallPadding: 16,
     iconSize: icon.small,
     reasonGap: 6,
   }, // §5, DS .btn .why
   iconButton: { size: 44, iconSize: icon.regular }, // §5, DS .icbtn
-  chip: { height: 36, weight: '600', padding: 14, outline: 1 }, // §5, DS .chip
-  pill: { height: 24, weight: '600', padding: 10, iconSize: 12, gap: 4 }, // §5, DS .pill; status icon (D82)
-  notice: { iconSize: 16 }, // D82: alert icon on banners and inline errors
+  chip: { height: 36, weight: '400', selectedWeight: '600', padding: 14, outline: 1.5 }, // DS Chip (D84)
+  pill: { height: 24, weight: '600', padding: 10, iconSize: 14, gap: 4, tracking: 0.48 }, // DS StatusPill: caption caps, .04em (D84)
+  notice: { iconSize: 16, padV: 12, padH: 16 }, // DS Notice (D84): icon, radius-card, padding 12/16
   monthCalendar: { day: 40, dot: 5, dotGap: 2, cellPad: 2, todayRing: 1.5 }, // owner revision D54
   // Home's "Starting soon near you" board (owner's pick, D58): up to 4 rows, today and tomorrow, within 15 km.
   departures: { rows: 4, nearKm: 15, timeWidth: 58, padH: 14, padV: 10, titleTracking: 1.5 },
   filterButton: { size: 44, iconSize: 20, badge: 20, badgePad: 5, badgeOffset: 6, badgeBorder: 2 }, // owner's prototype Explore
   searchField: { height: 44, padding: 14, iconSize: icon.small }, // §5, DS .search
-  segmented: { height: 40, padding: 3, weight: '600' }, // §5, DS .seg
+  // DS TextField (D84): 52 pill, 1.5 control-border; an error is a 2.5 ink outline.
+  textField: { height: 52, outline: 1.5, errorRing: 2.5 },
+  segmented: { height: 44, padding: 4, weight: '400', selectedWeight: '600', outline: 1.5 }, // DS SegmentedControl (D84)
   groupedList: {
     rowMinHeight: 56,
     padding: 16,
     paddingVertical: 10,
-    iconTile: 32,
-    iconTileRadius: 9,
+    iconTile: 36, // DS ListRow icon tile 36 at radius-sm
+    iconTileRadius: 12,
     iconSize: icon.small,
-    separatorInset: 60,
+    separatorInset: 64,
   }, // §5, DS .group .li
   // Owner revision D54: smaller cards, less to scroll through.
-  instructorCard: { padding: 8, photoWidth: 76, photoHeight: 92, infoGap: 3, starSize: icon.xsmall }, // §5, DS .coach
+  instructorCard: { padding: 16, photoWidth: 76, photoHeight: 92, infoGap: 3, starSize: icon.xsmall }, // §5, DS .coach
   workshopCard: {
     bannerRailHeight: 104, // owner revision D54: smaller (was 126, canvas Main .ws img)
     bannerFullHeight: 120, // was 150 (canvas Explore .wcard img)
@@ -94,22 +98,29 @@ export const component = {
     gap: 3,
     footerTop: 6,
   }, // §5, DS .ws
-  price: { fontSize: 15, weight: '700' }, // DS .price.t-sub
-  dateTile: { width: 56, height: 64, capsSize: 12, capsWeight: '700', daySize: 22, dayWeight: '700' }, // §5, DS .datetile
+  price: { fontSize: 15, weight: '600' }, // DS .price.t-sub
+  dateTile: {
+    width: 60,
+    height: 64,
+    capsSize: 12,
+    capsTracking: 0.72,
+    capsWeight: '600',
+    daySize: 22,
+    dayWeight: '600',
+  }, // §5, DS .datetile
   dayPicker: { emptyOpacity: 0.45, tileHeight: 68, gap: 8, numberSize: 20, dotSize: 5 }, // §5, DS .day
   timeSlot: {
     height: 44,
     columns: 3,
-    border: 1,
+    border: 1.5, // DS TimeSlot: 1.5 control-border
     startSize: 15,
     startWeight: '600',
     tailSize: 12,
-    tailWeight: '500',
+    tailWeight: '400', // DS TimeSlot span: 13 Book, ink-muted
     morningEndsHour: 12,
     eveningStartsHour: 17,
   }, // §5, DS .slot
   progress: { segments: 3, height: 4, radius: 2, gap: 6 }, // §5, DS .progress
-  toast: { fontSize: 15, weight: '600' }, // §5 (not in DS)
   navBar: {
     height: 52, // space reserved above content for the floating buttons
     padding: 4,
@@ -130,6 +141,7 @@ export const component = {
     tabHeight: 56,
     iconSize: icon.regular,
     labelWeight: '600',
+    labelSize: 11, // DS TabBar: 11 px Demi labels; badge 11/18
     miniHeight: 52,
     miniPadStart: 14,
     miniPadEnd: 18,
@@ -139,11 +151,11 @@ export const component = {
     badgeFromCentre: 4, // DS left: calc(50% + 4px)
   }, // §4.4, DS .tabbar .tab .tabmini .fab .badge
   bottomBar: { inset: 8, radius: 34, padTop: 12, padEnd: 12, padBottom: 22, padStart: 20, gap: 10 }, // §4.4, DS
-  sheet: { inset: 8, radius: 34, grabberWidth: 36, grabberHeight: 5 }, // §4.4
+  sheet: { inset: 8, radius: 28, grabberWidth: 36, grabberHeight: 5 }, // §4.4
   // Opening animation (D83): the figure tips into the K and HATWA slides out of it. Process Blue ground, as
   // the brand's "white on blue" logo files. figure = the figure's height, wordmark = KHATWA's width (pt).
   splash: {
-    bg: '#0082cb',
+    bg: '#0082cb', // DS brand panel: Process Blue
     ink: '#ffffff',
     figure: 120,
     wordmark: 280,
@@ -154,7 +166,7 @@ export const component = {
   welcome: { logoHeight: 150 }, // §7.1; logo with slogan on the brand panel (D82)
   homeWordmarkHeight: 18, // §7.4: the KHATWA wordmark image on the band (D82)
   homeBand: { overlap: 28, bounce: 600 }, // owner revision D55: next-session card overlap; pull-down cover
-  emptyState: { iconTile: 56, iconSize: 26 /* provisional */ }, // §5
+  emptyState: { iconTile: 64, iconSize: 28, radius: 18 }, // DS EmptyState: 64 mark at radius-icon (28.5%)
   chatBubble: { maxWidth: 260, radius: 20, tail: 6, padH: 14, padV: 8 /* provisional */, gap: 8 }, // §5 Chat bubbles
   threadRow: { photo: 48, gap: 12, padV: 10 /* provisional */, badge: 20, badgePad: 6 }, // §7.13 Messages
   composer: { minHeight: 44, maxHeight: 120 /* provisional */, padH: 14, padV: 10 }, // §7.13 Chat composer
@@ -162,8 +174,7 @@ export const component = {
   starRating: { size: 34, gap: 8 }, // §7.12 Rate sheet: five stars, 34 pt
   mapPin: { padH: 10, padV: 5, selectedScale: 1.15, delta: 0.12 /* provisional */ }, // §7.5 map view
   mapFab: { gap: 12 }, // D68 floating map/list button, above the tab bar
-  replySwipe: { activateAt: 12, threshold: 56, max: 80, arrowInset: 32, quoteBar: 3, quoteRadius: 8 }, // swipe to reply (D74, provisional)
-  phoneField: { minHeight: 56 }, // §7.2 (height not given: grouped-row height, provisional)
+  replySwipe: { activateAt: 12, threshold: 56, max: 80, arrowInset: 32, quoteBar: 2 }, // swipe to reply (D74, provisional); DS quote: 2 pt rule
   avatar: { iconRatio: 0.45 }, // silhouette size inside a photo slot
   profilePhoto: { size: 64, iconSize: 28 /* provisional */ }, // §7.14
   interestTile: {
@@ -172,7 +183,7 @@ export const component = {
     gap: 10,
     iconSize: 26,
     codeSize: 20,
-    codeWeight: '700',
+    codeWeight: '600',
     border: 1,
     selectedBorder: 1.5,
     tick: 22,
@@ -186,7 +197,7 @@ export const component = {
   confirmRing: { size: 88, stroke: 4, tickSize: 40 /* provisional */ }, // §5 Confirmation ring
   noteField: { minHeight: 88 /* provisional */ }, // §7.8 note
   stepper: { button: 36, iconSize: icon.small, valueWidth: 22 }, // §7.7, canvas Workshop .step
-  dateButton: { padV: 10, padH: 8, daySize: 20, fullOpacity: 0.45, border: 1 }, // §7.7, canvas Workshop .date
+  dateButton: { padV: 10, padH: 8, daySize: 20, fullOpacity: 0.45, border: 1.5 }, // §7.7, canvas Workshop .date
   disciplineRail: { width: 76, tile: 64, iconSize: 28, codeSize: 17, gap: 12 }, // §7.4 item 5, canvas Main .cat
   levels: {
     iconCircle: 56,
@@ -212,7 +223,7 @@ export const component = {
     padBottom: 10,
     headerGap: 16,
     titleSize: 20,
-    titleWeight: '700',
+    titleWeight: '600',
     closeSize: 36,
     closeIconSize: icon.regular,
     rowHeight: 56,

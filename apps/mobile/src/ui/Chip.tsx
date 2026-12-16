@@ -27,7 +27,7 @@ export function Chip({
   disabled = false,
 }: Props) {
   const { c } = useTheme();
-  // Owner revision (D55): white with a hairline at rest, filled brand blue when chosen (prototype .chip).
+  // DS Chip (D84): bg with a control-border outline at rest, action fill and Demi when chosen.
   const bg = selected ? c.brand : c.bg;
   return (
     <Pressable
@@ -40,14 +40,15 @@ export function Chip({
       style={[
         styles.chip,
         { backgroundColor: bg },
-        !selected && { borderWidth: chip.outline, borderColor: c.separator },
+        !selected && { borderWidth: chip.outline, borderColor: disabled ? c.separator : c.controlBorder },
       ]}
     >
       <T
         fit={1}
         variant="subheadline"
-        weight={chip.weight}
+        weight={selected ? chip.selectedWeight : chip.weight}
         color={selected ? c.onBrand : disabled ? c.label3 : c.label}
+        style={disabled && !selected ? styles.struck : undefined}
       >
         {label}
       </T>
@@ -63,4 +64,5 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  struck: { textDecorationLine: 'line-through' },
 });

@@ -37,6 +37,7 @@ const names = {
   appearance: { ios: 'circle.lefthalf.filled', android: 'contrast' },
   signOut: { ios: 'rectangle.portrait.and.arrow.right', android: 'logout' },
   clock: { ios: 'clock', android: 'schedule' },
+  info: { ios: 'info.circle', android: 'info' },
   card: { ios: 'creditcard', android: 'credit_card' },
   pin: { ios: 'mappin.and.ellipse', android: 'location_on' },
   bell: { ios: 'bell', android: 'notifications' },

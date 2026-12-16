@@ -21,11 +21,11 @@ export function DisciplineTile({
   const { c } = useTheme();
   return (
     <Pressable accessibilityRole="button" accessibilityLabel={label} onPress={onPress} style={styles.item}>
-      <View style={[styles.tile, { backgroundColor: c.surface }]}>
+      <View style={[styles.tile, { backgroundColor: c.surface, borderWidth: 1, borderColor: c.separator }]}>
         {icon ? (
           <Icon name={icon} size={rail.iconSize} color={c.brandText} />
         ) : (
-          <T weight="700" color={c.brandText} style={styles.code} fit={1}>
+          <T weight="600" color={c.brandText} style={styles.code} fit={1}>
             {code}
           </T>
         )}

@@ -47,14 +47,18 @@ function TimeSlot({ slot, selected, onPress }: { slot: Slot; selected: boolean; 
         styles.slot,
         selected
           ? { backgroundColor: c.brand, borderColor: c.brand }
-          : { backgroundColor: booked ? 'transparent' : c.surface, borderColor: c.separator },
+          : // DS TimeSlot (D84): surface with a control-border edge; booked is faint and struck through.
+            {
+              backgroundColor: booked ? 'transparent' : c.surface,
+              borderColor: booked ? c.separator : c.controlBorder,
+            },
       ]}
     >
-      <T variant="subheadline" weight={ts.startWeight} color={fg} style={booked && styles.struck}>
+      <T variant="headline" weight={ts.startWeight} color={fg} style={booked && styles.struck}>
         {start}
       </T>
       <T
-        variant="caption1"
+        variant="footnote"
         weight={ts.tailWeight}
         color={selected ? c.onBrand : booked ? c.label3 : c.label2}
       >

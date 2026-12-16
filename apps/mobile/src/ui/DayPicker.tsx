@@ -71,14 +71,19 @@ export function DayPicker({
               onPress={() => onSelect(i)}
               style={[
                 styles.tile,
-                { backgroundColor: selected ? c.brand : c.surface },
+                // DS TimeSlot look (D84): surface with a control-border edge, action when chosen.
+                {
+                  backgroundColor: selected ? c.brand : c.surface,
+                  borderWidth: component.textField.outline,
+                  borderColor: selected ? c.brand : c.controlBorder,
+                },
                 !day.hasTimes && !selected && { opacity: dp.emptyOpacity },
               ]}
             >
               <T fit={1} variant="caption1" weight="600" color={selected ? c.onBrand : c.label2}>
                 {weekday}
               </T>
-              <T fit={1} variant="title3" weight="700" color={fg}>
+              <T fit={1} variant="title3" weight="600" color={fg}>
                 {formatDayOfMonth(day.date, lang)}
               </T>
               <View

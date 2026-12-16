@@ -29,7 +29,7 @@ export function StarRating({ value, onChange, label }: Props) {
           <Icon
             name={n <= value ? 'star' : 'starOutline'}
             size={sr.size}
-            color={n <= value ? c.gold : c.label3}
+            color={n <= value ? c.label : c.label3}
           />
         </Pressable>
       ))}

@@ -10,9 +10,9 @@ beforeEach(() => useSettings.setState({ theme: 'light' }));
 
 const sat = new Date('2026-10-17T09:00:00Z');
 
-test('DateTile shows weekday, day and month caps in brand-text', async () => {
+test('DateTile shows weekday, day and month caps, white on navy in light (DS time block, D84)', async () => {
   await render(<DateTile date={sat} />);
-  expect(screen.getByText('SAT')).toHaveStyle({ color: light.brandText });
+  expect(screen.getByText('SAT')).toHaveStyle({ color: light.bandLabel });
   expect(screen.getByText('17')).toBeOnTheScreen();
   expect(screen.getByText('OCT')).toBeOnTheScreen();
   expect(screen.getByLabelText('Saturday 17 October')).toBeOnTheScreen();

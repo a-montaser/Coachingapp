@@ -68,7 +68,7 @@ test('Chip: selected uses brand / on-brand and reports selection; touch ≥ 44 v
   expect(touchHeight(chip as never)).toBeGreaterThanOrEqual(touch);
 });
 
-test('Pill tones map to the §5 pairs', async () => {
+test('Pill tones map to the DS StatusPill pairs, in caps (D84)', async () => {
   await render(<Pill label="Confirmed" tone="ok" />);
-  expect(screen.getByText('Confirmed')).toHaveStyle({ color: light.success });
+  expect(screen.getByText('Confirmed')).toHaveStyle({ color: light.onBrand, textTransform: 'uppercase' });
 });

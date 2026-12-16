@@ -13,13 +13,13 @@ export function MapPin({ label, selected }: { label: string; selected: boolean }
       style={[
         styles.pin,
         // Flat (D82): a hairline keeps a white pin readable on a light map tile.
-        { borderWidth: StyleSheet.hairlineWidth, borderColor: c.separator },
+        { borderWidth: 1, borderColor: c.separator },
         selected
           ? { backgroundColor: c.brand, transform: [{ scale: mp.selectedScale }] }
           : { backgroundColor: c.bg },
       ]}
     >
-      <T variant="footnote" weight="700" color={selected ? c.onBrand : c.label}>
+      <T variant="footnote" weight="600" color={selected ? c.onBrand : c.label}>
         {label}
       </T>
     </View>

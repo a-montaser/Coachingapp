@@ -50,7 +50,7 @@ export function BookingCard({
       >
         <DateTile date={date} past={past} />
         <View style={styles.text}>
-          <T variant="title2" weight="700" color={past ? c.label2 : c.label}>
+          <T variant="title2" weight="600" color={past ? c.label2 : c.label}>
             {time}
           </T>
           <T variant="headline">{title}</T>

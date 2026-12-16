@@ -1,7 +1,6 @@
 import { StyleSheet, TextInput, View } from 'react-native';
 import { component, radius, space, type as scale } from '@cfa/tokens';
 import { useTheme } from '@/theme/useTheme';
-import { Glass } from './Glass';
 import { face, T } from './T';
 import { IconButton } from './IconButton';
 
@@ -28,7 +27,17 @@ export function Composer({ value, onChangeText, onSend, placeholder, sendLabel, 
   const empty = value.trim().length === 0;
   const field = (
     <View style={styles.row}>
-      <Glass radius={radius.lg} style={styles.field}>
+      {/* DS TextField, multi-line (D84): sunken fill, control-border, radius-card. */}
+      <View
+        style={[
+          styles.field,
+          {
+            backgroundColor: c.surface2,
+            borderColor: c.controlBorder,
+            borderWidth: component.textField.outline,
+          },
+        ]}
+      >
         <TextInput
           value={value}
           onChangeText={onChangeText}
@@ -38,12 +47,12 @@ export function Composer({ value, onChangeText, onSend, placeholder, sendLabel, 
           testID="composer-input"
           multiline
           maxLength={maxLength}
-          style={[styles.input, scale.body, face('body'), { color: c.glassLabel }]}
+          style={[styles.input, scale.body, face('body'), { color: c.label }]}
         />
-      </Glass>
+      </View>
       <IconButton
         icon="send"
-        floating
+        color={empty ? undefined : c.brandText}
         accessibilityLabel={sendLabel}
         onPress={onSend}
         disabled={empty}
@@ -56,7 +65,7 @@ export function Composer({ value, onChangeText, onSend, placeholder, sendLabel, 
     <View style={styles.stack}>
       <View style={[styles.reply, { backgroundColor: c.surface, borderStartColor: c.brand }]}>
         <View style={styles.grow}>
-          <T variant="caption1" weight="700" color={c.brandText} numberOfLines={1}>
+          <T variant="caption1" weight="600" color={c.brandText} numberOfLines={1}>
             {replyTo.title}
           </T>
           <T variant="footnote" color={c.label2} numberOfLines={1}>

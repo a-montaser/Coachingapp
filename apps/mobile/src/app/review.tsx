@@ -292,7 +292,7 @@ export default function Review() {
             { key: 'fee', title: t('review.venueFee'), value: t('review.included') },
           ]}
         />
-        <T variant="footnote" color={policy.kind === 'free' ? c.label2 : c.warning}>
+        <T variant="footnote" color={policy.kind === 'free' ? c.label2 : c.label}>
           {policy.kind === 'free'
             ? t('review.policyFree', {
                 when: `${formatWeekday(policy.until, lang)} ${formatDayMonth(policy.until, lang)}, ${formatClock(policy.until, lang)}`,

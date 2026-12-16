@@ -12,7 +12,7 @@ type Props = Omit<ComponentProps<typeof TextInput>, 'style'> & {
   error?: string | null;
 };
 
-/** §5 text field: solid surface, radius 20; a 2 pt danger ring and an inline message on error. */
+/** DS TextField (D84): sunken pill with a control-border edge (radius-card when multi-line); 2.5 ink ring on error. */
 export function TextField({ label, error, multiline, placeholder, ...input }: Props) {
   const { c } = useTheme();
   return (
@@ -34,8 +34,12 @@ export function TextField({ label, error, multiline, placeholder, ...input }: Pr
           scale.body,
           face('body'),
           multiline && styles.multi,
-          { backgroundColor: c.surface, color: c.label },
-          error ? { borderWidth: component.otp.ring, borderColor: c.danger } : null,
+          {
+            backgroundColor: c.surface2,
+            color: c.label,
+            borderWidth: error ? f.errorRing : f.outline,
+            borderColor: error ? c.label : c.controlBorder,
+          },
         ]}
       />
       {error && <ErrorText>{error}</ErrorText>}
@@ -43,15 +47,18 @@ export function TextField({ label, error, multiline, placeholder, ...input }: Pr
   );
 }
 
+const f = component.textField;
+
 const styles = StyleSheet.create({
   wrap: { gap: space.space2 },
   input: {
-    minHeight: component.groupedList.rowMinHeight,
-    borderRadius: radius.md,
+    minHeight: f.height,
+    borderRadius: radius.pill,
     paddingHorizontal: space.space4,
     textAlign: 'auto',
   },
   multi: {
+    borderRadius: radius.md,
     minHeight: component.noteField.minHeight,
     paddingVertical: space.space4,
     textAlignVertical: 'top',

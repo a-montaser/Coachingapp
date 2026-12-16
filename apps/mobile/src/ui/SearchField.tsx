@@ -3,7 +3,6 @@ import { StyleSheet, TextInput, View } from 'react-native';
 import { face } from './T';
 import { component, radius, space, type as scale } from '@cfa/tokens';
 import { useTheme } from '@/theme/useTheme';
-import { Glass } from './Glass';
 import { Icon } from './Icon';
 import { IconButton } from './IconButton';
 
@@ -14,7 +13,7 @@ type Props = {
   placeholder: string;
   onFocus?: () => void;
   autoFocus?: boolean;
-  /** On Home's navy band: a solid field (owner revision D55) rather than glass over navy. */
+  /** On Home's navy band: a white field (DS on-brand) so it reads on navy in both themes. */
   onBand?: boolean;
 };
 
@@ -23,10 +22,10 @@ const s = component.searchField;
 export function SearchField({ value, onChangeText, placeholder, onFocus, autoFocus, onBand = false }: Props) {
   const { c } = useTheme();
   const { t } = useTranslation();
-  const ink = onBand ? c.label : c.glassLabel;
+  const ink = onBand ? component.button.onBrand.ink : c.label;
   const row = (
     <View style={styles.row}>
-      <Icon name="search" size={s.iconSize} color={onBand ? c.label2 : c.glassLabel} />
+      <Icon name="search" size={s.iconSize} color={onBand ? ink : c.label2} />
       <TextInput
         value={value}
         onChangeText={onChangeText}
@@ -48,19 +47,27 @@ export function SearchField({ value, onChangeText, placeholder, onFocus, autoFoc
       )}
     </View>
   );
-  if (onBand)
-    return (
-      <View style={[styles.field, { borderRadius: radius.pill, backgroundColor: c.surface }]}>{row}</View>
-    );
+  // DS SearchField (D84): sunken, 1.5 control-border, pill, 44.
   return (
-    <Glass radius={radius.pill} style={styles.field}>
+    <View
+      style={[
+        styles.field,
+        onBand
+          ? { backgroundColor: component.button.onBrand.fill }
+          : {
+              backgroundColor: c.surface2,
+              borderWidth: component.textField.outline,
+              borderColor: c.controlBorder,
+            },
+      ]}
+    >
       {row}
-    </Glass>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  field: { minHeight: s.height, justifyContent: 'center' },
+  field: { minHeight: s.height, borderRadius: radius.pill, justifyContent: 'center' },
   row: { flexDirection: 'row', alignItems: 'center', paddingStart: s.padding, gap: space.space2 },
   // Height comes from the field; the input fills it so the whole capsule is a 44 pt target.
   input: { flex: 1, minHeight: s.height, paddingVertical: 0, textAlign: 'auto' },

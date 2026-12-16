@@ -118,14 +118,14 @@ export function MonthCalendar({
                   <T
                     fit={1}
                     variant="body"
-                    weight={isMarked || isSelected ? '700' : '400'}
+                    weight={isMarked || isSelected ? '600' : '400'}
                     color={isSelected ? c.onBrand : disabled ? c.label3 : c.label}
                   >
                     {formatDayOfMonth(d, lang)}
                   </T>
                 </View>
                 <View
-                  style={[styles.dot, isMarked && { backgroundColor: isSelected ? c.brandText : c.gold }]}
+                  style={[styles.dot, isMarked && { backgroundColor: isSelected ? c.brandText : c.label2 }]}
                 />
               </Pressable>
             );

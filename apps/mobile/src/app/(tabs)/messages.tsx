@@ -67,7 +67,7 @@ export default function Messages() {
         </T>
       )}
       {shown.length > 0 && (
-        <View style={[styles.list, { backgroundColor: c.surface }]}>
+        <View style={[styles.list, { backgroundColor: c.surface, borderWidth: 1, borderColor: c.separator }]}>
           {shown.map((th, i) => (
             <Fragment key={th.id}>
               {i > 0 && <View style={[styles.hairline, { backgroundColor: c.separator }]} />}
@@ -94,7 +94,7 @@ const styles = StyleSheet.create({
   list: { borderRadius: radius.md, overflow: 'hidden' },
   // Under the text, past the photo (iOS grouped-list inset).
   hairline: {
-    height: StyleSheet.hairlineWidth,
+    height: 1,
     marginStart: component.groupedList.padding + r.photo + r.gap,
   },
 });
