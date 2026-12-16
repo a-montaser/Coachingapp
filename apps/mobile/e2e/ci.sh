@@ -15,6 +15,10 @@ status=0
 [ $status -eq 0 ] && { "$HOME/.maestro/bin/maestro" test apps/mobile/e2e/phase2.yaml --debug-output e2e-output/phase2 || status=$?; }
 kill $HELPER || true
 set +e
+# Collect the journey screenshots (p1-*, p2-*) wherever this Maestro version saved them (D82 visual check).
+mkdir -p e2e-output/shots
+find e2e-output "$HOME/.maestro" apps/mobile -name 'p[12]-*.png' -not -path '*/shots/*' -exec cp {} e2e-output/shots/ \; 2>/dev/null
+ls e2e-output/shots | head -50
 kill $REC; adb shell pkill -INT screenrecord; sleep 5
 mkdir -p e2e-output/video
 for f in $(adb shell 'ls /sdcard/e2e_*.mp4' | tr -d '\r'); do adb pull "$f" e2e-output/video/; done
