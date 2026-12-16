@@ -1,4 +1,4 @@
-# Coach For All
+# Khatwa (formerly Coach For All)
 
 Cairo lesson-booking app (Hobbies first, then Sports, Education, Languages). Expo SDK 58 + Expo Router + TypeScript strict, Supabase backend.
 
@@ -6,10 +6,12 @@ Cairo lesson-booking app (Hobbies first, then Sports, Education, Languages). Exp
 
 1. `docs/WORKING_AGREEMENT.md`: the owner's rules (phases, spec gates, what to ask before doing).
 2. `docs/DECISIONS.md`: D1–D30+. These override the working agreement where they differ.
-3. The current phase's spec in `specs/phase-N/` (requirements, design, tasks). **Phase 2 is built and waiting at the Phase 3 gate (`specs/phase-2/report.md`; device checklist `specs/phase-2/manual-test.md`). Phase 3 starts only on the owner's approval: then draft `specs/phase-3/` from the report's outline and STOP for approval.**
-4. `docs/DESIGN_HANDOFF.md` (source of truth) and `graphify-out/GRAPH_REPORT.md` (map; query it before cross-screen changes).
+3. The current phase's spec in `specs/phase-N/` (requirements, design, tasks). **Phase 2 is built and waiting at the Phase 3 gate (`specs/phase-2/report.md`; device checklist `specs/phase-2/manual-test.md`). Phase 3 starts only on the owner's approval: then draft `specs/phase-3/` from the report's outline and STOP for approval.** Before Phase 3: the Khatwa rebrand (D82, `specs/rebrand/plan.md`, tasks K1–K9).
+4. **Look:** the Khatwa brand book's design system https://claude.ai/artifact/LKFWK9qBEfa6A788b2XJEd and `docs/BRAND.md` (the tokens) are the visual source of truth (D82; plan `specs/rebrand/plan.md`). **Behaviour:** `docs/DESIGN_HANDOFF.md` stays the source for layout, flows and behaviour. Map: `graphify-out/GRAPH_REPORT.md` (query it before cross-screen changes).
 
-Design questions the handoff leaves open: the design canvas https://claude.ai/artifact/T5HG8bjkJWWg48RsUwrGhC and its design system https://claude.ai/artifact/MEfnwmckrfLtf6ccKrnFbW (read with the Artifact tool). The handoff wins on conflict (D23).
+The old design canvas https://claude.ai/artifact/T5HG8bjkJWWg48RsUwrGhC is still the reference for screen layouts the handoff leaves open (read with the Artifact tool), but not for colour, type or effects.
+
+Fonts: All Round Gothic trial files, git-ignored (the repo is public). Make them with `apps/mobile/scripts/strip-demo-glyphs.py` from the owner's `Branding files/Fonts`; without them the app uses the system font. Never commit them; licensed files replace them before any store build.
 
 Skills in use: spec-driven-development, graphify, ponytail. Load ponytail at the start of every task and query the graph (`graphify query "…"` or `GRAPH_REPORT.md`) before any change that crosses screens.
 
@@ -24,7 +26,7 @@ Skills in use: spec-driven-development, graphify, ponytail. Load ponytail at the
 
 ```
 npm ci && npm run check            # lint + typecheck + tests + token freshness (run before every commit)
-npm run tokens                     # regenerate packages/tokens/src/generated.ts from the handoff
+npm run tokens                     # regenerate packages/tokens/src/generated.ts from docs/BRAND.md
 cd apps/mobile && npx expo start   # Metro; the owner opens it in Expo Go on an iPhone 16 Pro (iOS 26)
 set -a; . ./.env; set +a; npx supabase db push --password "$SUPABASE_DB_PASSWORD"   # migrations → hosted project
 ```

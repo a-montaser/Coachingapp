@@ -48,7 +48,7 @@ Success: a learner goes from "I'd like to try pottery" to a confirmed session wi
 
 ## Brand Commitments
 
-- Name: **Coach For All**.
+- Name: **Khatwa** (خطوة, "a step"), formerly Coach For All (D82). Slogan: "Every interest starts with a step."
 - Voice: plain, friendly, short; Egyptian Arabic, not formal Arabic.
 - References the owner named for the app's feel: **Breadfast** and **noon** (Egyptian consumer apps). The owner finds the current app too bland and too white.
 - The design handoff (`docs/DESIGN_HANDOFF.md`) and the owner's iOS 26 prototype were the starting design sources; the owner's later decisions override them (`docs/DECISIONS.md`).

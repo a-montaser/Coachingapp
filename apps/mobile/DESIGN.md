@@ -1,6 +1,6 @@
 ---
-name: Coach For All
-description: Cairo lesson booking in the owner's aubergine and gold, iPhone first.
+name: Coach For All (superseded by Khatwa, D82)
+description: The pre-Khatwa look, kept for history. Current look: docs/BRAND.md and the Khatwa design system.
 colors:
   ground: "#ffffff"
   lavender-paper: "#faf9fc"
@@ -119,6 +119,8 @@ components:
 ---
 
 # Design System: Coach For All
+
+> **Superseded (D82).** The app is now Khatwa: white, Process Blue and navy, All Round Gothic, flat. The tokens are in `docs/BRAND.md` and the design system is https://claude.ai/artifact/LKFWK9qBEfa6A788b2XJEd. This file describes the old look only.
 
 The tokens come from `docs/DESIGN_HANDOFF.md` §3 (generated into `packages/tokens/src/generated.ts`) plus `packages/tokens/src/manual.ts`. If this file and the handoff disagree, the handoff and the decisions log win (D23, D54, D55, D58). Every color has a light and a dark value; the frontmatter lists the light ones and the main dark ones.
 
