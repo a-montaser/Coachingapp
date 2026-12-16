@@ -107,7 +107,7 @@ const en = {
     nextKicker: 'Next workshop · in 3 days',
     nextTitle: 'Wheel-throwing taster with Yasmine',
     nextSub: '11:00 · The Clay Room',
-    emptyTitle: 'No lessons booked yet',
+    emptyTitle: 'Ready for your first lesson?',
     emptySub: 'Find a tutor for your next exam',
     againKicker: 'Book again',
     againTitle: 'Padel with Nour',

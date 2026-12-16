@@ -140,8 +140,8 @@ export const component = {
   }, // §4.4, DS .tabbar .tab .tabmini .fab .badge
   bottomBar: { inset: 8, radius: 34, padTop: 12, padEnd: 12, padBottom: 22, padStart: 20, gap: 10 }, // §4.4, DS
   sheet: { inset: 8, radius: 34, grabberWidth: 36, grabberHeight: 5 }, // §4.4
-  welcome: { heroHeight: 560, wordmarkSize: 24 }, // §7.1
-  homeWordmarkSize: 22, // §7.4
+  welcome: { heroHeight: 560, logoHeight: 150 }, // §7.1; logo with slogan on the brand panel (D82)
+  homeWordmarkHeight: 18, // §7.4: the KHATWA wordmark image on the band (D82)
   homeBand: { overlap: 28, bounce: 600 }, // owner revision D55: next-session card overlap; pull-down cover
   emptyState: { iconTile: 56, iconSize: 26 /* provisional */ }, // §5
   chatBubble: { maxWidth: 260, radius: 20, tail: 6, padH: 14, padV: 8 /* provisional */, gap: 8 }, // §5 Chat bubbles

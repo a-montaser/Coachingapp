@@ -95,7 +95,10 @@ test('generated file is fresh', () => {
 });
 
 test('generator rejects an unknown §3.2 token', () => {
-  assert.throws(() => build(md.replace('| `touch` |', '| `mystery` |')), /Unknown §3.2 token "mystery"/);
+  assert.throws(
+    () => build(md.replace(/\| `touch`( +)\|/, '| `mystery`$1|')),
+    /Unknown §3.2 token "mystery"/,
+  );
 });
 
 test('text on its surfaces meets WCAG AA 4.5:1 in both themes (rebrand K1)', () => {
@@ -112,11 +115,24 @@ test('text on its surfaces meets WCAG AA 4.5:1 in both themes (rebrand K1)', () 
   };
   // [text, background]; label-3 is for disabled and placeholder text only, which WCAG exempts.
   const pairs = [
-    ['label', 'bg'], ['label', 'surface'], ['label', 'surface2'], ['label2', 'bg'], ['label2', 'surface'],
-    ['brandText', 'bg'], ['brandText', 'surface'], ['brandText', 'brandTint'], ['onBrand', 'brand'],
-    ['glassLabel', 'glassFrosted'], ['label', 'brandTint'], ['goldInk', 'goldTint'], ['bandLabel2', 'band'],
+    ['label', 'bg'],
+    ['label', 'surface'],
+    ['label', 'surface2'],
+    ['label2', 'bg'],
+    ['label2', 'surface'],
+    ['brandText', 'bg'],
+    ['brandText', 'surface'],
+    ['brandText', 'brandTint'],
+    ['onBrand', 'brand'],
+    ['glassLabel', 'glassFrosted'],
+    ['label', 'brandTint'],
+    ['goldInk', 'goldTint'],
+    ['bandLabel2', 'band'],
   ] as const;
-  for (const [name, theme] of [['light', tokens.light], ['dark', tokens.dark]] as const)
+  for (const [name, theme] of [
+    ['light', tokens.light],
+    ['dark', tokens.dark],
+  ] as const)
     for (const [fg, bg] of pairs) {
       const r = ratio(theme[fg], theme[bg]);
       assert.ok(r >= 4.5, `${name} ${fg} on ${bg} is ${r.toFixed(2)}:1`);

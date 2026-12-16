@@ -58,14 +58,14 @@
     "today": "Today"
   },
   "brand": {
-    "wordmark": "Coach For All"
+    "name": "Khatwa",
+    "logo": "Khatwa. Every interest starts with a step."
   },
   "auth": {
     "signIn": "Sign in",
-    "welcomeHeadline": "Learn something new in Cairo.",
-    "welcomeBody": "Private, group and kids sessions in hobbies, sports, education and languages, with free cancellation up to 24 hours before.",
+    "welcomeHeadline": "What's your next Khatwa?",
+    "welcomeBody": "Private and group sessions with trusted instructors in Cairo. Book in a minute, and cancel free up to 24 hours before.",
     "getStarted": "Get started",
-    "heroPlaceholder": "Illustration coming soon",
     "phoneTitle": "Your phone number",
     "phoneSub": "We'll text you a code. Instructors see your number only after you book.",
     "phoneLabel": "Phone number",
@@ -201,10 +201,10 @@
       "languages": "Classes near you"
     },
     "emptyTitle": {
-      "hobbies": "Nothing booked yet",
-      "sports": "No sessions booked yet",
-      "education": "No lessons booked yet",
-      "languages": "No classes booked yet"
+      "hobbies": "Ready for your first step?",
+      "sports": "Ready for your first session?",
+      "education": "Ready for your first lesson?",
+      "languages": "Ready for your first class?"
     },
     "emptySub": {
       "hobbies": "Find a group to try this week",
@@ -317,7 +317,7 @@
     "policyCancel": "Free cancellation up to 24 hours before",
     "from": "From",
     "book": "Book",
-    "share": "{{name}} teaches {{discipline}} on Coach For All.",
+    "share": "{{name}} teaches {{discipline}} on Khatwa.",
     "notFound": "This instructor isn't taking bookings right now.",
     "loadError": "This profile didn't load. Check your connection and try again."
   },
@@ -447,7 +447,7 @@
     "payLater": "To pay after {{name}} confirms",
     "directions": "Directions",
     "share": "Share",
-    "shareText": "{{title}} · {{when}} · {{venue}} (booked on Coach For All, ref {{ref}})",
+    "shareText": "{{title}} · {{when}} · {{venue}} (booked on Khatwa, ref {{ref}})",
     "remind": "Remind me",
     "viewBooking": "View booking",
     "backHome": "Back to Home",
@@ -478,7 +478,7 @@
     "bookAgain": "Book again",
     "details": "Details",
     "emptyUpcoming": "No upcoming sessions",
-    "emptyUpcomingBody": "Book a session and it shows up here.",
+    "emptyUpcomingBody": "Every interest starts with a step. Book one and it shows up here.",
     "explore": "Explore",
     "emptyPast": "Nothing here yet",
     "emptyPastBody": "Sessions you finish or cancel show up here.",
@@ -576,7 +576,7 @@
     "hasBookings": "Has bookings",
     "add": "Add to calendar",
     "failed": "Couldn't open your calendar",
-    "notes": "Booking {{ref}} · Coach For All"
+    "notes": "Booking {{ref}} · Khatwa"
   },
   "chat": {
     "today": "Today",

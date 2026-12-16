@@ -102,7 +102,7 @@ export const paymob: PaymentProvider = {
         items: [{ name: `Booking ${b.ref}`, amount: b.amountEgp * 100, quantity: 1 }],
         billing_data: {
           first_name: b.firstName || 'Learner',
-          last_name: 'Coach For All',
+          last_name: 'Khatwa',
           phone_number: b.phone,
           email: 'na@coachforall.app',
           country: 'EG',

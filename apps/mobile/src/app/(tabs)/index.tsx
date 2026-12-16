@@ -34,6 +34,7 @@ import { RowCard } from '@/ui/RowCard';
 import { Section } from '@/ui/Section';
 import { disciplineIcon } from '@/ui/Icon';
 import { InstructorCard } from '@/ui/InstructorCard';
+import { Logo } from '@/ui/Logo';
 import { SearchField } from '@/ui/SearchField';
 import { T } from '@/ui/T';
 import { WorkshopCard } from '@/ui/WorkshopCard';
@@ -159,7 +160,7 @@ export default function Home() {
           { paddingBottom: insets.bottom + component.tabBar.tabHeight + layout.sectionGap },
         ]}
       >
-        {/* The aubergine band (owner revision D55): wordmark, category, greeting and search. */}
+        {/* The navy band (owner revision D55, Khatwa D82): wordmark, category, greeting and search. */}
         <View
           style={[
             styles.band,
@@ -173,14 +174,18 @@ export default function Home() {
           {/* Covers the pull-down bounce above the band. */}
           <View style={[styles.bounce, { backgroundColor: c.band }]} />
           <View style={styles.topRow}>
-            <T variant="brandTitle" color={c.bandLabel} style={styles.wordmark} accessibilityRole="header">
-              {t('brand.wordmark')}
-            </T>
+            <Logo
+              kind="wordmark"
+              color={c.bandLabel}
+              height={component.homeWordmarkHeight}
+              label={t('brand.name')}
+            />
             <CategoryButton category={category} onPress={() => setTrayOpen(true)} onBand />
           </View>
 
           <View style={styles.greeting}>
-            <T variant="brandTitle" color={c.bandLabel}>
+            {/* The screen's heading, now that the wordmark is an image. */}
+            <T variant="brandTitle" color={c.bandLabel} accessibilityRole="header">
               {name ? t(`home.greeting.${period}`, { name }) : t(`home.greeting.${period}Anon`)}
               <T variant="brandTitle" color={c.gold}>
                 .
@@ -339,7 +344,6 @@ const styles = StyleSheet.create({
   screen: { flex: 1 },
   body: { paddingHorizontal: layout.sideMargin, gap: layout.cardGap },
   topRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: space.space3 },
-  wordmark: { fontSize: component.homeWordmarkSize },
   greeting: { gap: space.space1 },
   band: {
     marginHorizontal: -layout.sideMargin,

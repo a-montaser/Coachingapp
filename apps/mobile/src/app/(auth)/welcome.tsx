@@ -5,10 +5,10 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { component, layout, radius, space } from '@cfa/tokens';
 import { useTheme } from '@/theme/useTheme';
 import { Button } from '@/ui/Button';
-import { Icon } from '@/ui/Icon';
+import { Logo } from '@/ui/Logo';
 import { T } from '@/ui/T';
 
-/** §7.1 Welcome. The hero is a placeholder until the owner provides the illustration (D29). */
+/** §7.1 Welcome: the full Khatwa logo with its slogan on a brand panel (D82). */
 export default function Welcome() {
   const { c } = useTheme();
   const { t } = useTranslation();
@@ -16,23 +16,10 @@ export default function Welcome() {
   const w = component.welcome;
   return (
     <View style={[styles.screen, { backgroundColor: c.surface }]}>
-      <View
-        style={[styles.hero, { height: w.heroHeight, backgroundColor: c.brand }]}
-        accessible
-        accessibilityRole="image"
-        accessibilityLabel={t('auth.heroPlaceholder')}
-      >
-        <Icon name="hobbies" size={w.heroHeight / 6} color={c.brandTint} />
+      <View style={[styles.hero, { height: w.heroHeight, backgroundColor: c.brand }]}>
+        <Logo kind="logoSlogan" color={c.onBrand} height={w.logoHeight} label={t('brand.logo')} />
       </View>
       <View style={[styles.top, { top: insets.top + space.space2 }]}>
-        <T
-          variant="brandTitle"
-          color={c.onBrand}
-          style={{ fontSize: w.wordmarkSize }}
-          accessibilityRole="header"
-        >
-          {t('brand.wordmark')}
-        </T>
         <Button
           label={t('auth.signIn')}
           size="small"
@@ -44,8 +31,9 @@ export default function Welcome() {
       <View
         style={[styles.panel, { backgroundColor: c.surface, paddingBottom: insets.bottom + space.space4 }]}
       >
-        {/* [OPEN: final copy] §7.1 / §15.1 */}
-        <T variant="brandHero">{t('auth.welcomeHeadline')}</T>
+        <T variant="brandHero" accessibilityRole="header">
+          {t('auth.welcomeHeadline')}
+        </T>
         <T variant="callout" color={c.label2}>
           {t('auth.welcomeBody')}
         </T>
@@ -65,7 +53,7 @@ const styles = StyleSheet.create({
     end: layout.sideMargin,
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
+    justifyContent: 'flex-end',
   },
   panel: {
     flex: 1,

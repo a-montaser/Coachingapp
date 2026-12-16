@@ -195,7 +195,7 @@ test('Share opens the system share sheet; back goes back; a missing profile says
     .mockResolvedValue({ action: 'sharedAction', activityType: undefined });
   const view = await render(<Profile />);
   await fireEvent.press(screen.getByRole('button', { name: 'Share' }));
-  expect(share).toHaveBeenCalledWith({ message: 'Yasmine Fathy teaches Pottery on Coach For All.' });
+  expect(share).toHaveBeenCalledWith({ message: 'Yasmine Fathy teaches Pottery on Khatwa.' });
   await fireEvent.press(screen.getByRole('button', { name: 'Back' }));
   expect(jest.requireMock('expo-router').router.back).toHaveBeenCalled();
   await view.unmount();

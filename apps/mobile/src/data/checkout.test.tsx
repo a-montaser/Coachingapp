@@ -303,7 +303,7 @@ test('Confirmed: category headline, ref, paid amount; pending says "Request sent
       startDate: new Date((mockBooking as { starts_at: string }).starts_at),
       endDate: new Date((mockBooking as { ends_at: string }).ends_at),
       location: 'Cedar Court Club',
-      notes: 'Booking CFA-33333 · Coach For All',
+      notes: 'Booking CFA-33333 · Khatwa',
     }),
   );
   // Back to the tabs underneath, not a new Home on top of them (SDK 58 drew that one without its tab bar).

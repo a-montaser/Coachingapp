@@ -146,7 +146,7 @@ test.each<[Category, string, string, string, string | null, string]>([
 test('no booking shows the empty card; a session within 24 h leads with its time; a later one stays off Home', async () => {
   useSettings.setState({ category: 'education' });
   const view = await render(<Home />);
-  expect(screen.getByText('No lessons booked yet')).toBeOnTheScreen();
+  expect(screen.getByText('Ready for your first lesson?')).toBeOnTheScreen();
   expect(screen.getByText('Find a tutor for your next exam')).toBeOnTheScreen();
   await view.unmount();
 
@@ -170,7 +170,7 @@ test('no booking shows the empty card; a session within 24 h leads with its time
   mockBookings = booking(inDays(3));
   await render(<Home />);
   expect(screen.queryByText(/Wheel-throwing taster with Yasmine/)).toBeNull();
-  expect(screen.queryByText('Nothing booked yet')).toBeNull();
+  expect(screen.queryByText('Ready for your first step?')).toBeNull();
 });
 
 test('Sports shows "Book again" for the last completed session with that coach\'s next opening', async () => {
