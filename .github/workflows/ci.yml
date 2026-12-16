@@ -140,6 +140,13 @@ jobs:
           name: e2e-recording
           path: e2e-output/video
           if-no-files-found: warn
+      - name: Screenshots of every journey step, light and dark (the rebrand's visual check, D82)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-screenshots
+          path: e2e-output/shots
+          if-no-files-found: warn
       - name: Keep the Maestro output and Metro log
         if: failure()
         uses: actions/upload-artifact@v4
