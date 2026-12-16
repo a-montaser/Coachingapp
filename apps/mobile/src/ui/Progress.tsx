@@ -21,8 +21,9 @@ export function Progress({ value, accessibilityLabel }: { value: number; accessi
       {Array.from({ length: p.segments }, (_, i) => {
         const fill = Math.min(1, Math.max(0, value - i));
         return (
-          <View key={i} style={[styles.segment, { backgroundColor: c.surface2 }]}>
-            <View style={[styles.fill, { width: `${fill * 100}%`, backgroundColor: c.label }]} />
+          // Line-coloured track so it shows in dark mode too; filled in the action colour (D84).
+          <View key={i} style={[styles.segment, { backgroundColor: c.separator }]}>
+            <View style={[styles.fill, { width: `${fill * 100}%`, backgroundColor: c.brand }]} />
           </View>
         );
       })}

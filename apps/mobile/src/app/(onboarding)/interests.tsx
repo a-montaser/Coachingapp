@@ -109,7 +109,9 @@ export default function Interests() {
           styles.footer,
           {
             paddingBottom: insets.bottom + space.space4,
-            experimental_backgroundImage: `linear-gradient(transparent, ${c.bg} 35%)`,
+            backgroundColor: c.bg,
+            borderTopWidth: 1,
+            borderTopColor: c.separator,
           },
         ]}
       >
@@ -145,6 +147,6 @@ const styles = StyleSheet.create({
     end: 0,
     bottom: 0,
     paddingHorizontal: layout.sideMargin,
-    paddingTop: layout.sectionGap,
+    paddingTop: space.space3,
   },
 });
