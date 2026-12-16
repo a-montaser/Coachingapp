@@ -31,15 +31,19 @@ The app becomes **Khatwa** ("Every interest starts with a step."). Its look come
 3. **When to change the technical IDs.** Recommendation: change the display name now. Keep `com.coachforall.app` and the `coachforall://` link scheme until the store accounts exist, then switch to `com.khatwa.app` and `khatwa://` in one change, because the payment return link and the CI test depend on them.
 4. **Rebrand before Phase 3.** Recommendation: do this first as its own short phase, so Phase 3's instructor screens are built once, in Khatwa.
 
-## Blocked on the brand owner
+## Brand files (received 15 Dec 2026)
 
-| Need                                                                               | Why                                                  | Until it arrives                                |
-| ---------------------------------------------------------------------------------- | ---------------------------------------------------- | ----------------------------------------------- |
-| All Round Gothic (Book, Demi) and Boldye font files, with an app-embedding licence | The app can't use a typeface it doesn't ship         | System font stands in; everything else proceeds |
-| Vector logo and icon masters (SVG or PDF)                                          | Sharp app icon, splash and in-app logo at every size | High-resolution PNGs cut from the book          |
-| Status colours, or OK to keep the tinted-notice approach                           | The book has no error or success colours             | Notices use the brand tint + icon + words       |
-| Confirm blue: #0082cb (printed) vs the muted blue the pages render                 | They differ visibly                                  | #0082cb, as printed                             |
-| Arabic logo and Arabic typeface                                                    | Arabic app (last phase, D63)                         | No change: Arabic stays deferred                |
+The owner's `Branding files/` folder (kept outside git) has vector PDFs of all 16 logo versions and the 3 brand patterns, large PNGs of each, and the fonts. The vector files use Pantone Process Blue C and 282 C, which confirms #0082cb and #001e43.
+
+**Fonts, the owner's call (16 Dec):** use the All Round Gothic trial (Fontspring demo) files until the app licence is bought (Dharma Type or Fontspring, Book and Demi). The trial files draw a "DEMO" stamp for every character except the letters, the digits 0–3 and 5–9, and `, . : ; ?`. Those stamps are stripped from the files, so the system font (SF Pro / Roboto) draws the missing characters: `4`, `-`, `'`, `( )`, `/`, `@`, `&`, `%`, `·`, `–`, curly quotes, `…`, accents. **The licensed files must replace the trial files before any store release.** Boldye isn't needed (the logo is a file), and Clash Display isn't in the book, so it isn't used.
+
+## Still open with the brand owner
+
+| Need                                                     | Why                                      | Until it arrives                             |
+| -------------------------------------------------------- | ---------------------------------------- | -------------------------------------------- |
+| App-embedding licence for All Round Gothic (Book, Demi)  | The trial files can't ship to the stores | Trial files, with the system font filling in |
+| Status colours, or OK to keep the tinted-notice approach | The book has no error or success colours | Notices use the brand tint + icon + words    |
+| Arabic logo and Arabic typeface                          | Arabic app (last phase, D63)             | No change: Arabic stays deferred             |
 
 ## The work, in order
 
@@ -47,12 +51,12 @@ Each task ends with `npm run check`, CI green and the owner's iPhone check, like
 
 1. **K1 Tokens.** Bring the design system's `tokens.json` into the repo (`packages/tokens/brand/`), generate `generated.ts` from it instead of the handoff, and map the app's existing token names (`bg`, `surface`, `label`, `brand`, `gold`…) onto Khatwa values so screens change colour without code edits. Remove gold, the "Departures board" band colours, shadows and blur tokens.
    - Verify: token tests updated; every text/background pair the app uses meets 4.5:1 (3:1 for large text) in both themes, checked by a test.
-2. **K2 Type.** Load All Round Gothic with `expo-font` (already installed), remap the `T` variants (`largeTitle` … `caption1`) to Demi and Book, and remove Playfair Display and the `brand*` serif styles. Blocked on font files; the code can land with the system font in place.
+2. **K2 Type.** Load All Round Gothic with `expo-font` (already installed), remap the `T` variants (`largeTitle` … `caption1`) to Demi and Book, and remove Playfair Display and the `brand*` serif styles. Uses the cleaned trial files (see Brand files) in `apps/mobile/assets/fonts/`; the licensed files drop in later with no code change.
 3. **K3 Name, logo and copy.** App name "Khatwa" in `app.json`; a `Logo` component (icon, wordmark, full logo, with slogan) using the image files and the book's clear-space rule; the four strings that say "Coach For All" in `en.json` (wordmark, share text, calendar note); the payment descriptions in the Edge Functions; Welcome rewritten with "What's your next Khatwa?" on a blue brand panel; the step language in empty states.
 4. **K4 Components.** Restyle the 17 shared components to match the design system one to one (Button, IconButton, Chip, StatusPill, TextField, SearchField, SegmentedControl, Switch, ListRow, InstructorCard, SessionRow, TimeSlot, Notice, Sheet, TabBar, ChatBubble, EmptyState): pills, no shadows, no glass, `action` for small interactive colour. Remove what has no place in the book (glass lens, gold accents).
 5. **K5 Status without colour.** Replace the 18 files that paint red, green or orange (cancel, errors, payment due, pills) with the Notice and StatusPill patterns: tint, icon, words.
 6. **K6 Screens.** Walk every screen in light and dark against the design system: Welcome, onboarding, Home (the "Departures board" bands become navy and blue brand panels), Explore and map, instructor profile, Group page, Book, Review & pay, Confirmed, Bookings, Booking detail, the sheets, Chat, Messages, Profile, Favourites, App credit. The component gallery (`/gallery`) is updated to show every Khatwa component.
-7. **K7 App icon and splash.** The book's blue icon (white figure on Process Blue) as the app icon on iOS and Android (adaptive icon: the figure on blue), and a navy splash with the white full logo. Blocked on vector masters for final quality.
+7. **K7 App icon and splash.** The book's blue icon (white figure on Process Blue) as the app icon on iOS and Android (adaptive icon: the figure on blue), and a navy splash with the white full logo. Built from the vector icon PDFs in the brand files.
 8. **K8 Tests and CI.** Update tests that check colours or names (chrome, glass, gallery, checkout share text) and the end-to-end flows' visible text. Record a new end-to-end video as the visual check.
 9. **K9 Docs and map.** DECISIONS (D82 and the answers above), CLAUDE.md (name, design source), a superseded note on `DESIGN_HANDOFF.md`'s visual sections, the graph and the Project Map.
 
@@ -64,7 +68,7 @@ Each task ends with `npm run check`, CI green and the owner's iPhone check, like
 
 ## Risks
 
-1. **Fonts may not be licensable for apps.** Display fonts are often licensed for print and web only. If All Round Gothic can't be embedded, the brand owner must name an alternative; the code won't need to change beyond the font files.
+1. **The trial fonts must not ship.** The app licence has to be bought before any store build; until then the app uses the trial files. The fallback `4` and `-` are drawn in the system font, which is slightly heavier, so prices and times look a little mixed until the licensed files arrive.
 2. **Brand blue is weak for small text** (4.15:1 on white). The design system uses a deeper mix of the brand's blue and navy for buttons and links; the brand owner should approve it.
 3. **Removing glass changes how the app feels on iOS 26.** Decision 2 above.
 4. **Size:** about 70 component files and 30 screens. Mapping old token names onto new values (K1) keeps the first visible change small and safe; the per-screen pass (K6) is the bulk.
