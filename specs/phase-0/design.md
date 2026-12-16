@@ -4,15 +4,15 @@ Status: **APPROVED 17 Oct 2026** · pairs with `requirements.md`.
 
 ## 1. Environment (this Mac: MacBook Pro 2016, Intel, 8 GB RAM, macOS 12.7.4)
 
-| Tool | Version | How it's installed (user space, no sudo) |
-|---|---|---|
-| Node | 22.23.3 LTS | Official `darwin-x64` tarball → `~/.local/node`; PATH in `~/.zshrc` |
-| Java | Temurin 17 | Tarball → `~/.local/jdk17`; `JAVA_HOME` in `~/.zshrc` |
-| Android SDK | cmdline-tools latest; platform-tools, emulator, `platforms;android-36`, `system-images;android-36;google_apis;x86_64` | `~/Library/Android/sdk`; `ANDROID_HOME` in `~/.zshrc`; AVD `cfa_pixel` with 2 GB RAM |
-| Maestro | latest | Official install script → `~/.maestro` |
-| Supabase CLI | latest | npm devDependency in the root `package.json` (`npx supabase`) |
-| EAS CLI | latest | `npx eas-cli` (no global install) |
-| uv + graphify | latest | `uv` installer → `~/.local/bin`; `uv tool install graphifyy` |
+| Tool          | Version                                                                                                               | How it's installed (user space, no sudo)                                             |
+| ------------- | --------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| Node          | 22.23.3 LTS                                                                                                           | Official `darwin-x64` tarball → `~/.local/node`; PATH in `~/.zshrc`                  |
+| Java          | Temurin 17                                                                                                            | Tarball → `~/.local/jdk17`; `JAVA_HOME` in `~/.zshrc`                                |
+| Android SDK   | cmdline-tools latest; platform-tools, emulator, `platforms;android-36`, `system-images;android-36;google_apis;x86_64` | `~/Library/Android/sdk`; `ANDROID_HOME` in `~/.zshrc`; AVD `cfa_pixel` with 2 GB RAM |
+| Maestro       | latest                                                                                                                | Official install script → `~/.maestro`                                               |
+| Supabase CLI  | latest                                                                                                                | npm devDependency in the root `package.json` (`npx supabase`)                        |
+| EAS CLI       | latest                                                                                                                | `npx eas-cli` (no global install)                                                    |
+| uv + graphify | latest                                                                                                                | `uv` installer → `~/.local/bin`; `uv tool install graphifyy`                         |
 
 Risk: newer Android emulator builds may stop supporting macOS 12. If the latest emulator won't start, I'll stop and report before pinning an older emulator version.
 
@@ -53,18 +53,18 @@ Named in your prompt, so already approved: expo, react-native, typescript, expo-
 
 **Needing your approval** (all Expo-maintained or in the default Expo template):
 
-| Package | Why |
-|---|---|
-| `expo-glass-effect` | Native Liquid Glass (`GlassView`, `GlassContainer`, `isLiquidGlassAvailable`, `isGlassEffectAPIAvailable`) |
-| `expo-blur` | The "blur on iOS < 26" fallback you specified |
-| `expo-symbols` | SF Symbols on iOS (§5 "Icons: SF Symbols") and Material Symbols on Android |
-| `react-native-reanimated`, `react-native-worklets` | Tray spring, radio scale, tab-bar minimise, toast, nav-title fade; `useReducedMotion` |
-| `react-native-gesture-handler` | Swipe-down to close the tray |
-| `react-native-safe-area-context`, `react-native-screens` | Required by Expo Router |
-| `expo-font` | Bundle Playfair Display 600 (OFL font file, no npm font package) |
-| `expo-localization` | Read the device language to pick `en` / `ar` |
-| `react-i18next` | React bindings for the approved i18next |
-| `jest-expo`, `eslint-config-expo` | Expo's Jest preset and lint config |
+| Package                                                  | Why                                                                                                        |
+| -------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `expo-glass-effect`                                      | Native Liquid Glass (`GlassView`, `GlassContainer`, `isLiquidGlassAvailable`, `isGlassEffectAPIAvailable`) |
+| `expo-blur`                                              | The "blur on iOS < 26" fallback you specified                                                              |
+| `expo-symbols`                                           | SF Symbols on iOS (§5 "Icons: SF Symbols") and Material Symbols on Android                                 |
+| `react-native-reanimated`, `react-native-worklets`       | Tray spring, radio scale, tab-bar minimise, toast, nav-title fade; `useReducedMotion`                      |
+| `react-native-gesture-handler`                           | Swipe-down to close the tray                                                                               |
+| `react-native-safe-area-context`, `react-native-screens` | Required by Expo Router                                                                                    |
+| `expo-font`                                              | Bundle Playfair Display 600 (OFL font file, no npm font package)                                           |
+| `expo-localization`                                      | Read the device language to pick `en` / `ar`                                                               |
+| `react-i18next`                                          | React bindings for the approved i18next                                                                    |
+| `jest-expo`, `eslint-config-expo`                        | Expo's Jest preset and lint config                                                                         |
 
 Nothing else. The segmented control, progress, time slots and so on are our own code. The switch is React Native's `Switch`.
 
@@ -98,12 +98,12 @@ type Settings = {
 
 ## 6. Glass decision table
 
-| Condition | Renders |
-|---|---|
+| Condition                                                                               | Renders                                                                                     |
+| --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
 | iOS, `isLiquidGlassAvailable() && isGlassEffectAPIAvailable()`, Reduce Transparency off | `GlassView` (`regular`, or `clear` over media) + `glass-stroke` 0.5 pt rim + `shadow-glass` |
-| iOS < 26, Reduce Transparency off | `BlurView` (intensity mapped from `glass-blur` 24 / 14) + `glass-fill` + rim + shadow |
-| Android, or Reduce Transparency on | `View` with `glass-frosted`; prominent gets a 1.5 pt `glass-label` border |
-| Increase Contrast on (any branch) | Rim becomes 1.5 pt `label` |
+| iOS < 26, Reduce Transparency off                                                       | `BlurView` (intensity mapped from `glass-blur` 24 / 14) + `glass-fill` + rim + shadow       |
+| Android, or Reduce Transparency on                                                      | `View` with `glass-frosted`; prominent gets a 1.5 pt `glass-label` border                   |
+| Increase Contrast on (any branch)                                                       | Rim becomes 1.5 pt `label`                                                                  |
 
 - `BlurView` intensity is a 0–100 scale, not a blur radius, so the mapping is a judgement call. I'll mark it `shortcut:` and tune it by eye on device.
 - Per the Expo docs, opacity animations on glass wrap the view and switch `glassEffectStyle`. They never set `opacity < 1` on `GlassView` itself.
@@ -167,7 +167,12 @@ export function Chip({ label, selected = false, onPress }: ChipProps) {
   );
 }
 const styles = StyleSheet.create({
-  chip: { height: component.chip.height, paddingHorizontal: space.space4, borderRadius: radius.pill, justifyContent: 'center' },
+  chip: {
+    height: component.chip.height,
+    paddingHorizontal: space.space4,
+    borderRadius: radius.pill,
+    justifyContent: 'center',
+  },
   label: { fontWeight: component.chip.fontWeight },
 });
 ```

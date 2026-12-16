@@ -1,6 +1,7 @@
 import { QueryClientProvider } from '@tanstack/react-query';
 import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
+import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useState } from 'react';
 import { LogBox, StyleSheet } from 'react-native';
@@ -13,6 +14,7 @@ import { useIsRTL } from '@/i18n';
 import { useSettings } from '@/theme/settings';
 import { useApplyThemeOverride, useTheme } from '@/theme/useTheme';
 import { useSheetOptions } from '@/ui/Sheet';
+import { SplashIntro } from '@/ui/SplashIntro';
 import { Toast, useToast } from '@/ui/Toast';
 
 // Khatwa's All Round Gothic (D82). The trial files are git-ignored: without them (CI) Metro returns an
@@ -23,6 +25,9 @@ const BRAND_FONTS = Object.fromEntries(
     [font.demi, require('../../assets/fonts/AllRoundGothic-Demi.otf')],
   ].filter(([, file]) => typeof file === 'number'),
 ) as Record<string, number>;
+
+// The native splash (the figure on blue) stays up until the opening animation draws its first frame (D83).
+void SplashScreen.preventAutoHideAsync();
 
 // CI end-to-end runs (T20): dev warning boxes must not cover the buttons Maestro taps.
 if (process.env.EXPO_PUBLIC_E2E === '1') LogBox.ignoreAllLogs();
@@ -97,13 +102,15 @@ export default function RootLayout() {
   const [hydrated, setHydrated] = useState(useSettings.persist.hasHydrated());
   useEffect(() => useSettings.persist.onFinishHydration(() => setHydrated(true)), []);
   const [fontsLoaded, fontError] = useFonts(BRAND_FONTS);
+  const [intro, setIntro] = useState(true);
   if ((!fontsLoaded && !fontError) || !hydrated) return null;
   return (
     <QueryClientProvider client={queryClient}>
       <GestureHandlerRootView style={[styles.root, { direction }]}>
-        <StatusBar style={scheme === 'dark' ? 'light' : 'dark'} />
+        <StatusBar style={intro || scheme === 'dark' ? 'light' : 'dark'} />
         <RootNavigator />
         <AppToast />
+        {intro && <SplashIntro onDone={() => setIntro(false)} />}
       </GestureHandlerRootView>
     </QueryClientProvider>
   );

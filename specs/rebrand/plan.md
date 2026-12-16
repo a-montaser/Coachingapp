@@ -83,21 +83,10 @@ Each task ends with `npm run check`, CI green and the owner's iPhone check, like
 | K4 Components       | Done for colour, depth and shape | Flat `Glass`, flat tab bar on iOS, no shadows, hairlines on tray and map pins                                                                                                             |
 | K5 Status           | Done                             | Alert icon + words on Banner, `ErrorText` (8 screens), failed chat messages; tick on confirmed pills; blue badges                                                                         |
 | K6 Screens          | Code pass done                   | Contrast fixes (departures board, Filters badge); visual check from the CI screenshots and the owner's iPhone                                                                             |
-| K7 Icon and splash  | Icon done                        | Splash image made; showing it needs `expo-splash-screen` (new dependency, owner's OK)                                                                                                     |
+| K7 Icon and splash  | Done                             | Icon; native splash (figure on blue) and the opening animation, figure → K → KHATWA (D83)                                                                                                 |
 | K8 Tests and CI     | Done                             | 174 jest tests; CI run 49782318494 green (checks, database, Edge Functions, Android journey); the journey now saves a screenshot of every step and a dark-mode pass to `e2e-output/shots` |
 | K9 Docs             | Done                             | D82, CLAUDE.md, PRODUCT.md, DESIGN.md note, this table, `manual-test.md`                                                                                                                  |
 
-### Owner's iPhone check (Expo Go)
+### Owner's iPhone check
 
-Needs the hosted Supabase project restored (it was paused on 16 Dec) and Metro restarted with `--clear`. The trial fonts must be in `apps/mobile/assets/fonts/` (run `apps/mobile/scripts/strip-demo-glyphs.py`, already done on this Mac).
-
-1. Welcome: blue panel with the white Khatwa logo and slogan; "What's your next Khatwa?" in All Round Gothic; "Sign in" is a white pill.
-2. Onboarding (Get started → Hobbies → Pottery → level → area): blue chips and buttons, no purple or gold anywhere.
-3. Sign in with +20 100 234 5678 / 111111. A wrong code shows the alert icon and the message, no red.
-4. Home: navy band with the white KHATWA wordmark; the board's times are white; the tab bar is flat white with the selected tab in blue.
-5. Explore: Filters square is blue; with a filter on, its count badge is white with blue digits. Map pins are white with a hairline.
-6. Book and pay a session: Review & pay, then Confirmed: no glass, no shadows.
-7. Bookings: the Confirmed pill has a tick; a "Payment due" or "Pending" pill has an alert icon.
-8. Messages: the unread badge is blue (tab bar and thread row).
-9. Profile → Appearance → Dark: navy ground everywhere, white text, light blue actions.
-10. Numbers: the digit 4, dashes and brackets are drawn in the system font (trial-font limit, expected).
+The full device checklist, with the Khatwa checks, is `specs/phase-2/manual-test.md` (Part 0 and the notes in each step).

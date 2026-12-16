@@ -3,7 +3,9 @@
 Status: **closed by the owner on 6 Nov 2026** ("start phase 2", D66). The gate questions below (side-by-sides, the pull request into `main`, carry-overs) are answered while writing the Phase 2 spec.
 
 ## What was built
+
 The learner app for the hobbies-first booking loop, on the hosted Supabase project (`rcbpasqkzmseisujmxgt`):
+
 - **Sign-up:** onboarding before sign-up (Categories → Interests → Levels → Who & where), then name, phone and code (D34, D35).
 - **Home** for all four categories, switched from the category tray. It uses the "Departures board" look you picked (D58).
 - **Explore:** Lessons | Groups lists with search, a Filters sheet and a Sort sheet.
@@ -24,6 +26,7 @@ The learner app for the hobbies-first booking loop, on the hosted Supabase proje
   - Paymob is ready to switch on through secrets alone (D29, D46).
 
 Decisions D28–D64 are in `docs/DECISIONS.md`. The ones that changed the plan the most:
+
 - **D34, D35:** onboarding comes first.
 - **D47:** native iOS tabs.
 - **D54–D59:** your 33-note revision and the new look.
@@ -31,13 +34,16 @@ Decisions D28–D64 are in `docs/DECISIONS.md`. The ones that changed the plan t
 - **D64:** refunds became app credit.
 
 ## How to run and demo it
+
 ```
 npm ci && npm run check                    # lint, typecheck, 166 app tests, 6 token tests, token freshness
 cd apps/mobile && npx expo start --clear   # then open the project in Expo Go on the iPhone
 ```
+
 Sign in with **+20 100 234 5678**, code **482917**. It's a Supabase test number, so no SMS is sent. New learners can also tap **Get started** and onboard. A new phone number is also a test-only path: it only works with numbers set up in Supabase.
 
 Tap path for the "done when" journey:
+
 1. **Welcome → Get started:** pick Hobbies → Pottery → a level → who & where → name and phone → code. You land on Home.
 2. **Home → category chip** at the top: switch to Sports and Home changes; switch back.
 3. **Explore → Groups → Wheel-throwing taster:** choose a date → 2 seats → Reserve → **Pay** (demo card) → "You're in."
@@ -49,6 +55,7 @@ Tap path for the "done when" journey:
 7. **Profile:** App credit shows the refund.
 
 ## Test results (CI on the final commit, all four jobs green)
+
 - **checks:** lint, typecheck, 166 Jest + RNTL tests across 27 suites, 6 token tests.
 - **supabase:** 56 pgTAP tests. They cover:
   - booking rules and every refund branch with frozen time (31)
@@ -57,6 +64,7 @@ Tap path for the "done when" journey:
   - app credit (20)
 
   The **concurrency test** sends 20 simultaneous bookings for the last seat, and exactly 1 succeeds.
+
 - **edge-functions:** 8 Deno tests:
   - Paymob signatures: a tampered amount, a wrong secret or a missing signature is rejected
   - payment outcomes
@@ -65,6 +73,7 @@ Tap path for the "done when" journey:
 - **On your iPhone 16 Pro:** you checked both themes from screenshots (D63). The four fixes from that check are in.
 
 ## Not done, or done differently
+
 - **Canvas side-by-sides (R5 AC):** not made.
   - **Why:** the canvas artboards show the original look. You replaced it with "Departures board" (D55, D58), so a side-by-side would mostly show intended differences.
   - **What exists instead:** your iPhone screenshots (D63) are the visual check.
@@ -74,6 +83,7 @@ Tap path for the "done when" journey:
 - **Testing aids removed (D43):** the prototype illustrations are gone, so cards and profiles show neutral placeholders until real photos arrive. The resend-code timer is back to 60 s.
 
 ## [OPEN] items hit
+
 - **Photos:** no instructor or workshop photos yet; placeholders until they arrive (D29).
 - **Members' Circle:** terms still [OPEN]; hidden in Phase 1 (D31).
 - **Google Maps API key** for in-app maps (D52). Directions already open Google Maps without a key.
@@ -82,6 +92,7 @@ Tap path for the "done when" journey:
 - **Credit sources:** only refunds create credit for now. Goodwill and promo credit, which expire after 6 months, can only be granted by ops in Supabase.
 
 ## Risks
+
 1. **No Apple Developer membership:**
    - no remote push, so reminders are local only
    - no Apple Pay
@@ -92,7 +103,9 @@ Tap path for the "done when" journey:
 4. **The e2e job is slow and sensitive.** It takes about 15 minutes on a software-GPU emulator, and the keyboard crashed it once (worked around in the flow).
 
 ## Proposed Phase 2 spec outline (Engagement)
+
 From the working agreement, plus what Phase 1 left over:
+
 - **R1 Chat:**
   - Supabase Realtime: text, image and video, voice notes.
   - Unread counts, typing indicator, read receipts.

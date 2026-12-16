@@ -1,12 +1,14 @@
 # Phase 1 — Requirements: MVP, the hobbies-first booking loop
 
 Status: **APPROVED 17 Oct 2026** with the answers in "Resolved" below (they override any text above).
-**Revised 18 Oct 2026** for owner changes D31–D35 (`docs/DECISIONS.md`): onboarding before sign-up, a Categories step, the floating navigation bar, Phase 1 Profile scope. Revised lines are marked *(D3x)*.
+**Revised 18 Oct 2026** for owner changes D31–D35 (`docs/DECISIONS.md`): onboarding before sign-up, a Categories step, the floating navigation bar, Phase 1 Profile scope. Revised lines are marked _(D3x)_.
 Sources: `docs/DESIGN_HANDOFF.md` (§1 and §6–§14 win on conflict), the design canvas https://claude.ai/artifact/T5HG8bjkJWWg48RsUwrGhC (its 10 artboards are the look) and its design system https://claude.ai/artifact/MEfnwmckrfLtf6ccKrnFbW (D23, D24).
 
 ## Objective
+
 A new learner in Cairo can do all of the following on an iPhone in Expo Go:
-- pick categories and hobbies, then sign up with a phone OTP *(D34, D35)*
+
+- pick categories and hobbies, then sign up with a phone OTP _(D34, D35)_
 - switch categories in the tray
 - book a workshop seat and a 1:1 lesson, paying in the gateway sandbox or at the venue
 - see both bookings in Bookings, and cancel one with the correct refund
@@ -15,22 +17,23 @@ Each screen matches the canvas artboard it comes from and follows the handoff's 
 
 ## Capability map (one spec, built in this order)
 
-| Module | What it covers | Depends on |
-|---|---|---|
-| `data` | Schema, RLS, §14 seed, atomic booking/cancel/reschedule functions | — |
-| `auth` | Phone OTP sign-up and sign-in, session, sign out | data |
-| `shell` | Tab navigator, persisted settings (theme, language, category), Profile, Family & kids, Language, Appearance, Sign out | auth |
-| `onboarding` | Welcome → Categories → Interests → Levels → Who & where → Sign up → Verify *(D34, D35)* | auth, shell |
-| `discovery` | Home ×4 with the tray, Explore (search, filters, sort), Instructor profile, Workshop | data, shell |
-| `booking` | Book (1:1, group, kids), workshop seats, Review & pay, promo, Confirmed | discovery |
-| `payments` | `PaymentProvider` interface: gateway sandbox + pay at the venue; Edge Functions for checkout, webhook and refund | booking |
-| `manage` | Bookings (Upcoming/Past), Booking detail, Cancel with the 24-hour rule, Reschedule | booking, payments |
-| `reminders` | Local notification before each booking ("Remind me") | manage |
-| `e2e` | Maestro flows in CI; the "last seat" concurrency test | all |
+| Module       | What it covers                                                                                                        | Depends on        |
+| ------------ | --------------------------------------------------------------------------------------------------------------------- | ----------------- |
+| `data`       | Schema, RLS, §14 seed, atomic booking/cancel/reschedule functions                                                     | —                 |
+| `auth`       | Phone OTP sign-up and sign-in, session, sign out                                                                      | data              |
+| `shell`      | Tab navigator, persisted settings (theme, language, category), Profile, Family & kids, Language, Appearance, Sign out | auth              |
+| `onboarding` | Welcome → Categories → Interests → Levels → Who & where → Sign up → Verify _(D34, D35)_                               | auth, shell       |
+| `discovery`  | Home ×4 with the tray, Explore (search, filters, sort), Instructor profile, Workshop                                  | data, shell       |
+| `booking`    | Book (1:1, group, kids), workshop seats, Review & pay, promo, Confirmed                                               | discovery         |
+| `payments`   | `PaymentProvider` interface: gateway sandbox + pay at the venue; Edge Functions for checkout, webhook and refund      | booking           |
+| `manage`     | Bookings (Upcoming/Past), Booking detail, Cancel with the 24-hour rule, Reschedule                                    | booking, payments |
+| `reminders`  | Local notification before each booking ("Remind me")                                                                  | manage            |
+| `e2e`        | Maestro flows in CI; the "last seat" concurrency test                                                                 | all               |
 
 ## Requirements and acceptance criteria
 
 ### R1 `data`
+
 - R1.1 Tables are as in design.md §2. **RLS is enabled on every table** in the same migration that creates it. A learner reads and changes only their own rows; catalogue tables are public read; nobody writes bookings directly.
 - R1.2 All writes to bookings, slots and payments go through `security definer` Postgres functions: `book`, `cancel_booking`, `reschedule_booking`, `apply_promo`. Each one locks the slot row (`for update`) inside one transaction. A check constraint keeps `0 ≤ seats_taken ≤ capacity`.
 - R1.3 A slot is bookable when (§9.6):
@@ -45,6 +48,7 @@ Each screen matches the canvas artboard it comes from and follows the handoff's 
   - **Two simultaneous `book` calls for the last seat give exactly one success.** A concurrency test in CI runs 20 parallel calls and asserts 1 success and 19 "no seats".
 
 ### R2 `auth`
+
 - R2.1 Sign up (§7.2): fixed "EG +20" prefix and 10 digits, with an inline error. "Send code" uses Supabase phone OTP.
 - R2.2 Verify:
   - 6 boxes, the current one with a 2 pt `brand` ring
@@ -54,39 +58,41 @@ Each screen matches the canvas artboard it comes from and follows the handoff's 
   - "Change number" goes back
 - R2.3 The session persists across launches. Sign out goes through a confirmation sheet (§7.14).
 - R2.4 Dev and CI use Supabase test numbers: `+20 100 234 5678` signs in with code `482917` (§14). No SMS is sent.
-- R2.5 *(D34)* Sign up comes after onboarding for new learners. Answers given while signed out are kept on the device and written to the account right after Verify, before Home shows; an account that is already onboarded keeps its saved answers. If that save fails, the learner lands on Categories signed in, with the picks kept. "Sign in" on Welcome goes straight to Sign up (returning learners skip onboarding).
+- R2.5 _(D34)_ Sign up comes after onboarding for new learners. Answers given while signed out are kept on the device and written to the account right after Verify, before Home shows; an account that is already onboarded keeps its saved answers. If that save fails, the learner lands on Categories signed in, with the picks kept. "Sign in" on Welcome goes straight to Sign up (returning learners skip onboarding).
 - **AC:** A Maestro flow finishes onboarding, signs up with the test number, verifies, and lands on Home with the picks saved. Unit tests cover the phone validation and the save-after-verify step.
 
 ### R3 `shell`
-- R3.1 Five tabs (Home, Explore, Bookings, Messages, Profile), using Apple's native tab bar on iOS (system Liquid Glass and its selection animation, with the prototype's own tab icons, D48) and the Phase 0 `TabBar` (the prototype's floating glass tab bar) on Android, both minimising on scroll *(D47: the native bar is back on iOS; D43 had replaced it)*. Pushed screens hide the tab bar; tapping a tab returns to its root (§6.1).
+
+- R3.1 Five tabs (Home, Explore, Bookings, Messages, Profile), using Apple's native tab bar on iOS (system Liquid Glass and its selection animation, with the prototype's own tab icons, D48) and the Phase 0 `TabBar` (the prototype's floating glass tab bar) on Android, both minimising on scroll _(D47: the native bar is back on iOS; D43 had replaced it)_. Pushed screens hide the tab bar; tapping a tab returns to its root (§6.1).
 - R3.2 Theme, language and category persist across launches.
 - R3.3 Language changes take effect immediately, in JS-level RTL (D26).
-- R3.4 Profile (§7.14), limited to Phase 1 *(D31: no Edit button, no Members' Circle card)*:
+- R3.4 Profile (§7.14), limited to Phase 1 _(D31: no Edit button, no Members' Circle card)_:
   - header with photo slot, name and "Area · member since 2026"
-  - "Levels" list with "Change interests and levels", which reopens Categories → Interests → Levels and returns to Profile *(D35)*
+  - "Levels" list with "Change interests and levels", which reopens Categories → Interests → Levels and returns to Profile _(D35)_
   - Settings: Family & kids, Language (sheet), Appearance (sheet: Light / Dark / System), Sign out
 - R3.5 Family & kids (§7.14):
   - an explainer line
   - child cards with name, age and Edit (no per-child discipline · level: not in the schema, D31), any pending kids booking as a warning row, and "Book a session for <name>"
   - "Add a family member" dashed card, opening a sheet with first name and age 6–14, validated
   - info rows
-- R3.7 *(D33, D43)* Navigation bar on pushed screens (canvas Instructor/Workshop artboards): a round glass back button and the trailing actions (or a text action such as "Skip") in one glass cluster with hairline dividers, 16 pt in from the sides; an inline centred title (and subtitle) where the prototype has one (Book: "Book with Nour" over "Padel"); on hero detail screens the title appears once the hero scrolls away (§8).
+- R3.7 _(D33, D43)_ Navigation bar on pushed screens (canvas Instructor/Workshop artboards): a round glass back button and the trailing actions (or a text action such as "Skip") in one glass cluster with hairline dividers, 16 pt in from the sides; an inline centred title (and subtitle) where the prototype has one (Book: "Book with Nour" over "Padel"); on hero detail screens the title appears once the hero scrolls away (§8).
 - R3.6 Messages tab: the §5 empty state ("No messages yet · Chat with instructors after you book" [copy to confirm]). Chat is Phase 2.
 - **AC:** RNTL tests cover persistence of theme, language and category and family-member validation. Maestro switches the theme and language from Profile.
 
 ### R4 `onboarding`
+
 - R4.1 Welcome (§7.1):
   - full-bleed hero illustration [see Open question 1]
   - Playfair wordmark and a glass "Sign in" button
   - surface panel with the brandHero headline "Learn something new in Cairo." **[OPEN: final copy]**, one line of copy, and the "Get started" primary
-- R4.2 *(D35)* Categories (new first step): Hobbies, Sports, Education and Languages as their own list, multi-select, each row listing a few of its disciplines; progress fills half of segment 1; "Continue", or disabled "Pick at least one".
+- R4.2 _(D35)_ Categories (new first step): Hobbies, Sports, Education and Languages as their own list, multi-select, each row listing a few of its disciplines; progress fills half of segment 1; "Continue", or disabled "Pick at least one".
 - R4.3 Interests (§7.3, canvas artboard 6):
   - progress 1 of 3; a back button
-  - only the categories picked in R4.2, together on one page, each with "N picked"; picks from an un-picked category are dropped *(D35)*
+  - only the categories picked in R4.2, together on one page, each with "N picked"; picks from an un-picked category are dropped _(D35)_
   - 3-column tiles: 92 high, brand-tint when selected, tick badge
   - sticky "Continue · N picked", or disabled "Pick at least one"
 - R4.4 Levels:
-  - floating glass back button and a glass "Skip" (R3.7) *(D33: the pick's name is in the question, not the bar)*
+  - floating glass back button and a glass "Skip" (R3.7) _(D33: the pick's name is in the question, not the bar)_
   - per pick: a 56 pt icon, "How experienced are you with pottery?" (one form for every pick, D32), and four level rows with 4-bar glyphs and a one-line description that advance on tap
   - a "You're all set" summary; tapping a pick edits it and returns to the summary
   - the progress bar fills per item answered
@@ -94,10 +100,11 @@ Each screen matches the canvas artboard it comes from and follows the handoff's 
   - radio: Me / My child / Both
   - area chips: New Cairo, Zamalek, Maadi, Sheikh Zayed, Heliopolis, Downtown, and "Use my location" (nearest area; the position itself is not stored, D32)
   - instructor preference chips
-  - "Show my picks": signed in → Home (and Family & kids for My child / Both); signed out → Sign up *(D34)*. "Skip" does the same with nothing set
-- **AC:** Maestro covers Welcome → Categories → Interests (2 hobbies) → Levels → Who & where → Sign up → Verify → Home *(D34)*. Interests, levels and preferences are saved to `interests` and `profiles`.
+  - "Show my picks": signed in → Home (and Family & kids for My child / Both); signed out → Sign up _(D34)_. "Skip" does the same with nothing set
+- **AC:** Maestro covers Welcome → Categories → Interests (2 hobbies) → Levels → Who & where → Sign up → Verify → Home _(D34)_. Interests, levels and preferences are saved to `interests` and `profiles`.
 
 ### R5 `discovery`
+
 - R5.1 Home per category (§7.4, canvas artboards 1–5):
   - wordmark and category button; greeting by time of day; per-category subline from the canvas
   - glass search, which opens Explore with focus
@@ -130,6 +137,7 @@ Each screen matches the canvas artboard it comes from and follows the handoff's 
   - Side-by-side screenshots against canvas artboards 1–9 go in the phase report.
 
 ### R6 `booking`
+
 - R6.1 Book (§7.8):
   - header "Book with <first name>" · discipline
   - segmented session type showing only the types offered, with a one-line description
@@ -158,6 +166,7 @@ Each screen matches the canvas artboard it comes from and follows the handoff's 
   - Maestro books a workshop seat (2 seats) and a 1:1 lesson end to end, one paid in the sandbox and one at the venue
 
 ### R7 `payments`
+
 - R7.1 `PaymentProvider` interface: `createCheckout(booking) → { url }`, `verifyWebhook(req) → PaymentEvent`, `refund(payment, amount)`. Implementations:
   - **gateway sandbox** (Open question 2)
   - **venue**: no charge
@@ -167,11 +176,12 @@ Each screen matches the canvas artboard it comes from and follows the handoff's 
 - **AC:** Deno tests for webhook HMAC verification (good, tampered, replayed) and the provider contract. One manual sandbox payment on the iPhone goes in the phase report.
 
 ### R8 `manage`
+
 - R8.1 Bookings (§7.11):
-  - one glass capsule bar: Filter · "Bookings" · "+" (New booking → Explore); Calendar sync is Phase 2 *(D50)*, with the Upcoming | Past segment under it, as in the iOS 26 prototype's Bookings artboard *(D43)*
+  - one glass capsule bar: Filter · "Bookings" · "+" (New booking → Explore); Calendar sync is Phase 2 _(D50)_, with the Upcoming | Past segment under it, as in the iOS 26 prototype's Bookings artboard _(D43)_
   - segmented "Upcoming · N | Past"
   - cards with date tile, title, time · type, venue and status pill
-  - actions: upcoming shows Directions + Reschedule (T18); past shows Book again; cancelled shows Book again + Details; an approved kids booking is paid from Booking detail *(D50)*
+  - actions: upcoming shows Directions + Reschedule (T18); past shows Book again; cancelled shows Book again + Details; an approved kids booking is paid from Booking detail _(D50)_
   - an empty state per tab
   - `completed` is derived once the end time passes (§9.5)
 - R8.2 Booking detail (§7.12):
@@ -196,14 +206,16 @@ Each screen matches the canvas artboard it comes from and follows the handoff's 
   - Maestro reschedules a booking
 
 ### R9 `reminders`
+
 - R9.1 After a booking, schedule a local notification `reminder` minutes before the start, by default 120 (§9.11). The Confirmed "Remind me" sheet offers 30 min, 1 h, 2 h, the evening before [time: Open question 7], or Off. Cancelling or rescheduling reschedules or removes it.
 - R9.2 Notification permission is asked at the first booking, not at launch.
 - **AC:** Unit tests for the reminder-time maths, with Cairo time and DST-safe timestamps.
 
 ### R10 `e2e`
+
 - R10.1 Maestro flows in CI on an Android emulator against a debug build and local Supabase:
   1. onboarding (Categories → Interests → Levels → Who & where)
-  2. sign up and verify, landing on Home with the picks saved *(D34)*
+  2. sign up and verify, landing on Home with the picks saved _(D34)_
   3. tray switch
   4. book workshop seats
   5. book 1:1
@@ -215,13 +227,14 @@ Each screen matches the canvas artboard it comes from and follows the handoff's 
 - **AC:** Both CI jobs are green on the Phase 1 pull request.
 
 ### R11 Owner revision (25 Oct 2026, D54) — overrides R2–R8 where they differ
+
 - R11.1 **Look:** the whole app gets more colour and a clearer hierarchy (Breadfast / noon as references); buttons and options are visibly different from each other; cards are smaller; more pictures while testing. Designed with Impeccable and recorded in `apps/mobile/DESIGN.md`.
 - R11.2 **Sign-up** asks for the first name as well as the phone number (`profiles.first_name`).
 - R11.3 **Onboarding levels** are one page: every picked interest with its level; Skip skips all of them.
 - R11.4 **Profile:** the name sits lower in the header; "Change interests and levels" is one edit page, not a rerun of onboarding.
 - R11.5 **Home:** "Classes near you" in every category (replacing "Instructors / Tutors / Teachers near you", "Open today near you"). Under the next session, a "Starting soon near you" departures board: classes starting today or tomorrow nearby, soonest first, times in gold (owner's pick, D58).
 - R11.6 **Cards** (Home, Explore, instructor profile): no price; the skill level shows on the card; the class name leads and the instructor's name is smaller, under it.
-- R11.7 **Two kinds of class everywhere:** *Lessons* (1:1, for Adults or Kids) and *Groups* (workshops and small groups, merged). Explore shows the Lessons | Groups switch in every category. The Book screen's switch is "Adults | Kids".
+- R11.7 **Two kinds of class everywhere:** _Lessons_ (1:1, for Adults or Kids) and _Groups_ (workshops and small groups, merged). Explore shows the Lessons | Groups switch in every category. The Book screen's switch is "Adults | Kids".
 - R11.8 **Explore:** search stays at the top; categories, disciplines and the other filters live inside the Filters sheet, laid out as in the owner's iOS 26 prototype.
 - R11.9 **Month calendar** wherever a date is picked (Book, Groups, Reschedule) and in Bookings, with the days that have open times (or bookings) marked. A Group opened from a dated card opens on that date.
 - R11.10 **Group page:** only the calendar, the time, Seats and one button; the button lights up once seats are chosen. Included / Take home / Cancellation is a clearer, more visual block.
@@ -232,8 +245,9 @@ Each screen matches the canvas artboard it comes from and follows the handoff's 
 - **AC:** RNTL for the changed journeys (sign-up name, one-page levels, Lessons | Groups, calendar marks, seats-then-continue, price only on Review); the Impeccable craft floor and the iOS / Android platform guidance are met; both themes checked.
 
 ## Phase 1 "done when" (prompt)
+
 1. A new user on the iPhone (Expo Go):
-   - picks categories and hobbies, then signs up *(D34, D35)*
+   - picks categories and hobbies, then signs up _(D34, D35)_
    - switches categories in the tray
    - books a workshop seat and a 1:1 lesson, paying in the sandbox
    - sees both in Bookings
@@ -242,12 +256,14 @@ Each screen matches the canvas artboard it comes from and follows the handoff's 
 3. Two simultaneous bookings for the last seat give exactly one success.
 
 ## Out of scope in Phase 1 (hidden, not shown disabled)
+
 - **Phase 2:** chat and Message buttons, ratings, favourites, map view, recurring weekly bookings, calendar export
 - **Phase 3:** the instructor app, Become an instructor
 - **Phase 4:** InstaPay, Fawry, Vodafone Cash; Members' Circle (`[OPEN]`)
 - **Later:** Payments & receipts and Notifications screens, Edit profile, Apple/Google sign-in, Email receipt, Report a problem, search dictation (D25)
 
 ## Resolved (owner, 17 Oct 2026) — these override the text above
+
 1. **Pictures:** neutral placeholders until the owner provides images. The schema keeps `photo_path` / `banner_path`, so real images drop in without code changes.
 2. **Payments:** a **demo provider** works end to end on the device now: an in-app demo checkout with Pay or Fail. **Paymob** is built behind the same `PaymentProvider` interface and switched on by secrets plus `PAYMENT_PROVIDER=paymob`, with no app release needed. Phase 1 methods: card (demo, then Paymob test) and pay at the venue.
 3. **Unpaid card hold:** 5 minutes.
@@ -255,7 +271,7 @@ Each screen matches the canvas artboard it comes from and follows the handoff's 
 5. **Refunds:** cancelling more than 24 h before the start returns the amount paid as app credit at once (D64). Inside 24 h, or for same-day bookings: no refund.
 6. **Reschedule:** allowed until 24 h before the start.
 7. **"The evening before":** 20:00 Cairo time, the day before.
-8. **Booking detail:** a real map header: the live `react-native-maps` map in Phase 1; a still Google map picture (Maps Static API) switches on later once the owner adds the key; Directions open Google Maps *(D52)*.
+8. **Booking detail:** a real map header: the live `react-native-maps` map in Phase 1; a still Google map picture (Maps Static API) switches on later once the owner adds the key; Directions open Google Maps _(D52)_.
 9. **"Use my location":** included (`expo-location`). Distance uses the device location when granted, otherwise the chosen area's centre.
 10. **Tab bar:** Apple's native tabs on iOS (`NativeTabs`, `minimizeBehavior="onScrollDown"`, Messages badge). Android keeps the Phase 0 frosted `TabBar` (locked architecture). Known limit: in Arabic under JS-level RTL (D26) the native tab order doesn't mirror inside Expo Go.
 11. **Greetings:** morning 05:00–11:59, afternoon 12:00–16:59, evening 17:00–04:59 (Cairo time).
