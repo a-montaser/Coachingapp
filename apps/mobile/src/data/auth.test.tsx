@@ -31,6 +31,9 @@ test('Egyptian mobile: exactly 10 digits after +20, shown as 100 234 5678 (§7.2
 
 test('auth errors map to our copy', () => {
   expect(authErrorKey({ message: 'Token has expired or is invalid' })).toBe('auth.wrongCode');
+  expect(
+    authErrorKey({ code: 'sms_send_failed', message: 'Error sending confirmation OTP to provider' }),
+  ).toBe('auth.smsFailed');
   expect(authErrorKey({ status: 429, message: 'For security purposes…' })).toBe('auth.tooMany');
   expect(authErrorKey({ message: 'network' })).toBe('auth.genericError');
   expect(authErrorKey(null)).toBeNull();

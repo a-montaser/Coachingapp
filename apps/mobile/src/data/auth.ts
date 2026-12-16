@@ -76,6 +76,8 @@ export function useMyInstructorId(userId: string | undefined) {
 export function authErrorKey(error: { message?: string; code?: string; status?: number } | null) {
   if (!error) return null;
   const m = `${error.code ?? ''} ${error.message ?? ''}`.toLowerCase();
+  // Checked first: the SMS provider's failure ("Error sending … OTP to provider") also says "otp".
+  if (m.includes('sms_send_failed') || m.includes('error sending')) return 'auth.smsFailed';
   if (m.includes('expired') || m.includes('invalid') || m.includes('otp')) return 'auth.wrongCode';
   if (error.status === 429 || m.includes('rate')) return 'auth.tooMany';
   return 'auth.genericError';

@@ -78,6 +78,7 @@
     "changeNumber": "Change number",
     "codeLabel": "6-digit code",
     "wrongCode": "That code isn't right. Try again.",
+    "smsFailed": "We couldn't text a code to this number. Check it and try again.",
     "tooMany": "Too many tries. Wait a minute and try again.",
     "genericError": "Something went wrong. Check your connection and try again.",
     "notConfigured": "The app isn't connected to Supabase yet: add the keys to .env.",
