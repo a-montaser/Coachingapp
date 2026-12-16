@@ -179,11 +179,25 @@ test('Levels on one page: a level per pick, a second tap clears it, Continue sav
   expect(mockCalls).toContainEqual(['from', 'interests']);
 });
 
-test('Levels: Skip skips them all at once and moves on', async () => {
+test('Levels: Skip ends the whole setup, keeping the picks, and opens Home (D85)', async () => {
   useOnboardingDraft.setState({ picks: ['pottery', 'sat'] });
   await render(wrap(<Levels />));
   await fireEvent.press(screen.getByRole('button', { name: 'Skip' }));
-  await waitFor(() => expect(mockRouter.push).toHaveBeenCalledWith('/who-where'));
+  await waitFor(() => expect(mockRouter.replace).toHaveBeenCalledWith('/'));
+  expect(mockRouter.push).not.toHaveBeenCalledWith('/who-where');
+  expect(mockCalls).toContainEqual(['from', 'interests']);
+  const update = mockCalls.find((c) => c[0] === 'update')![1] as Record<string, unknown>;
+  expect(update.onboarded_at).toEqual(expect.any(String));
+});
+
+test('Levels signed out: Skip goes straight to Sign up with the setup marked done (D85)', async () => {
+  mockUserId = undefined;
+  useOnboardingDraft.setState({ picks: ['oud'] });
+  await render(wrap(<Levels />));
+  await fireEvent.press(screen.getByRole('button', { name: 'Skip' }));
+  expect(mockRouter.push).toHaveBeenCalledWith('/sign-up');
+  expect(mockCalls).toEqual([]);
+  expect(useOnboardingDraft.getState()).toMatchObject({ completed: true, picks: ['oud'] });
 });
 
 test('Where saves the answers (sessions are for the learner, D80), marks onboarding done and opens Home', async () => {

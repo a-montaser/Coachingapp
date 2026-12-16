@@ -9,6 +9,7 @@ import { useSession } from '@/data/auth';
 import {
   LEVELS,
   disciplineName,
+  finishOnboarding,
   saveInterests,
   useDisciplines,
   useOnboardingDraft,
@@ -27,7 +28,8 @@ import { T } from '@/ui/T';
 
 /**
  * §7.3 step 2, on one page (owner revision D54): every pick with its four levels as chips. Tapping a
- * chosen level again clears it; Skip skips them all and moves on. Continue saves to `interests`.
+ * chosen level again clears it. Continue saves to `interests` and moves on; Skip ends the whole setup: the
+ * picks are kept, the levels and the area/instructor page are left unset, and Home opens (owner, D85).
  * `?edit=1` (Profile): the same page saves and returns.
  */
 export default function Levels() {
@@ -44,15 +46,26 @@ export default function Levels() {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState(false);
 
-  const finish = async () => {
-    if (!userId) return router.push('/who-where'); // signed out: saved after sign-up (D34)
+  const finish = async (skipRest = false) => {
+    if (!userId) {
+      // Signed out: saved after sign-up (D34). Skip goes straight there with nothing else set.
+      if (!skipRest) return router.push('/who-where');
+      useOnboardingDraft.getState().complete({});
+      return router.push('/sign-up');
+    }
     setSaving(true);
     setError(false);
     try {
       await saveInterests(userId);
       await qc.invalidateQueries({ queryKey: ['interests', userId] });
       if (edit) router.dismissTo('/profile');
-      else router.push('/who-where');
+      else if (!skipRest) router.push('/who-where');
+      else {
+        await finishOnboarding(userId, {});
+        // The gate opens the tabs once the refreshed profile says onboarding is done.
+        await qc.invalidateQueries({ queryKey: ['profile', userId] });
+        router.replace('/');
+      }
     } catch {
       setError(true);
     } finally {
@@ -109,12 +122,12 @@ export default function Levels() {
           label={edit ? t('onboarding.saveChanges') : t('onboarding.continue')}
           variant="primary"
           busy={saving}
-          onPress={finish}
+          onPress={() => finish()}
         />
       </ScrollView>
       <NavigationBar
         onBack={() => router.back()}
-        actions={edit ? [] : [{ label: t('onboarding.skip'), onPress: finish }]}
+        actions={edit ? [] : [{ label: t('onboarding.skip'), onPress: () => finish(true) }]}
       />
     </View>
   );
