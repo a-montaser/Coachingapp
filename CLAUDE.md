@@ -31,7 +31,7 @@ cd apps/mobile && npx expo start   # Metro; the owner opens it in Expo Go on an 
 set -a; . ./.env; set +a; npx supabase db push --password "$SUPABASE_DB_PASSWORD"   # migrations → hosted project
 ```
 
-Demo sign-in: +20 100 234 5678 (Omar). Code **111111** on the hosted project (test numbers set in the dashboard, expire 29 Nov 2026), 482917 locally and in CI. Instructors for chat: Yasmine +20 100 234 5679, Nour +20 100 234 5680 (D69, D70).
+Demo sign-in: +20 100 234 5678 (Omar). Code **111111** on the hosted project (test numbers set in the dashboard, expire 30 Jun 2027; the owner signs up with their own number on the same code), 482917 locally and in CI. Instructors for chat: Yasmine +20 100 234 5679, Nour +20 100 234 5680 (D69, D70).
 
 ## Things that bite on this machine and setup
 
