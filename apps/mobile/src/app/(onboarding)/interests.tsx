@@ -3,12 +3,20 @@ import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { component, layout, space } from '@cfa/tokens';
-import { CATEGORIES, disciplineName, useDisciplines, useOnboardingDraft } from '@/data/onboarding';
+import { useSession } from '@/data/auth';
+import {
+  CATEGORIES,
+  disciplineName,
+  useDisciplines,
+  useOnboardingDraft,
+  useSkipSetup,
+} from '@/data/onboarding';
 import { formatNumber } from '@/i18n/format';
 import { useLang } from '@/i18n';
 import { useTheme } from '@/theme/useTheme';
 import { Button } from '@/ui/Button';
 import { EmptyState } from '@/ui/EmptyState';
+import { ErrorText } from '@/ui/ErrorText';
 import { Icon, disciplineIcon } from '@/ui/Icon';
 import { InterestTile } from '@/ui/InterestTile';
 import { NavigationBar } from '@/ui/NavigationBar';
@@ -37,6 +45,8 @@ export default function Interests() {
   const picks = allPicks.filter((id) =>
     disciplines.some((d) => d.id === id && categories.includes(d.category_id)),
   );
+
+  const skipSetup = useSkipSetup(useSession().session?.user.id);
 
   const tileWidth = (width - layout.sideMargin * 2 - tile.gap * (COLUMNS - 1)) / COLUMNS;
   const count = (n: number) => formatNumber(n, lang);
@@ -115,6 +125,7 @@ export default function Interests() {
           },
         ]}
       >
+        {skipSetup.error && <ErrorText>{t('common.genericError')}</ErrorText>}
         {picks.length > 0 ? (
           <Button
             label={t('onboarding.continuePicked', { count: count(picks.length) })}
@@ -128,7 +139,22 @@ export default function Interests() {
           <Button label={t('onboarding.pickOne')} disabled onPress={() => {}} />
         )}
       </View>
-      <NavigationBar onBack={() => router.back()} />
+      <NavigationBar
+        onBack={() => router.back()}
+        actions={
+          edit
+            ? []
+            : [
+                {
+                  label: t('onboarding.skip'),
+                  onPress: () => {
+                    useOnboardingDraft.setState({ picks }); // only picks from the chosen categories
+                    void skipSetup.skip();
+                  },
+                },
+              ]
+        }
+      />
     </View>
   );
 }

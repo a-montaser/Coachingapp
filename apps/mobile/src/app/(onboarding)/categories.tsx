@@ -6,10 +6,17 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { component, layout, space } from '@cfa/tokens';
 import { useInterests } from '@/data/account';
 import { useSession } from '@/data/auth';
-import { CATEGORIES, disciplineName, useDisciplines, useOnboardingDraft } from '@/data/onboarding';
+import {
+  CATEGORIES,
+  disciplineName,
+  useDisciplines,
+  useOnboardingDraft,
+  useSkipSetup,
+} from '@/data/onboarding';
 import { useLang } from '@/i18n';
 import { useTheme } from '@/theme/useTheme';
 import { Button } from '@/ui/Button';
+import { ErrorText } from '@/ui/ErrorText';
 import { GroupedList } from '@/ui/GroupedList';
 import { NavigationBar } from '@/ui/NavigationBar';
 import { Progress } from '@/ui/Progress';
@@ -31,6 +38,7 @@ export default function Categories() {
   const disciplines = useDisciplines().data;
   const saved = useInterests(userId).data;
   const { categories, toggleCategory, load } = useOnboardingDraft();
+  const skipSetup = useSkipSetup(userId);
 
   // Start from what's saved (Profile edits, or a learner who left half-way), once per visit,
   // so a background refetch never wipes taps made since.
@@ -52,7 +60,7 @@ export default function Categories() {
       .map((d) => disciplineName(d, lang));
     return names.length > SAMPLE ? `${names.slice(0, SAMPLE).join(', ')}…` : names.join(', ');
   };
-  const top = insets.top + (edit ? component.navBar.height : 0) + space.space4;
+  const top = insets.top + component.navBar.height + space.space4;
 
   return (
     <View style={[styles.screen, { backgroundColor: c.bg }]}>
@@ -82,6 +90,7 @@ export default function Categories() {
             onPress: () => toggleCategory(cat),
           }))}
         />
+        {skipSetup.error && <ErrorText>{t('common.genericError')}</ErrorText>}
         {categories.length > 0 ? (
           <Button
             label={t('onboarding.continue')}
@@ -92,7 +101,12 @@ export default function Categories() {
           <Button label={t('onboarding.pickOne')} disabled onPress={() => {}} />
         )}
       </ScrollView>
-      {edit && <NavigationBar onBack={() => router.back()} />}
+      {/* Back to Welcome, and Skip ends the whole setup (D85). */}
+      <NavigationBar
+        // A signed-in learner sent here by the gate has nothing to go back to.
+        onBack={router.canGoBack() ? () => router.back() : undefined}
+        actions={edit ? [] : [{ label: t('onboarding.skip'), onPress: skipSetup.skip }]}
+      />
     </View>
   );
 }

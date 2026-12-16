@@ -1,5 +1,6 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { useEffect } from 'react';
+import { router } from 'expo-router';
+import { useEffect, useState } from 'react';
 import { create } from 'zustand';
 import type { Category } from '@/theme/settings';
 import type { Level } from './account';
@@ -152,4 +153,35 @@ export function useApplyDraftAfterSignUp(userId: string | undefined, profile: Pr
     })();
   }, [pending, userId, qc]);
   return pending;
+}
+
+/**
+ * Skip on any setup page (owner, D85): ends the whole setup. The picks made so far are kept; levels, area and
+ * instructor preference stay unset. Signed in: saved, marked done, Home. Signed out: straight to Sign up,
+ * saved after the code (D34).
+ */
+export function useSkipSetup(userId: string | undefined) {
+  const qc = useQueryClient();
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState(false);
+  const skip = async () => {
+    if (!userId) {
+      useOnboardingDraft.getState().complete({});
+      return router.push('/sign-up');
+    }
+    setSaving(true);
+    setError(false);
+    try {
+      await saveInterests(userId);
+      await qc.invalidateQueries({ queryKey: ['interests', userId] });
+      await finishOnboarding(userId, {});
+      // The gate opens the tabs once the refreshed profile says onboarding is done.
+      await qc.invalidateQueries({ queryKey: ['profile', userId] });
+      router.replace('/');
+    } catch {
+      setError(true);
+      setSaving(false);
+    }
+  };
+  return { skip, saving, error };
 }

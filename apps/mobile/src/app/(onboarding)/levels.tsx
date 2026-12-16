@@ -9,10 +9,10 @@ import { useSession } from '@/data/auth';
 import {
   LEVELS,
   disciplineName,
-  finishOnboarding,
   saveInterests,
   useDisciplines,
   useOnboardingDraft,
+  useSkipSetup,
   type Discipline,
 } from '@/data/onboarding';
 import { useLang } from '@/i18n';
@@ -46,26 +46,17 @@ export default function Levels() {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState(false);
 
-  const finish = async (skipRest = false) => {
-    if (!userId) {
-      // Signed out: saved after sign-up (D34). Skip goes straight there with nothing else set.
-      if (!skipRest) return router.push('/who-where');
-      useOnboardingDraft.getState().complete({});
-      return router.push('/sign-up');
-    }
+  const skipSetup = useSkipSetup(userId);
+
+  const finish = async () => {
+    if (!userId) return router.push('/who-where'); // signed out: saved after sign-up (D34)
     setSaving(true);
     setError(false);
     try {
       await saveInterests(userId);
       await qc.invalidateQueries({ queryKey: ['interests', userId] });
       if (edit) router.dismissTo('/profile');
-      else if (!skipRest) router.push('/who-where');
-      else {
-        await finishOnboarding(userId, {});
-        // The gate opens the tabs once the refreshed profile says onboarding is done.
-        await qc.invalidateQueries({ queryKey: ['profile', userId] });
-        router.replace('/');
-      }
+      else router.push('/who-where');
     } catch {
       setError(true);
     } finally {
@@ -117,17 +108,17 @@ export default function Levels() {
           );
         })}
 
-        {error && <ErrorText>{t('common.genericError')}</ErrorText>}
+        {(error || skipSetup.error) && <ErrorText>{t('common.genericError')}</ErrorText>}
         <Button
           label={edit ? t('onboarding.saveChanges') : t('onboarding.continue')}
           variant="primary"
-          busy={saving}
+          busy={saving || skipSetup.saving}
           onPress={() => finish()}
         />
       </ScrollView>
       <NavigationBar
         onBack={() => router.back()}
-        actions={edit ? [] : [{ label: t('onboarding.skip'), onPress: () => finish(true) }]}
+        actions={edit ? [] : [{ label: t('onboarding.skip'), onPress: skipSetup.skip }]}
       />
     </View>
   );

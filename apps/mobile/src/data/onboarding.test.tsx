@@ -16,7 +16,13 @@ import {
 } from './onboarding';
 
 jest.mock('expo-router', () => ({
-  router: { push: jest.fn(), replace: jest.fn(), back: jest.fn(), dismissTo: jest.fn() },
+  router: {
+    push: jest.fn(),
+    replace: jest.fn(),
+    back: jest.fn(),
+    dismissTo: jest.fn(),
+    canGoBack: () => true,
+  },
   useLocalSearchParams: jest.fn(() => ({})),
 }));
 jest.mock('expo-location', () => ({}));
@@ -188,6 +194,20 @@ test('Levels: Skip ends the whole setup, keeping the picks, and opens Home (D85)
   expect(mockCalls).toContainEqual(['from', 'interests']);
   const update = mockCalls.find((c) => c[0] === 'update')![1] as Record<string, unknown>;
   expect(update.onboarded_at).toEqual(expect.any(String));
+});
+
+test('Categories and Interests have Skip too, ending the whole setup (D85)', async () => {
+  const cats = await render(wrap(<Categories />));
+  await fireEvent.press(screen.getByRole('button', { name: 'Skip' }));
+  await waitFor(() => expect(mockRouter.replace).toHaveBeenCalledWith('/'));
+  await cats.unmount();
+
+  mockRouter.replace.mockClear();
+  useOnboardingDraft.setState({ categories: ['hobbies'], picks: ['pottery'] });
+  await render(wrap(<Interests />));
+  await fireEvent.press(screen.getByRole('button', { name: 'Skip' }));
+  await waitFor(() => expect(mockRouter.replace).toHaveBeenCalledWith('/'));
+  expect(mockRouter.push).not.toHaveBeenCalledWith(expect.objectContaining({ pathname: '/levels' }));
 });
 
 test('Levels signed out: Skip goes straight to Sign up with the setup marked done (D85)', async () => {
