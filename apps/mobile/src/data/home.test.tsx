@@ -134,7 +134,7 @@ test.each<[Category, string, string, string, string | null, string]>([
     await render(<Home />);
     expect(screen.getByText(/^Good (morning|afternoon|evening), Omar\.?$/)).toBeOnTheScreen();
     expect(screen.getByText(sub)).toBeOnTheScreen();
-    expect(screen.getByPlaceholderText(search)).toBeOnTheScreen();
+    expect(screen.getByRole('search', { name: search })).toBeOnTheScreen();
     expect(screen.getByRole('header', { name: rail })).toBeOnTheScreen();
     expect(screen.getByRole('header', { name: people })).toBeOnTheScreen();
     if (groups) expect(screen.getByRole('header', { name: groups })).toBeOnTheScreen();
@@ -199,7 +199,8 @@ test('Sports shows "Book again" for the last completed session with that coach\'
 
 test('search and the disciplines rail open Explore', async () => {
   await render(<Home />);
-  await fireEvent(screen.getByPlaceholderText('Pottery, oud, photography…'), 'focus');
+  // A button drawn as the field: focusing it can't happen, so returning Home never bounces back (16 Dec).
+  await fireEvent.press(screen.getByRole('search', { name: 'Pottery, oud, photography…' }));
   expect(mockRouter.navigate).toHaveBeenCalledWith({
     pathname: '/explore',
     params: { focus: '1', at: expect.any(String) },

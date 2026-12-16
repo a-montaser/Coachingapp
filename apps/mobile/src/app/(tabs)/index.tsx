@@ -2,7 +2,7 @@ import { router, useFocusEffect } from 'expo-router';
 import { setStatusBarStyle } from 'expo-status-bar';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { component, layout, radius, space } from '@cfa/tokens';
 import { useProfile, useSession } from '@/data/auth';
@@ -196,14 +196,27 @@ export default function Home() {
             </T>
           </View>
 
-          {/* Opens Explore with the keyboard up (§7.4 item 3); typing happens there. */}
-          <SearchField
-            value=""
-            onChangeText={() => {}}
-            placeholder={t(`home.search.${category}`)}
-            onFocus={() => openExplore({ focus: '1' })}
-            onBand
-          />
+          {/* Opens Explore with the keyboard up (§7.4 item 3); typing happens there. A button drawn as the
+              field, never a focusable input: iOS gave focus back to it on returning Home, which bounced the
+              learner straight to Explore again (owner's recording, 16 Dec). */}
+          <Pressable
+            accessibilityRole="search"
+            accessibilityLabel={t(`home.search.${category}`)}
+            onPress={() => openExplore({ focus: '1' })}
+          >
+            <View
+              pointerEvents="none"
+              importantForAccessibility="no-hide-descendants"
+              accessibilityElementsHidden
+            >
+              <SearchField
+                value=""
+                onChangeText={() => {}}
+                placeholder={t(`home.search.${category}`)}
+                onBand
+              />
+            </View>
+          </Pressable>
         </View>
 
         {/* The next session leads only when it is within 24 h (owner); otherwise inspiration leads. */}
