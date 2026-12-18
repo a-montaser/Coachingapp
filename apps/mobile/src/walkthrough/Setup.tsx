@@ -1,5 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react';
-import { setTracking, tracking } from '@/data/analytics';
+import { useState, type ReactNode } from 'react';
 import { ImageBackground, Modal, ScrollView, View } from 'react-native';
 import { light } from '@cfa/tokens';
 import Slider from '@react-native-community/slider';
@@ -417,25 +416,19 @@ export function LearningProfile({
   dock,
   edit,
   matches,
-  account,
-  signedIn,
+  settings,
   bookings,
 }: {
   p: Profile;
   dock: ReactNode;
   edit: () => void;
   matches: () => void;
-  account: () => void;
-  signedIn: boolean;
+  settings: () => void;
   bookings: () => void;
 }) {
-  const [sharing, share] = useState(true);
-  useEffect(() => {
-    void tracking().then(share);
-  }, []);
   return (
     <>
-      <Bar label="Learning profile" />
+      <Bar label="Learning profile" end={<Round icon="cog" label="Settings" on={settings} />} />
       <Body>
         <View
           style={{
@@ -477,25 +470,7 @@ export function LearningProfile({
         <View style={{ alignItems: 'flex-start' }}>
           <Link label="Edit interests and levels" underline icon="edit" on={edit} />
           <Link underline icon="calendar" label="My bookings" on={bookings} />
-          <Link underline icon="private" label={signedIn ? 'My account' : 'Sign in'} on={account} />
         </View>
-        <Tap
-          selected={sharing}
-          label="Share anonymous usage data"
-          on={() => {
-            share(!sharing);
-            void setTracking(!sharing);
-          }}
-          style={{ ...row, alignItems: 'flex-start', marginTop: 5 * w }}
-        >
-          <Check active={sharing} />
-          <View style={{ flex: 1 }}>
-            <Copy bold>Share anonymous usage data</Copy>
-            <Copy size={3.6}>
-              Which screens you open and where booking gets stuck. Never your name or number.
-            </Copy>
-          </View>
-        </Tap>
       </Body>
       <Foot>
         <Primary label="See my matches" on={matches} />

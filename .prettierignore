@@ -7,3 +7,4 @@ docs/project-map/*.json
 
 # Impeccable design tooling (session files; the surface brief in .impeccable/surfaces is kept)
 apps/mobile/.impeccable/
+apps/mobile/src/walkthrough/icons.ts

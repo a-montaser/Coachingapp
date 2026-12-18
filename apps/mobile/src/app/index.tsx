@@ -9,7 +9,7 @@ import { track } from '@/data/analytics';
 import { useA11y } from '@/theme/useA11y';
 import { LearningProfile, Setup, Welcome, type Step } from '@/walkthrough/Setup';
 import { Discover, Detail } from '@/walkthrough/Discover';
-import { SignIn, Account } from '@/walkthrough/Account';
+import { SignIn, Settings } from '@/walkthrough/Account';
 import { MyBookings, NextUp } from '@/walkthrough/MyBookings';
 import { goBack, setRootBack } from '@/walkthrough/back';
 import { catalog } from '@/walkthrough/catalog';
@@ -18,7 +18,7 @@ import { empty, persist, restore, toggle, useOffers, type Offer, type Profile } 
 import { Appear, Dock, white, w, type Skill } from '@/walkthrough/ui';
 
 type Screen =
-  'welcome' | Step | 'profile' | 'discover' | 'detail' | 'booking' | 'account' | 'bookings' | 'signin';
+  'welcome' | Step | 'profile' | 'discover' | 'detail' | 'booking' | 'settings' | 'bookings' | 'signin';
 type Tab = 'discover' | 'bookings' | 'profile';
 const seenKey = 'khatwa.seen';
 /** Tabs sit on Explore: the base is the history up to Explore (or Explore alone). */
@@ -50,7 +50,7 @@ export default function Walkthrough() {
       setHistory((h) => [...onTab(h, 'discover'), 'detail']);
     }
   }
-  const [destination, target] = useState<'account' | 'bookings' | 'discover'>('discover');
+  const [destination, target] = useState<'settings' | 'bookings' | 'discover'>('discover');
   const [reference, viewRef] = useState<string>();
   const [account, setAccount] = useState<string>();
   const signedIn = useRef<string>(undefined),
@@ -139,7 +139,7 @@ export default function Walkthrough() {
         signedIn.current = undefined;
         setAccount(undefined);
         const top = showing.current;
-        if (top !== 'bookings' && top !== 'account') return;
+        if (top !== 'bookings') return; // Settings works signed out: it just shows the guest version.
         target(top);
         expire(true);
         setHistory((h) => [...h, 'signin']);
@@ -180,11 +180,11 @@ export default function Walkthrough() {
         );
       });
   };
-  function arrive(to: 'bookings' | 'account' | 'discover') {
-    if (to === 'account') setHistory((h) => [...h.filter((x) => x !== 'signin'), 'account']);
+  function arrive(to: 'bookings' | 'settings' | 'discover') {
+    if (to === 'settings') setHistory((h) => [...h.filter((x) => x !== 'signin'), 'settings']);
     else tab(to);
   }
-  function access(to: 'bookings' | 'account' | 'discover', ref?: string) {
+  function access(to: 'bookings' | 'settings' | 'discover', ref?: string) {
     target(to);
     viewRef(ref);
     if (account) arrive(to);
@@ -264,8 +264,9 @@ export default function Walkthrough() {
                   expire(false);
                 }}
               />
-            ) : screen === 'account' ? (
-              <Account
+            ) : screen === 'settings' ? (
+              <Settings
+                signIn={() => access('settings')}
                 back={back}
                 bookings={() => access('bookings')}
                 logout={() => {
@@ -301,9 +302,8 @@ export default function Walkthrough() {
               />
             ) : screen === 'profile' ? (
               <LearningProfile
-                signedIn={!!account}
                 bookings={() => access('bookings')}
-                account={() => access('account')}
+                settings={() => go('settings')}
                 p={visible}
                 edit={() => start(true)}
                 dock={dock(3)}

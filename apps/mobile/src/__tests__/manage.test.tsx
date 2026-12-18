@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import { MyBookings } from '@/walkthrough/MyBookings';
 import { cancelBooking, rescheduleBooking, runCheckout } from '@/data/checkout';
-import { Account } from '@/walkthrough/Account';
+import { Settings, SignIn } from '@/walkthrough/Account';
 import { signOut } from '@/data/auth';
 import { found, when } from '@/walkthrough/model';
 import { rateBooking } from '@/data/ratings';
@@ -39,6 +39,7 @@ const mockRows = [mockBooking];
 const mockRefresh = jest.fn(async () => ({ data: mockRows }));
 jest.mock('@/data/auth', () => ({
   formatEgMobile: jest.requireActual('@/data/auth').formatEgMobile,
+  isValidEgMobile: jest.requireActual('@/data/auth').isValidEgMobile,
   useSession: () => ({ session: { user: { id: 'learner', phone: '201000000000' } } }),
   useProfile: () => ({ data: { first_name: 'Omar' } }),
   signOut: jest.fn(async () => ({ error: null })),
@@ -58,6 +59,19 @@ jest.mock('@/data/ratings', () => ({
 }));
 jest.mock('@/data/checkout', () => ({
   useCredit: () => ({ data: 650 }),
+  useCreditHistory: () => ({
+    isSuccess: true,
+    data: [
+      {
+        kind: 'grant',
+        source: 'refund',
+        ref: 'REF123',
+        amount_egp: 650,
+        at: '2032-04-01T09:00:00Z',
+        expires_at: null,
+      },
+    ],
+  }),
   cancelBooking: jest.fn(),
   rescheduleBooking: jest.fn(),
   runCheckout: jest.fn(async () => {
@@ -97,9 +111,13 @@ test('payment uses the existing reference and subtracts previously applied credi
 });
 test('account shows the phone number and waits for sign-out confirmation', async () => {
   const logout = jest.fn();
-  await render(<Account logout={logout} bookings={jest.fn()} back={jest.fn()} />);
+  await render(<Settings logout={logout} bookings={jest.fn()} back={jest.fn()} signIn={jest.fn()} />);
   expect(screen.getByText('+20 100 000 0000')).toBeTruthy();
-  expect(screen.getByText(/EGP 650 to spend/)).toBeTruthy();
+  // App credit opens its history (the archived settings journey).
+  await fireEvent.press(screen.getByLabelText('App credit, EGP 650'));
+  expect(screen.getByText('Refund for REF123')).toBeTruthy();
+  expect(screen.getByText('Never expires')).toBeTruthy();
+  await fireEvent.press(screen.getByLabelText('Go back'));
   await tap('Sign out');
   await tap('Stay signed in');
   expect(signOut).not.toHaveBeenCalled();
@@ -143,7 +161,7 @@ test('search forgives typos, plurals and common synonyms', () => {
 });
 test('deleting the account is confirmed on its own page and waits for upcoming sessions', async () => {
   const logout = jest.fn();
-  await render(<Account logout={logout} bookings={jest.fn()} back={jest.fn()} />);
+  await render(<Settings logout={logout} bookings={jest.fn()} back={jest.fn()} signIn={jest.fn()} />);
   await tap('Delete account');
   expect(screen.getByText('Delete your account?')).toBeTruthy();
   expect(screen.getByText(/EGP 650 of app credit will be lost/)).toBeTruthy();
@@ -156,4 +174,12 @@ test('deleting the account is confirmed on its own page and waits for upcoming s
   (deleteMyAccount as jest.Mock).mockResolvedValueOnce(undefined);
   await tap('Delete my account');
   expect(logout).toHaveBeenCalled();
+});
+
+test('Google sign-in is look-only for now and says so instead of failing', async () => {
+  const login = jest.fn();
+  await render(<SignIn login={login} back={jest.fn()} />);
+  await fireEvent.press(screen.getByLabelText('Continue with Google'));
+  expect(screen.getByText('Google sign-in is coming soon. Use your phone number for now.')).toBeTruthy();
+  expect(login).not.toHaveBeenCalled();
 });

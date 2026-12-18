@@ -1,4 +1,5 @@
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import Walkthrough from '@/app/index';
 import { goBack } from '@/walkthrough/back';
 import en from '@/i18n/en.json';
@@ -17,7 +18,10 @@ jest.mock('@/walkthrough/model', () => ({
   useOffers: () => ({ data: {} }),
   useTimes: () => ({ data: [] }),
 }));
-jest.mock('@/data/checkout', () => ({ useCredit: () => ({ data: 0 }) }));
+jest.mock('@/data/checkout', () => ({
+  useCredit: () => ({ data: 0 }),
+  useCreditHistory: () => ({ data: [] }),
+}));
 
 test('a guest can select pottery, save it and reach a schedule without fabricated times', async () => {
   await render(<Walkthrough />);
@@ -52,7 +56,11 @@ test('a guest can select pottery, save it and reach a schedule without fabricate
 test('a returning learner starts on Explore; tabs, back and search behave predictably', async () => {
   const AsyncStorage = jest.requireMock('@react-native-async-storage/async-storage');
   await AsyncStorage.setItem('khatwa.seen', '1');
-  await render(<Walkthrough />);
+  await render(
+    <QueryClientProvider client={new QueryClient()}>
+      <Walkthrough />
+    </QueryClientProvider>,
+  );
   expect(await screen.findByLabelText('Search sessions')).toBeTruthy();
   expect(screen.queryByText('Find my next step')).toBeNull();
   // Bookings needs an account: sign-in opens over Explore and back returns there.
@@ -66,6 +74,12 @@ test('a returning learner starts on Explore; tabs, back and search behave predic
   await fireEvent.press(screen.getByText('Profile'));
   expect(screen.getByText('Learning profile')).toBeTruthy();
   expect(screen.queryByLabelText('Go back')).toBeNull();
+  // The cog opens Settings; a guest gets a way to sign in, and back returns to the profile.
+  await fireEvent.press(screen.getByLabelText('Settings'));
+  expect(screen.getByText('Guest')).toBeTruthy();
+  expect(screen.getByText('Contact support')).toBeTruthy();
+  await act(() => goBack());
+  expect(screen.getByText('Learning profile')).toBeTruthy();
   await act(() => goBack());
   expect(screen.getByLabelText('Search sessions')).toHaveProp('value', 'guitr');
   await fireEvent.press(screen.getByLabelText('Clear search'));

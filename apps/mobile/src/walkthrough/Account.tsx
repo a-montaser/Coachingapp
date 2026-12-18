@@ -4,25 +4,23 @@ import {
   formatEgMobile,
   isValidEgMobile,
   sendCode,
-  signInWithApple,
-  signInWithGoogle,
   verifyCode,
   signOut,
   useProfile,
   useSession,
 } from '@/data/auth';
 
-import { useState, useRef, useEffect } from 'react';
-import { Platform, Share, View } from 'react-native';
-import * as AppleAuthentication from 'expo-apple-authentication';
+import { useState, useRef, useEffect, type ReactNode } from 'react';
+import { ActivityIndicator, Platform, Share, View } from 'react-native';
+import Constants from 'expo-constants';
 import { deleteMyAccount, exportMyData } from '@/data/privacy';
-import { track } from '@/data/analytics';
+import { setTracking, track, tracking } from '@/data/analytics';
 import { help } from './help';
 import { useBack } from './back';
 import en from '@/i18n/en.json';
 import { queryClient } from '@/data/queryClient';
-import { useCredit } from '@/data/checkout';
-import { money } from './model';
+import { useCredit, useCreditHistory } from '@/data/checkout';
+import { money, stamp } from './model';
 import {
   Bar,
   Body,
@@ -43,7 +41,35 @@ import {
   Notice,
   Tap,
   center,
+  Check,
+  Icon,
+  blue,
 } from './ui';
+/** A sign-in provider button: outlined pill, logo pinned left, label centred. */
+function Social({ icon, label, on }: { icon: 'apple' | 'google'; label: string; on: () => void }) {
+  return (
+    <Tap
+      label={label}
+      on={on}
+      style={{
+        ...center,
+        minHeight: Math.max(48, 14.4 * w),
+        borderRadius: 99,
+        borderWidth: 1,
+        borderColor: navy + '33',
+        backgroundColor: white,
+        marginTop: 3 * w,
+      }}
+    >
+      <View style={{ position: 'absolute', left: 5 * w }}>
+        <Icon name={icon} size={5.5 * w} color={icon === 'google' ? null : navy} />
+      </View>
+      <Copy bold size={4.2}>
+        {label}
+      </Copy>
+    </Tap>
+  );
+}
 export function SignIn({
   login,
   back,
@@ -109,14 +135,10 @@ export function SignIn({
       login(data.session.user.id);
     });
   }
-  function provider(method: 'apple' | 'google', run: () => Promise<string | null>) {
-    void perform(async () => {
-      const id = await run();
-      if (!id) return;
-      track('signed_in', { method });
-      login(id);
-    });
-  }
+  // shortcut: Apple and Google are look-only until the Supabase providers are switched on before launch;
+  // then call signInWithApple / signInWithGoogle from data/auth.ts here (D94).
+  const [later, tell] = useState('');
+  const soon = (name: string) => tell(`${name} sign-in is coming soon. Use your phone number for now.`);
   if (phase === 'phone')
     return (
       <>
@@ -145,24 +167,16 @@ export function SignIn({
             <Copy bold>EG +20</Copy>
           </Field>
           <Sub>{en.auth.legal}</Sub>
-          <Copy style={{ textAlign: 'center', marginVertical: 3 * w }}>or</Copy>
+          <View style={{ ...row, gap: 3 * w, marginTop: 5 * w, marginBottom: 1 * w }}>
+            <View style={{ flex: 1, height: 1, backgroundColor: navy + '1f' }} />
+            <Copy size={3.6}>or</Copy>
+            <View style={{ flex: 1, height: 1, backgroundColor: navy + '1f' }} />
+          </View>
           {Platform.OS === 'ios' && (
-            <AppleAuthentication.AppleAuthenticationButton
-              buttonType={AppleAuthentication.AppleAuthenticationButtonType.CONTINUE}
-              buttonStyle={AppleAuthentication.AppleAuthenticationButtonStyle.WHITE_OUTLINE}
-              cornerRadius={8 * w}
-              style={{ height: 52, marginBottom: 3 * w }}
-              onPress={() => provider('apple', signInWithApple)}
-            />
+            <Social icon="apple" label="Continue with Apple" on={() => soon('Apple')} />
           )}
-          <Tap
-            label="Continue with Google"
-            disabled={busy}
-            on={() => provider('google', signInWithGoogle)}
-            style={{ ...center, minHeight: 52, borderWidth: 1, borderColor: navy, borderRadius: 8 * w }}
-          >
-            <Copy bold>Continue with Google</Copy>
-          </Tap>
+          <Social icon="google" label="Continue with Google" on={() => soon('Google')} />
+          {!!later && <Notice>{later}</Notice>}
           <View style={{ alignItems: 'center', marginTop: 4 * w }}>
             <Link underline label="Need help signing in?" on={() => help('signing in')} />
           </View>
@@ -227,25 +241,76 @@ function authMessage(error: Parameters<typeof authErrorKey>[0]) {
         : en.auth.genericError;
 }
 
-export function Account({
+type CreditLine = NonNullable<ReturnType<typeof useCreditHistory>['data']>[number];
+/** "Refund for CFA-12345", "Used on CFA-67890" (the archived credit history's wording). */
+function creditTitle(l: CreditLine) {
+  if (l.kind === 'spend') return en.credit.usedOn.replace('{{ref}}', l.ref ?? '');
+  if (l.source === 'refund' && l.ref) return en.credit.refundFor.replace('{{ref}}', l.ref);
+  return en.credit.source[(l.source ?? 'goodwill') as keyof typeof en.credit.source];
+}
+/** One settings row: a label, an optional value and a chevron when it opens something. */
+function Row({
+  label,
+  value,
+  on,
+  children,
+}: {
+  label: string;
+  value?: string;
+  on?: () => void;
+  children?: ReactNode;
+}) {
+  const body = (
+    <>
+      {children}
+      <Copy bold={!!on} style={{ flex: 1 }}>
+        {label}
+      </Copy>
+      {!!value && <Copy>{value}</Copy>}
+      {on && <Icon name="next" />}
+    </>
+  );
+  const style = { ...row, minHeight: 56, borderBottomWidth: 1, borderColor: navy + '1f' };
+  return on ? (
+    <Tap label={value ? label + ', ' + value : label} on={on} style={style}>
+      {body}
+    </Tap>
+  ) : (
+    <View style={style}>{body}</View>
+  );
+}
+/**
+ * Settings, from the cog on the learning profile (the archived Profile → Settings journey in the
+ * walkthrough look): account, app credit and its history, usage data, help, data download, sign out and
+ * account deletion. Guests see the parts that need no account and a way to sign in.
+ */
+export function Settings({
   back,
   logout,
   bookings,
+  signIn,
 }: {
   back: () => void;
   logout: () => void;
   bookings: () => void;
+  signIn: () => void;
 }) {
   const { session } = useSession(),
-    q = useProfile(session?.user.id),
-    credit = useCredit(session?.user.id);
-  const [confirm, ask] = useState<'out' | 'delete' | null>(null),
+    id = session?.user.id,
+    q = useProfile(id),
+    credit = useCredit(id),
+    history = useCreditHistory(id);
+  const [page, show] = useState<'main' | 'credit' | 'out' | 'delete'>('main'),
     [busy, wait] = useState(false),
-    [problem, fail] = useState('');
+    [problem, fail] = useState(''),
+    [sharing, share] = useState(true);
+  useEffect(() => {
+    void tracking().then(share);
+  }, []);
   function previous() {
     if (busy) return;
     fail('');
-    if (confirm) ask(null);
+    if (page !== 'main') show('main');
     else back();
   }
   useBack(previous);
@@ -292,12 +357,52 @@ export function Account({
     }
   }
   const phone = session?.user.phone;
-  if (confirm)
+  if (page === 'credit') {
+    const lines = history.data ?? [],
+      now = new Date();
     return (
       <>
-        <Bar label="Account" back={previous} />
+        <Bar label={en.credit.title} back={previous} />
         <Body>
-          {confirm === 'out' ? (
+          <Sub>{en.credit.balance}</Sub>
+          <Title>{money(credit.data ?? 0)}</Title>
+          {history.isLoading && <ActivityIndicator color={blue} />}
+          {history.isError && <Link label="Try again" on={() => void history.refetch()} />}
+          {history.isSuccess && !lines.length && (
+            <>
+              <Heading>{en.credit.emptyTitle}</Heading>
+              <Sub>{en.credit.emptyBody}</Sub>
+            </>
+          )}
+          <View style={{ marginTop: 4 * w }}>
+            {lines.map((l, i) => (
+              <Row
+                key={l.kind + (l.ref ?? '') + i}
+                label={creditTitle(l)}
+                value={(l.kind === 'spend' ? '−' : '+') + money(l.amount_egp)}
+              >
+                <Copy size={3.4} style={{ width: 20 * w }}>
+                  {l.kind === 'spend'
+                    ? stamp(l.at).split(' at ')[0]
+                    : !l.expires_at
+                      ? en.credit.neverExpires
+                      : new Date(l.expires_at) < now
+                        ? en.credit.expired
+                        : 'Until ' + stamp(l.expires_at).split(' at ')[0]}
+                </Copy>
+              </Row>
+            ))}
+          </View>
+        </Body>
+      </>
+    );
+  }
+  if (page === 'out' || page === 'delete')
+    return (
+      <>
+        <Bar label="Settings" back={previous} />
+        <Body>
+          {page === 'out' ? (
             <>
               <Title>{en.auth.signOutTitle}</Title>
               <Sub>{en.auth.signOutBody}</Sub>
@@ -317,14 +422,14 @@ export function Account({
         </Body>
         <Foot>
           <Primary
-            label={confirm === 'out' ? en.auth.keepSignedIn : 'Keep my account'}
+            label={page === 'out' ? en.auth.keepSignedIn : 'Keep my account'}
             on={previous}
             disabled={busy}
           />
           <Link
-            label={busy ? en.review.processing : confirm === 'out' ? en.auth.signOut : 'Delete my account'}
+            label={busy ? en.review.processing : page === 'out' ? en.auth.signOut : 'Delete my account'}
             on={() => {
-              if (!busy) void (confirm === 'out' ? leave() : remove());
+              if (!busy) void (page === 'out' ? leave() : remove());
             }}
           />
         </Foot>
@@ -332,41 +437,63 @@ export function Account({
     );
   return (
     <>
-      <Bar label="Account" back={previous} />
+      <Bar label="Settings" back={previous} />
       <Body>
         <View style={{ ...row, backgroundColor: navy, padding: 6 * w, borderRadius: 6 * w }}>
           <View style={{ flex: 1 }}>
-            <Title color={white}>{q.data?.first_name || 'My account'}</Title>
-            {!!phone && <Copy color={white}>+20 {formatEgMobile(phone.replace(/^\+?20/, ''))}</Copy>}
+            <Title color={white}>{id ? q.data?.first_name || 'My account' : 'Guest'}</Title>
+            <Copy color={white}>
+              {phone
+                ? '+20 ' + formatEgMobile(phone.replace(/^\+?20/, ''))
+                : id
+                  ? (session?.user.email ?? 'Signed in')
+                  : 'Sign in to book and keep your sessions.'}
+            </Copy>
           </View>
           <Logo mark invert size={12} />
         </View>
         {q.isError && <Link label="Try again" on={() => void q.refetch()} />}
-        <Heading>App credit</Heading>
-        <Sub>
-          {credit.data
-            ? money(credit.data) + ' to spend on your next card booking. Refund credit never expires.'
-            : 'No credit yet. Refunds from cancelled sessions land here.'}
-        </Sub>
-        <Heading>Sessions</Heading>
-        <View style={{ alignItems: 'flex-start' }}>
-          <Link underline label="My bookings" icon="calendar" on={bookings} />
-        </View>
-        <Heading>Help and privacy</Heading>
         {!!problem && <Notice>{problem}</Notice>}
-        <View style={{ alignItems: 'flex-start' }}>
-          <Link underline label="Contact support" on={() => help('my account')} />
-          <Link
-            underline
-            label={busy ? en.review.processing : 'Download my data'}
-            on={() => void download()}
-          />
-        </View>
+        {!!id && (
+          <>
+            <Heading>Account</Heading>
+            <Row label={en.credit.title} value={money(credit.data ?? 0)} on={() => show('credit')} />
+            <Row label="My bookings" on={bookings} />
+          </>
+        )}
+        <Heading>Privacy</Heading>
+        <Tap
+          selected={sharing}
+          label="Share anonymous usage data"
+          on={() => {
+            share(!sharing);
+            void setTracking(!sharing);
+          }}
+          style={{ ...row, alignItems: 'flex-start', paddingVertical: 3 * w }}
+        >
+          <Check active={sharing} />
+          <View style={{ flex: 1 }}>
+            <Copy bold>Share anonymous usage data</Copy>
+            <Copy size={3.6}>
+              Which screens you open and where booking gets stuck. Never your name or number.
+            </Copy>
+          </View>
+        </Tap>
+        {!!id && <Row label={busy ? en.review.processing : 'Download my data'} on={() => void download()} />}
+        <Heading>Help</Heading>
+        <Row label="Contact support" on={() => help('the app')} />
+        <Row label="Version" value={Constants.expoConfig?.version ?? '1.0.0'} />
       </Body>
       <Foot>
-        <Link label={en.auth.signOut} on={() => ask('out')} />
-        {/* Destructive and rare: last, and behind its own confirmation page. */}
-        <Link label="Delete account" on={() => ask('delete')} />
+        {id ? (
+          <>
+            <Link label={en.auth.signOut} on={() => show('out')} />
+            {/* Destructive and rare: last, and behind its own confirmation page. */}
+            <Link label="Delete account" on={() => show('delete')} />
+          </>
+        ) : (
+          <Primary label="Sign in" on={signIn} />
+        )}
       </Foot>
     </>
   );

@@ -91,17 +91,26 @@ export function Heading({ children }: { children: ReactNode }) {
     </Copy>
   );
 }
-export function Icon({ name, size = 26, color = navy }: { name: Glyph; size?: number; color?: string }) {
+/** `color={null}` keeps a multicolour mark (the Google logo) as drawn. */
+export function Icon({
+  name,
+  size = 26,
+  color = navy,
+}: {
+  name: Glyph;
+  size?: number;
+  color?: string | null;
+}) {
   const [attempt, retry] = useState(0);
   return (
     <Image
       key={attempt}
-      source={icons[name]}
+      source={{ uri: icons[name] }}
       fadeDuration={0}
       onError={() => {
         if (attempt < 2) retry(attempt + 1);
       }}
-      style={{ width: size, height: size, flexShrink: 0, tintColor: color }}
+      style={{ width: size, height: size, flexShrink: 0, tintColor: color ?? undefined }}
     />
   );
 }

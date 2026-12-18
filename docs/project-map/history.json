@@ -1,5 +1,279 @@
 [
  {
+  "at": "2026-12-18T14:54:22.762Z",
+  "commit": "5ed4ca7",
+  "note": "Apple and Google sign-in buttons restyled as outlined pills with their logos under an 'or' divider; look-only for now, they say 'coming soon' until the providers are switched on before launch (D94)",
+  "nodes": 2031,
+  "links": 6541,
+  "communities": 87,
+  "added": [
+   {
+    "id": "apps_mobile_src_walkthrough_account_social",
+    "l": "Social()",
+    "c": 4,
+    "f": "apps/mobile/src/walkthrough/Account.tsx"
+   },
+   {
+    "id": "docs_decisions_d94_go_live_reminder",
+    "l": "D94 before go-live: enable hosted Supabase Apple and Google providers and reconnect SignIn to signInWithApple / signInWithGoogle",
+    "c": 8,
+    "f": "docs/DECISIONS.md"
+   },
+   {
+    "id": "docs_decisions_or_divider",
+    "l": "\"or\" divider with hairlines between phone sign-in and provider buttons",
+    "c": 8,
+    "f": "docs/DECISIONS.md"
+   },
+   {
+    "id": "docs_decisions_outlined_provider_pills",
+    "l": "Outlined provider pill buttons (navy hairline, logo pinned left, label centred, full-colour Google G, Apple on iOS only)",
+    "c": 8,
+    "f": "docs/DECISIONS.md"
+   },
+   {
+    "id": "docs_decisions_provider_coming_soon",
+    "l": "\"<Provider> sign-in is coming soon. Use your phone number for now.\" notice on tap",
+    "c": 8,
+    "f": "docs/DECISIONS.md"
+   },
+   {
+    "id": "docs_prototype_transition_signin_look_only",
+    "l": "Sign-in: phone; Google and Apple (iOS only) as outlined pills under an \"or\" divider, look-only \"coming soon\" until launch (D94); data/auth.ts code stays ready",
+    "c": 8,
+    "f": "docs/PROTOTYPE_TRANSITION.md"
+   },
+   {
+    "id": "docs_decisions_d94",
+    "l": "D94: Apple and Google sign-in are look-only until launch (outlined pill buttons, \"or\" divider, \"coming soon\" note; providers off until go-live)",
+    "c": 8,
+    "f": "docs/DECISIONS.md"
+   }
+  ],
+  "removed": [
+   {
+    "id": "apps_mobile_src_walkthrough_account_signin_provider",
+    "l": "provider()",
+    "c": 63,
+    "f": "apps/mobile/src/walkthrough/Account.tsx"
+   }
+  ],
+  "linkDelta": 44,
+  "files": [
+   "apps/mobile/src/walkthrough/Account.tsx",
+   "docs/DECISIONS.md",
+   "docs/PROTOTYPE_TRANSITION.md"
+  ]
+ },
+ {
+  "at": "2026-12-18T12:52:12.184Z",
+  "commit": "5ed4ca7",
+  "note": "Settings is back behind a cog on the learning profile (account, credit history, privacy, help, sign out, delete); dock icons now built into the app so they can't vanish in Expo Go; a tunnel script to open the app from any network (D92, D93)",
+  "nodes": 2025,
+  "links": 6497,
+  "communities": 90,
+  "added": [
+   {
+    "id": "apps_mobile_src_walkthrough_account_creditline",
+    "l": "CreditLine",
+    "c": 7,
+    "f": "apps/mobile/src/walkthrough/Account.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_account_credittitle",
+    "l": "creditTitle()",
+    "c": 7,
+    "f": "apps/mobile/src/walkthrough/Account.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_account_row",
+    "l": "Row()",
+    "c": 7,
+    "f": "apps/mobile/src/walkthrough/Account.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_account_settings",
+    "l": "Settings()",
+    "c": 7,
+    "f": "apps/mobile/src/walkthrough/Account.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_account_settings_download",
+    "l": "download()",
+    "c": 7,
+    "f": "apps/mobile/src/walkthrough/Account.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_account_settings_leave",
+    "l": "leave()",
+    "c": 7,
+    "f": "apps/mobile/src/walkthrough/Account.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_account_settings_previous",
+    "l": "previous()",
+    "c": 7,
+    "f": "apps/mobile/src/walkthrough/Account.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_account_settings_remove",
+    "l": "remove()",
+    "c": 7,
+    "f": "apps/mobile/src/walkthrough/Account.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_icons",
+    "l": "icons.ts",
+    "c": 23,
+    "f": "apps/mobile/src/walkthrough/icons.ts"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_icons_icons",
+    "l": "icons",
+    "c": 23,
+    "f": "apps/mobile/src/walkthrough/icons.ts"
+   },
+   {
+    "id": "apps_mobile_scripts_embed_icons",
+    "l": "embed-icons.mjs",
+    "c": 61,
+    "f": "apps/mobile/scripts/embed-icons.mjs"
+   },
+   {
+    "id": "apps_mobile_scripts_embed_icons_dir",
+    "l": "dir",
+    "c": 61,
+    "f": "apps/mobile/scripts/embed-icons.mjs"
+   },
+   {
+    "id": "apps_mobile_scripts_embed_icons_lines",
+    "l": "lines",
+    "c": 61,
+    "f": "apps/mobile/scripts/embed-icons.mjs"
+   },
+   {
+    "id": "apps_mobile_package_scripts_start_tunnel",
+    "l": "start:tunnel",
+    "c": 76,
+    "f": "apps/mobile/package.json"
+   },
+   {
+    "id": "claude_start_tunnel_command",
+    "l": "cd apps/mobile && npm run start:tunnel (Expo Go on any network, D93)",
+    "c": 23,
+    "f": "CLAUDE.md"
+   },
+   {
+    "id": "docs_decisions_embedded_icon_data_uris",
+    "l": "Walkthrough icons embedded as PNG data URIs (icons.ts generated by embed-icons.mjs from assets/walkthrough/icon-*.png)",
+    "c": 23,
+    "f": "docs/DECISIONS.md"
+   },
+   {
+    "id": "docs_decisions_expo_tunnel",
+    "l": "npm run start:tunnel: Metro through Expo tunnel (global @expo/ngrok) so Expo Go opens the app from any network",
+    "c": 23,
+    "f": "docs/DECISIONS.md"
+   },
+   {
+    "id": "docs_decisions_settings_cog",
+    "l": "Cog icon (icon-cog, same stroke style as the set) at the top right of the learning profile",
+    "c": 23,
+    "f": "docs/DECISIONS.md"
+   },
+   {
+    "id": "docs_decisions_settings_guest_access",
+    "l": "Guests open Settings without signing in and get a Sign in button",
+    "c": 23,
+    "f": "docs/DECISIONS.md"
+   },
+   {
+    "id": "docs_decisions_settings_page",
+    "l": "Settings page (walkthrough look): account card or Guest, App credit with history, My bookings, Privacy (usage-data switch, Download my data), Help (Contact support, version), Sign out and Delete account behind confirmation pages",
+    "c": 23,
+    "f": "docs/DECISIONS.md"
+   },
+   {
+    "id": "docs_prototype_transition_settings",
+    "l": "Settings (D92, the cog on the learning profile): account card, app credit and history, My bookings, usage-data switch, download my data, contact support, version, sign out, delete account",
+    "c": 23,
+    "f": "docs/PROTOTYPE_TRANSITION.md"
+   },
+   {
+    "id": "docs_decisions_d92",
+    "l": "D92: Settings journey behind a cog on the learning profile (replaces the Account page; account card or Guest, app credit and history, My bookings, privacy, help, sign out, delete account)",
+    "c": 23,
+    "f": "docs/DECISIONS.md"
+   },
+   {
+    "id": "docs_decisions_d93",
+    "l": "D93: Walkthrough icons embedded as data URIs; Expo tunnel for Expo Go on any network",
+    "c": 23,
+    "f": "docs/DECISIONS.md"
+   },
+   {
+    "id": "claude_icons_rule",
+    "l": "Icons rule: add PNG to assets/walkthrough and run embed-icons.mjs; never require icons (D93)",
+    "c": 23,
+    "f": "CLAUDE.md"
+   },
+   {
+    "id": "claude_settings_rule",
+    "l": "Settings (D92) opens from the cog on the learning profile and holds account, credit, privacy and help",
+    "c": 23,
+    "f": "CLAUDE.md"
+   },
+   {
+    "id": "docs_decisions_language_appearance_left_out",
+    "l": "Archived Language and Appearance rows stay out of Settings (Arabic last phase; Khatwa look light-only)",
+    "c": 23,
+    "f": "docs/DECISIONS.md"
+   }
+  ],
+  "removed": [
+   {
+    "id": "apps_mobile_src_walkthrough_account_account",
+    "l": "Account()",
+    "c": 33,
+    "f": "apps/mobile/src/walkthrough/Account.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_account_account_download",
+    "l": "download()",
+    "c": 33,
+    "f": "apps/mobile/src/walkthrough/Account.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_account_account_leave",
+    "l": "leave()",
+    "c": 33,
+    "f": "apps/mobile/src/walkthrough/Account.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_account_account_previous",
+    "l": "previous()",
+    "c": 33,
+    "f": "apps/mobile/src/walkthrough/Account.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_account_account_remove",
+    "l": "remove()",
+    "c": 33,
+    "f": "apps/mobile/src/walkthrough/Account.tsx"
+   }
+  ],
+  "linkDelta": 25,
+  "files": [
+   "CLAUDE.md",
+   "apps/mobile/package.json",
+   "apps/mobile/scripts/embed-icons.mjs",
+   "apps/mobile/src/walkthrough/Account.tsx",
+   "apps/mobile/src/walkthrough/icons.ts",
+   "docs/DECISIONS.md",
+   "docs/PROTOTYPE_TRANSITION.md"
+  ]
+ },
+ {
   "at": "2026-12-18T12:25:48.907Z",
   "commit": "9b589a3",
   "note": "Account privacy and help: download my data, delete account (after upcoming sessions are cancelled), contact support from sign-in, payment and bookings, Apple sign-in on iPhone plus Google, and the app's own anonymous usage events with an off switch (D91)",

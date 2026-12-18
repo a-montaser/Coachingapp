@@ -35,12 +35,12 @@ Every journey was driven end to end against the hosted project: guest browse, se
 
 ## Privacy, help and sign-in (D91)
 
-- Account: download my data, delete account (refused while a session is ahead), contact support, app credit.
+- Settings (D92, the cog on the learning profile): account card, app credit and history, My bookings, usage-data switch, download my data, contact support, version, sign out, delete account (refused while a session is ahead).
 - Help is one tap from sign-in, the code step, payment and booking details. Contacts in `walkthrough/help.ts` are placeholders.
-- Sign-in: phone, Google, and Apple on iOS only.
+- Sign-in: phone; Google, and Apple on iOS only, as outlined pill buttons (logo left, label centred) under an "or" divider. Until launch they are look-only and say "coming soon" (D94); the code in `data/auth.ts` stays ready.
 - Usage events go to the `events` table; the Profile switch turns them off.
 
-Owner setup before these work on the hosted project:
+Owner setup before these work on the hosted project (and, for Apple and Google, reconnect the buttons in `SignIn` to `signInWithApple` / `signInWithGoogle`):
 1. `supabase db push` for `20261218000000_privacy_and_events.sql`.
 2. Supabase → Authentication → Providers → Apple: enable; client IDs `host.exp.Exponent` (Expo Go) and `com.coachforall.app`.
 3. Google: create an OAuth client (Web) in Google Cloud, paste its ID and secret into the Supabase Google provider.
