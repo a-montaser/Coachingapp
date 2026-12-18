@@ -1,0 +1,52 @@
+# The fixture gives Wheel-throwing taster a single open 11 AM slot.
+appId: com.coachforall.app
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: 'Find my next step'
+    timeout: 300000
+- takeScreenshot: e2e-output/shots/p1-01-welcome
+- tapOn: 'Find my next step'
+- tapOn: 'Ceramics.*'
+- tapOn: 'Pottery wheel'
+- tapOn: 'Done'
+- tapOn: 'Continue'
+- assertVisible: 'Where are you starting.*'
+- tapOn: 'Continue'
+- tapOn: 'Group workshops.*'
+- tapOn: 'See my profile'
+- assertVisible: 'Your skills'
+- tapOn: 'See my matches'
+- extendedWaitUntil:
+    visible: 'Save Pottery wheel'
+    timeout: 30000
+- tapOn: 'Save Pottery wheel'
+- tapOn: 'Saved'
+- assertVisible: 'Saved sessions'
+- takeScreenshot: e2e-output/shots/p1-02-saved
+- tapOn: '.*Throw your first bowl.*'
+- tapOn: 'Choose a time'
+- extendedWaitUntil:
+    visible: '.*11:00.*'
+    timeout: 30000
+- tapOn: '.*11:00.*'
+- tapOn: 'Review booking'
+- tapOn: 'Sign in to book'
+- tapOn: 'Phone number'
+- inputText: '1009990001'
+- hideKeyboard
+- tapOn: 'Send code'
+- assertVisible: 'Enter the code'
+- inputText: '135790'
+- extendedWaitUntil:
+    visible: 'Review & pay'
+    timeout: 60000
+- takeScreenshot: e2e-output/shots/p1-03-payment
+- tapOn: 'Pay EGP .*'
+- extendedWaitUntil:
+    visible: 'Booking confirmed.*'
+    timeout: 60000
+- takeScreenshot: e2e-output/shots/p1-04-confirmed
+- tapOn: 'Back to discovery'
+- assertVisible: 'Saved sessions'

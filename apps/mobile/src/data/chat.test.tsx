@@ -4,8 +4,8 @@ import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 import { space } from '@cfa/tokens';
 import i18n from '@/i18n';
 import { useSettings } from '@/theme/settings';
-import Chat from '@/app/chat/[threadId]';
-import Messages from '@/app/(tabs)/messages';
+import Chat from '@/archived/chat/[threadId]';
+import Messages from '@/archived/(tabs)/messages';
 import {
   byActivity,
   contextLine,

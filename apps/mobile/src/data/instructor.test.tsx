@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import { Share } from 'react-native';
 import '@/i18n';
-import Profile from '@/app/instructor/[id]';
+import Profile from '@/archived/instructor/[id]';
 import { useSettings } from '@/theme/settings';
 import { nextAvailable, type Offering, type OpenSlot } from './instructor';
 

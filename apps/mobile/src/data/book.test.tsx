@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import '@/i18n';
-import Book from '@/app/book/[offeringId]';
+import Book from '@/archived/book/[offeringId]';
 import { useSettings } from '@/theme/settings';
 import { useBookDraft } from './book';
 import { cairoHM, isBookable, sameCairoDay, seriesWeeks, weekDays } from './rules';

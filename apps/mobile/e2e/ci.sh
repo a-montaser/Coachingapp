@@ -3,17 +3,13 @@
 set -ex
 eval "$(supabase status -o env)"
 mkdir -p e2e-output
-DB_URL="$DB_URL" sh apps/mobile/e2e/helper.sh &
-HELPER=$!
 adb install -r apps/mobile/android/app/build/outputs/apk/debug/app-debug.apk
 adb reverse tcp:8081 tcp:8081
 # Screen recording of the whole run. Android's screenrecord stops at 3 minutes, so it records in parts.
 ( i=0; while :; do i=$((i+1)); adb shell screenrecord --bit-rate 4000000 --time-limit 180 "/sdcard/e2e_$(printf %02d $i).mp4" || break; done ) &
 REC=$!
 status=0
-"$HOME/.maestro/bin/maestro" test apps/mobile/e2e/phase1.yaml --debug-output e2e-output || status=$?
-[ $status -eq 0 ] && { "$HOME/.maestro/bin/maestro" test apps/mobile/e2e/phase2.yaml --debug-output e2e-output/phase2 || status=$?; }
-kill $HELPER || true
+"$HOME/.maestro/bin/maestro" test apps/mobile/e2e/walkthrough.yaml --debug-output e2e-output || status=$?
 set +e
 # Collect the journey screenshots (p1-*, p2-*) wherever this Maestro version saved them (D82 visual check).
 # Maestro keeps them under .maestro/tests/<run>/<flow>/takeScreenshot/.

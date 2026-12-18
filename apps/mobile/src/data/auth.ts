@@ -1,6 +1,9 @@
 import type { Session } from '@supabase/supabase-js';
 import { useQuery } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
+import * as AppleAuthentication from 'expo-apple-authentication';
+import * as Linking from 'expo-linking';
+import * as WebBrowser from 'expo-web-browser';
 import { supabase } from './supabase';
 
 /** §7.2: 10 digits after the fixed +20 (e.g. 100 234 5678). */
@@ -81,4 +84,72 @@ export function authErrorKey(error: { message?: string; code?: string; status?: 
   if (m.includes('expired') || m.includes('invalid') || m.includes('otp')) return 'auth.wrongCode';
   if (error.status === 429 || m.includes('rate')) return 'auth.tooMany';
   return 'auth.genericError';
+}
+
+/** "a=1&b=2" → { a: '1', b: '2' } (React Native's URLSearchParams can't read). */
+const params = (s: string) =>
+  Object.fromEntries(
+    s
+      .split('&')
+      .filter(Boolean)
+      .map(
+        (pair) => pair.split('=').map((x) => decodeURIComponent(x.replace(/\+/g, ' '))) as [string, string],
+      ),
+  );
+
+/**
+ * Google through Supabase OAuth in the system browser; works in Expo Go. Resolves to the user id, or null
+ * when the learner closes the browser. Needs the Google provider and the redirect URL allowed in Supabase.
+ */
+export async function signInWithGoogle(): Promise<string | null> {
+  const redirectTo = Linking.createURL('auth');
+  const { data, error } = await supabase.auth.signInWithOAuth({
+    provider: 'google',
+    options: { redirectTo, skipBrowserRedirect: true },
+  });
+  if (error) throw error;
+  const result = await WebBrowser.openAuthSessionAsync(data.url, redirectTo);
+  if (result.type !== 'success') return null;
+  const back = params(result.url.split('#')[1] ?? result.url.split('?')[1] ?? '');
+  if (back.code) {
+    const { data: s, error: e } = await supabase.auth.exchangeCodeForSession(back.code);
+    if (e) throw e;
+    return s.user.id;
+  }
+  if (!back.access_token || !back.refresh_token) throw new Error(back.error_description ?? 'google_failed');
+  const { data: s, error: e } = await supabase.auth.setSession({
+    access_token: back.access_token,
+    refresh_token: back.refresh_token,
+  });
+  if (e || !s.user) throw e ?? new Error('google_failed');
+  return s.user.id;
+}
+
+/**
+ * Native Sign in with Apple (iOS only). Resolves to the user id, or null when cancelled. Apple shares the
+ * name only the first time, so it is saved then. Needs the Apple provider in Supabase with the app's
+ * bundle id (host.exp.Exponent in Expo Go) as a client id.
+ */
+export async function signInWithApple(): Promise<string | null> {
+  let credential: AppleAuthentication.AppleAuthenticationCredential;
+  try {
+    credential = await AppleAuthentication.signInAsync({
+      requestedScopes: [
+        AppleAuthentication.AppleAuthenticationScope.FULL_NAME,
+        AppleAuthentication.AppleAuthenticationScope.EMAIL,
+      ],
+    });
+  } catch (e) {
+    if ((e as { code?: string }).code === 'ERR_REQUEST_CANCELED') return null;
+    throw e;
+  }
+  if (!credential.identityToken) throw new Error('apple_failed');
+  const { data, error } = await supabase.auth.signInWithIdToken({
+    provider: 'apple',
+    token: credential.identityToken,
+  });
+  if (error) throw error;
+  const first = credential.fullName?.givenName;
+  if (first) await supabase.from('profiles').update({ first_name: first }).eq('id', data.user.id);
+  return data.user.id;
 }

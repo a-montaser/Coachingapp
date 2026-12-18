@@ -2,11 +2,11 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { within, fireEvent, render, renderHook, screen, waitFor } from '@testing-library/react-native';
 import type { ReactNode } from 'react';
 import '@/i18n';
-import Categories from '@/app/(onboarding)/categories';
-import Interests from '@/app/(onboarding)/interests';
-import Levels from '@/app/(onboarding)/levels';
-import WhoWhere from '@/app/(onboarding)/who-where';
-import Welcome from '@/app/(auth)/welcome';
+import Categories from '@/archived/(onboarding)/categories';
+import Interests from '@/archived/(onboarding)/interests';
+import Levels from '@/archived/(onboarding)/levels';
+import WhoWhere from '@/archived/(onboarding)/who-where';
+import Welcome from '@/archived/(auth)/welcome';
 import {
   nearestArea,
   saveInterests,

@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import '@/i18n';
-import Workshop from '@/app/workshop/[id]';
+import Workshop from '@/archived/workshop/[id]';
 import { useSettings } from '@/theme/settings';
 import { useBookDraft } from './book';
 import { clampSeats, maxWorkshopSeats } from './rules';

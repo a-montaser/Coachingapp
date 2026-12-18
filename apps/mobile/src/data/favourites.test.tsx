@@ -2,7 +2,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { act, fireEvent, render, renderHook, screen } from '@testing-library/react-native';
 import type { ReactNode } from 'react';
 import '@/i18n';
-import Favourites from '@/app/favourites';
+import Favourites from '@/archived/favourites';
 import { useSettings } from '@/theme/settings';
 import { useToggleFavourite } from './favourites';
 

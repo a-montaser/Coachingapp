@@ -1,8 +1,8 @@
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import '@/i18n';
-import SignUp from '@/app/(auth)/sign-up';
+import SignUp from '@/archived/(auth)/sign-up';
 import { useOnboardingDraft } from './onboarding';
-import Verify from '@/app/(auth)/verify';
+import Verify from '@/archived/(auth)/verify';
 import { authErrorKey, formatEgMobile, isValidEgMobile } from './auth';
 
 jest.mock('expo-router', () => ({

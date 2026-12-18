@@ -4,7 +4,7 @@ import { useTheme } from '@/theme/useTheme';
 
 type Props = { value: boolean; onValueChange: (on: boolean) => void; accessibilityLabel: string };
 
-/** Native switch, DS Switch (D84): off = control-border track, on = action track. */
+/** The archived settings switch keeps its original blue on state. */
 export function Switch({ value, onValueChange, accessibilityLabel }: Props) {
   const { c } = useTheme();
   return (
@@ -12,7 +12,7 @@ export function Switch({ value, onValueChange, accessibilityLabel }: Props) {
       value={value}
       onValueChange={onValueChange}
       accessibilityLabel={accessibilityLabel}
-      trackColor={{ true: c.brand, false: c.controlBorder }}
+      trackColor={{ true: c.success, false: c.controlBorder }}
       ios_backgroundColor={c.controlBorder}
       thumbColor={value ? c.onBrand : component.button.onBrand.fill}
     />

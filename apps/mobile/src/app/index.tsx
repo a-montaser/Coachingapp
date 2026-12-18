@@ -1,0 +1,369 @@
+import { useEffect, useRef, useState } from 'react';
+import { BackHandler, KeyboardAvoidingView, PanResponder, Platform, View } from 'react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import * as Linking from 'expo-linking';
+import { StatusBar } from 'expo-status-bar';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { supabase } from '@/data/supabase';
+import { track } from '@/data/analytics';
+import { useA11y } from '@/theme/useA11y';
+import { LearningProfile, Setup, Welcome, type Step } from '@/walkthrough/Setup';
+import { Discover, Detail } from '@/walkthrough/Discover';
+import { SignIn, Account } from '@/walkthrough/Account';
+import { MyBookings, NextUp } from '@/walkthrough/MyBookings';
+import { goBack, setRootBack } from '@/walkthrough/back';
+import { catalog } from '@/walkthrough/catalog';
+import { Booking } from '@/walkthrough/Booking';
+import { empty, persist, restore, toggle, useOffers, type Offer, type Profile } from '@/walkthrough/model';
+import { Appear, Dock, white, w, type Skill } from '@/walkthrough/ui';
+
+type Screen =
+  'welcome' | Step | 'profile' | 'discover' | 'detail' | 'booking' | 'account' | 'bookings' | 'signin';
+type Tab = 'discover' | 'bookings' | 'profile';
+const seenKey = 'khatwa.seen';
+/** Tabs sit on Explore: the base is the history up to Explore (or Explore alone). */
+function onTab(history: Screen[], to: Tab): Screen[] {
+  const i = history.indexOf('discover');
+  const base: Screen[] = i < 0 ? ['discover'] : history.slice(0, i + 1);
+  return to === 'discover' ? base : [...base, to];
+}
+export default function Walkthrough() {
+  const { top, bottom } = useSafeAreaInsets(),
+    { reduceMotion } = useA11y();
+  // One history for every screen: arrows, Android back and the iOS edge swipe all pop it.
+  const [history, setHistory] = useState<Screen[]>(['welcome']);
+  const screen = history[history.length - 1]!;
+  const go = (next: Screen) => setHistory((h) => [...h, next]);
+  const tab = (to: Tab) => setHistory((h) => onTab(h, to));
+  /** Deep links: coachforall://?booking=CFA-12345 opens that booking (after sign-in if needed);
+   * ?skill=pottery opens that skill. Anything else lands where the app would anyway. */
+  function follow(url: string, id: string | undefined) {
+    const { booking, ref, skill: k } = Linking.parse(url).queryParams ?? {};
+    // ?ref= is how card checkout returns (coachforall://payment-return?ref=…): show that booking.
+    const linked = typeof booking === 'string' ? booking : typeof ref === 'string' ? ref : undefined;
+    if (linked) {
+      target('bookings');
+      viewRef(linked);
+      setHistory((h) => (id ? onTab(h, 'bookings') : [...onTab(h, 'discover'), 'signin']));
+    } else if (typeof k === 'string' && k in catalog) {
+      choose(k as Skill);
+      setHistory((h) => [...onTab(h, 'discover'), 'detail']);
+    }
+  }
+  const [destination, target] = useState<'account' | 'bookings' | 'discover'>('discover');
+  const [reference, viewRef] = useState<string>();
+  const [account, setAccount] = useState<string>();
+  const signedIn = useRef<string>(undefined),
+    showing = useRef<Screen>('welcome');
+  useEffect(() => {
+    signedIn.current = account;
+    showing.current = screen;
+  });
+  const [expired, expire] = useState(false);
+  const [profile, setProfile] = useState<Profile>(empty),
+    [draft, setDraft] = useState(empty);
+  const [editing, edit] = useState(false);
+  const [shelf, setShelf] = useState({ saved: false, fresh: 0 });
+  const [guest, setGuest] = useState(false);
+  const [ready, setReady] = useState(false),
+    [skill, choose] = useState<Skill>('pottery');
+  const [selected, select] = useState<Offer>();
+  const [tutorIndex, setTutor] = useState(0);
+  const offers = useOffers();
+  useEffect(() => {
+    let active = true;
+    async function load() {
+      const { data } = await supabase.auth.getSession();
+      const id = data.session?.user.id;
+      const [p, seen, link] = await Promise.all([
+        restore(id),
+        AsyncStorage.getItem(seenKey),
+        Linking.getInitialURL().catch(() => null),
+      ]);
+      if (active) {
+        setProfile(p);
+        setAccount(id);
+        signedIn.current = id;
+        // Returning learners skip the welcome and land on Explore.
+        if (id || seen || p.interests.length || p.saved.length) setHistory(['discover']);
+        if (link) follow(link, id);
+      }
+    }
+    void load()
+      .catch(() => console.warn('Could not load learning profile'))
+      .finally(() => {
+        if (active) setReady(true);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+  useEffect(() => {
+    if (!ready) return;
+    track('screen', { screen });
+    if (screen !== 'welcome') void AsyncStorage.setItem(seenKey, '1').catch(() => {});
+  }, [ready, screen]);
+  const back = () => {
+    if (history.length < 2) return false;
+    if (history[history.length - 2] === 'welcome') setGuest(false);
+    if (screen === 'signin') expire(false);
+    setHistory((h) => h.slice(0, -1));
+    return true;
+  };
+  setRootBack(back);
+  useEffect(() => {
+    const h = BackHandler.addEventListener('hardwareBackPress', goBack);
+    const l = Linking.addEventListener('url', ({ url }) => follow(url, signedIn.current));
+    return () => {
+      h.remove();
+      l.remove();
+    };
+  }, []);
+  // iOS: a swipe from the left edge goes back, as in any native stack. Explore's carousel is out of reach:
+  // the tab roots don't take it.
+  const [swipe] = useState(() =>
+    PanResponder.create({
+      onMoveShouldSetPanResponderCapture: (_, g) => g.x0 < 24 && g.dx > 12 && Math.abs(g.dy) < g.dx / 2,
+      onPanResponderRelease: (_, g) => {
+        if (g.dx > 70 || g.vx > 0.5) goBack();
+      },
+    }),
+  );
+  // A session that ends by itself (refresh failed, signed out elsewhere) asks to sign in again over the
+  // same screen, then returns there.
+  useEffect(() => {
+    const { data } = supabase.auth.onAuthStateChange((event) => {
+      if (event !== 'SIGNED_OUT' || !signedIn.current) return;
+      setTimeout(() => {
+        if (!signedIn.current) return;
+        signedIn.current = undefined;
+        setAccount(undefined);
+        const top = showing.current;
+        if (top !== 'bookings' && top !== 'account') return;
+        target(top);
+        expire(true);
+        setHistory((h) => [...h, 'signin']);
+      });
+    });
+    return () => data.subscription.unsubscribe();
+  }, []);
+  const update = (p: Profile, id = account) => {
+    setProfile(p);
+    void persist(p, id).catch(() => console.warn('Could not save learning profile'));
+  };
+  const save = (k: Skill) => {
+    const changed = { ...profile, saved: toggle(profile.saved, k) };
+    if (!guest) return update(changed);
+    setProfile(changed);
+    void persist({ ...profile, saved: changed.saved }, account).catch(() =>
+      console.warn('Could not save sessions'),
+    );
+  };
+  const generation = useRef(0);
+  const login = (id: string) => {
+    const current = ++generation.current;
+    setAccount(id);
+    setGuest(false);
+    void restore(id)
+      .catch(() => empty)
+      .then((old) => {
+        if (current !== generation.current) return;
+        update(
+          {
+            ...profile,
+            interests: profile.interests.length ? profile.interests : old.interests,
+            levels: { ...old.levels, ...profile.levels },
+            format: profile.interests.length ? profile.format : old.format,
+            saved: [...new Set([...old.saved, ...profile.saved])],
+          },
+          id,
+        );
+      });
+  };
+  function arrive(to: 'bookings' | 'account' | 'discover') {
+    if (to === 'account') setHistory((h) => [...h.filter((x) => x !== 'signin'), 'account']);
+    else tab(to);
+  }
+  function access(to: 'bookings' | 'account' | 'discover', ref?: string) {
+    target(to);
+    viewRef(ref);
+    if (account) arrive(to);
+    else go('signin');
+  }
+  const browse = () => {
+    setGuest(!account);
+    setHistory((h) => (h[0] === 'welcome' ? ['welcome', 'discover'] : onTab(h, 'discover')));
+  };
+  const open = (k: Skill) => {
+    choose(k);
+    go('detail');
+  };
+  const dock = (active: number) => (
+    <Dock
+      active={active}
+      pick={(i) => {
+        if (i === 2) return access('bookings');
+        if (i === 3) return tab('profile');
+        // Re-tapping Explore or switching to Saved starts that list fresh; coming back from another tab
+        // keeps the scroll, search and filters where they were.
+        if (screen === 'discover' || shelf.saved !== (i === 1))
+          setShelf((s) => ({ saved: i === 1, fresh: s.fresh + 1 }));
+        tab('discover');
+      }}
+    />
+  );
+  const start = (isEdit: boolean) => {
+    edit(isEdit);
+    setDraft(isEdit && guest ? { ...empty, saved: profile.saved } : profile);
+    go('interests');
+  };
+  const visible = guest ? { ...empty, saved: profile.saved } : profile;
+  const shared = { p: visible, offers: offers.data ?? {}, save };
+  if (!ready) return null;
+  return (
+    <KeyboardAvoidingView
+      style={{ flex: 1, backgroundColor: white, alignItems: 'center' }}
+      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+    >
+      <StatusBar style={screen === 'welcome' ? 'light' : 'dark'} />
+      <View
+        {...(screen === 'discover' || screen === 'welcome' ? {} : swipe.panHandlers)}
+        style={{
+          flex: 1,
+          width: w * 100,
+          paddingTop: screen === 'welcome' ? 0 : Math.max(10, top),
+          paddingBottom: screen === 'welcome' ? 0 : bottom,
+        }}
+      >
+        {/* Explore stays mounted behind every other screen, so scroll, search and filters survive. */}
+        {history.includes('discover') && (
+          <View style={{ flex: 1, display: screen === 'discover' ? 'flex' : 'none' }}>
+            <Discover
+              key={shelf.fresh}
+              visible={screen === 'discover'}
+              {...shared}
+              open={open}
+              saved={shelf.saved}
+              explore={() => setShelf((s) => ({ saved: false, fresh: s.fresh + 1 }))}
+              dock={dock(Number(shelf.saved))}
+              banner={account && <NextUp userId={account} open={(ref) => access('bookings', ref)} />}
+            />
+          </View>
+        )}
+        {screen !== 'discover' && (
+          <Appear key={screen} reduced={reduceMotion}>
+            {screen === 'signin' ? (
+              <SignIn
+                note={expired ? 'Your session ended. Sign in again to carry on where you were.' : undefined}
+                back={back}
+                login={(id) => {
+                  login(id);
+                  // After an expired session the screen is still underneath: just lift sign-in off it.
+                  if (history[history.length - 2] === destination) setHistory((h) => h.slice(0, -1));
+                  else arrive(destination);
+                  expire(false);
+                }}
+              />
+            ) : screen === 'account' ? (
+              <Account
+                back={back}
+                bookings={() => access('bookings')}
+                logout={() => {
+                  generation.current++;
+                  signedIn.current = undefined;
+                  setAccount(undefined);
+                  setProfile(empty);
+                  setDraft(empty);
+                  setGuest(false);
+                  edit(false);
+                  viewRef(undefined);
+                  setShelf((s) => ({ saved: false, fresh: s.fresh + 1 }));
+                  setHistory(['welcome']);
+                }}
+              />
+            ) : screen === 'bookings' ? (
+              <MyBookings
+                key={reference}
+                userId={account!}
+                initialRef={reference}
+                back={back}
+                again={open}
+                dock={dock(2)}
+              />
+            ) : screen === 'welcome' ? (
+              <Welcome
+                signedIn={!!account}
+                access={() => access(account ? 'bookings' : 'discover')}
+                start={() => start(false)}
+                browse={browse}
+                top={top}
+                bottom={bottom}
+              />
+            ) : screen === 'profile' ? (
+              <LearningProfile
+                signedIn={!!account}
+                bookings={() => access('bookings')}
+                account={() => access('account')}
+                p={visible}
+                edit={() => start(true)}
+                dock={dock(3)}
+                matches={() => tab('discover')}
+              />
+            ) : screen === 'detail' ? (
+              <Detail
+                {...shared}
+                k={skill}
+                back={back}
+                choose={(o, i) => {
+                  setTutor(i ?? 0);
+                  select(o);
+                  go('booking');
+                }}
+              />
+            ) : screen === 'booking' ? (
+              <Booking
+                k={skill}
+                p={visible}
+                tutorIndex={tutorIndex}
+                offer={
+                  selected
+                    ? offers.data?.[skill]?.find((o) => o.id === selected.id)
+                    : offers.data?.[skill]?.[tutorIndex]
+                }
+                back={back}
+                loading={offers.isLoading}
+                failed={offers.isError}
+                retry={() => void offers.refetch()}
+                done={() => {
+                  void offers.refetch();
+                  tab('discover');
+                }}
+                login={login}
+                manage={(ref) => access('bookings', ref)}
+              />
+            ) : (
+              <Setup
+                step={screen}
+                p={draft}
+                set={setDraft}
+                editing={editing}
+                back={back}
+                next={go}
+                browse={browse}
+                reduced={reduceMotion}
+                bottom={bottom}
+                save={(p) => {
+                  setGuest(false);
+                  update(p);
+                  setDraft(p);
+                  edit(false);
+                  tab('profile');
+                }}
+              />
+            )}
+          </Appear>
+        )}
+      </View>
+    </KeyboardAvoidingView>
+  );
+}

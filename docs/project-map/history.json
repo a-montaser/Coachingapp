@@ -1,5 +1,3184 @@
 [
  {
+  "at": "2026-12-18T12:25:48.907Z",
+  "commit": "9b589a3",
+  "note": "Account privacy and help: download my data, delete account (after upcoming sessions are cancelled), contact support from sign-in, payment and bookings, Apple sign-in on iPhone plus Google, and the app's own anonymous usage events with an off switch (D91)",
+  "nodes": 2004,
+  "links": 6472,
+  "communities": 86,
+  "added": [
+   {
+    "id": "apps_mobile_src_data_auth_params",
+    "l": "params()",
+    "c": 21,
+    "f": "apps/mobile/src/data/auth.ts"
+   },
+   {
+    "id": "apps_mobile_src_data_auth_signinwithapple",
+    "l": "signInWithApple()",
+    "c": 21,
+    "f": "apps/mobile/src/data/auth.ts"
+   },
+   {
+    "id": "apps_mobile_src_data_auth_signinwithgoogle",
+    "l": "signInWithGoogle()",
+    "c": 21,
+    "f": "apps/mobile/src/data/auth.ts"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_account_signin_provider",
+    "l": "provider()",
+    "c": 21,
+    "f": "apps/mobile/src/walkthrough/Account.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_help_help",
+    "l": "help()",
+    "c": 21,
+    "f": "apps/mobile/src/walkthrough/help.ts"
+   },
+   {
+    "id": "apps_mobile_src_data_analytics_track",
+    "l": "track()",
+    "c": 24,
+    "f": "apps/mobile/src/data/analytics.ts"
+   },
+   {
+    "id": "apps_mobile_src_data_privacy_deletemyaccount",
+    "l": "deleteMyAccount()",
+    "c": 33,
+    "f": "apps/mobile/src/data/privacy.ts"
+   },
+   {
+    "id": "apps_mobile_src_data_privacy_exportmydata",
+    "l": "exportMyData()",
+    "c": 33,
+    "f": "apps/mobile/src/data/privacy.ts"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_account_account_download",
+    "l": "download()",
+    "c": 33,
+    "f": "apps/mobile/src/walkthrough/Account.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_account_account_remove",
+    "l": "remove()",
+    "c": 33,
+    "f": "apps/mobile/src/walkthrough/Account.tsx"
+   },
+   {
+    "id": "apps_mobile_src_data_analytics_settracking",
+    "l": "setTracking()",
+    "c": 53,
+    "f": "apps/mobile/src/data/analytics.ts"
+   },
+   {
+    "id": "apps_mobile_src_data_analytics_test_flush",
+    "l": "flush()",
+    "c": 53,
+    "f": "apps/mobile/src/data/analytics.test.ts"
+   },
+   {
+    "id": "apps_mobile_src_data_analytics_tracking",
+    "l": "tracking()",
+    "c": 53,
+    "f": "apps/mobile/src/data/analytics.ts"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_help",
+    "l": "help.ts",
+    "c": 21,
+    "f": "apps/mobile/src/walkthrough/help.ts"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_help_support",
+    "l": "support",
+    "c": 21,
+    "f": "apps/mobile/src/walkthrough/help.ts"
+   },
+   {
+    "id": "apps_mobile_package_dependencies_expo_apple_authentication",
+    "l": "expo-apple-authentication",
+    "c": 22,
+    "f": "apps/mobile/package.json"
+   },
+   {
+    "id": "apps_mobile_app_ios_usesapplesignin",
+    "l": "usesAppleSignIn",
+    "c": 27,
+    "f": "apps/mobile/app.json"
+   },
+   {
+    "id": "ref_expo_apple_authentication",
+    "l": "expo-apple-authentication",
+    "c": 29,
+    "f": "apps/mobile/package.json"
+   },
+   {
+    "id": "apps_mobile_src_data_privacy",
+    "l": "privacy.ts",
+    "c": 33,
+    "f": "apps/mobile/src/data/privacy.ts"
+   },
+   {
+    "id": "apps_mobile_src_data_analytics",
+    "l": "analytics.ts",
+    "c": 53,
+    "f": "apps/mobile/src/data/analytics.ts"
+   },
+   {
+    "id": "apps_mobile_src_data_analytics_ready",
+    "l": "ready",
+    "c": 53,
+    "f": "apps/mobile/src/data/analytics.ts"
+   },
+   {
+    "id": "apps_mobile_src_data_analytics_test",
+    "l": "analytics.test.ts",
+    "c": 53,
+    "f": "apps/mobile/src/data/analytics.test.ts"
+   },
+   {
+    "id": "claude_help_privacy_signin_rule",
+    "l": "Help, privacy, sign-in rule (D91): Contact support via help() where money, codes or accounts can go wrong; track() usage events without names or numbers; Apple sign-in iOS only",
+    "c": 21,
+    "f": "CLAUDE.md"
+   },
+   {
+    "id": "docs_decisions_apple_sign_in_ios_only",
+    "l": "Continue with Apple on iOS only (expo-apple-authentication, owner-approved dependency)",
+    "c": 21,
+    "f": "docs/DECISIONS.md"
+   },
+   {
+    "id": "docs_decisions_contact_support",
+    "l": "Contact support (WhatsApp or email, topic and booking ref prefilled; placeholder contacts in walkthrough/help.ts)",
+    "c": 21,
+    "f": "docs/DECISIONS.md"
+   },
+   {
+    "id": "docs_decisions_d91_open_items",
+    "l": "D91 before launch: real support contacts; payment-record retention vs cascade delete",
+    "c": 21,
+    "f": "docs/DECISIONS.md"
+   },
+   {
+    "id": "docs_decisions_google_sign_in",
+    "l": "Continue with Google on iOS and Android (Supabase OAuth in the system browser)",
+    "c": 21,
+    "f": "docs/DECISIONS.md"
+   },
+   {
+    "id": "docs_decisions_privacy_events_test",
+    "l": "Database test 13_privacy_events",
+    "c": 21,
+    "f": "docs/DECISIONS.md"
+   },
+   {
+    "id": "docs_prototype_transition_d91_owner_setup",
+    "l": "Owner setup for D91: db push privacy_and_events, enable Apple and Google providers in Supabase, add exp:// and coachforall:// redirect URLs",
+    "c": 21,
+    "f": "docs/PROTOTYPE_TRANSITION.md"
+   },
+   {
+    "id": "docs_decisions_d91",
+    "l": "D91: Privacy, help, sign-in options and first-party analytics",
+    "c": 21,
+    "f": "docs/DECISIONS.md"
+   },
+   {
+    "id": "docs_prototype_transition_privacy_help_signin",
+    "l": "Privacy, help and sign-in (D91): account data download/delete, support one tap away, phone/Google/Apple-on-iOS sign-in, events table with Profile opt-out",
+    "c": 21,
+    "f": "docs/PROTOTYPE_TRANSITION.md"
+   },
+   {
+    "id": "docs_decisions_delete_my_account",
+    "l": "Delete account: delete_my_account() refuses while a session is ahead, then cascades (payment rows included)",
+    "c": 33,
+    "f": "docs/DECISIONS.md"
+   },
+   {
+    "id": "docs_decisions_export_my_data",
+    "l": "Download my data: export_my_data() shares one JSON document under RLS",
+    "c": 33,
+    "f": "docs/DECISIONS.md"
+   },
+   {
+    "id": "docs_decisions_events_analytics",
+    "l": "First-party analytics: insert-only events table (device id, user id, event name, small props; no names or numbers), service-role read",
+    "c": 53,
+    "f": "docs/DECISIONS.md"
+   },
+   {
+    "id": "docs_decisions_share_usage_switch",
+    "l": "\"Share anonymous usage data\" switch on Profile turns analytics off",
+    "c": 53,
+    "f": "docs/DECISIONS.md"
+   }
+  ],
+  "removed": [],
+  "linkDelta": -21,
+  "files": [
+   "CLAUDE.md",
+   "apps/mobile/app.json",
+   "apps/mobile/package.json",
+   "apps/mobile/src/data/analytics.test.ts",
+   "apps/mobile/src/data/analytics.ts",
+   "apps/mobile/src/data/auth.ts",
+   "apps/mobile/src/data/privacy.ts",
+   "apps/mobile/src/walkthrough/Account.tsx",
+   "apps/mobile/src/walkthrough/help.ts",
+   "docs/DECISIONS.md",
+   "docs/PROTOTYPE_TRANSITION.md"
+  ]
+ },
+ {
+  "at": "2026-12-18T11:48:26.643Z",
+  "commit": "9b589a3",
+  "note": "Whole learner flow reworked like big booking apps: one back history with swipe-back, tabs that keep Explore's place, returning users skip the welcome, expired sessions re-sign-in in place, deep links, forgiving search, and booking details with directions, calendar, rating and book again (D90)",
+  "nodes": 1969,
+  "links": 6493,
+  "communities": 81,
+  "added": [
+   {
+    "id": "apps_mobile_src_app_index_tab",
+    "l": "Tab",
+    "c": 14,
+    "f": "apps/mobile/src/app/index.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_back_entry",
+    "l": "Entry",
+    "c": 14,
+    "f": "apps/mobile/src/walkthrough/back.ts"
+   },
+   {
+    "id": "apps_mobile_src_app_not_found_notfound",
+    "l": "NotFound()",
+    "c": 13,
+    "f": "apps/mobile/src/app/+not-found.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_index_ontab",
+    "l": "onTab()",
+    "c": 14,
+    "f": "apps/mobile/src/app/index.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_index_walkthrough_arrive",
+    "l": "arrive()",
+    "c": 14,
+    "f": "apps/mobile/src/app/index.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_index_walkthrough_follow",
+    "l": "follow()",
+    "c": 14,
+    "f": "apps/mobile/src/app/index.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_back_cangoback",
+    "l": "canGoBack()",
+    "c": 14,
+    "f": "apps/mobile/src/walkthrough/back.ts"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_back_goback",
+    "l": "goBack()",
+    "c": 14,
+    "f": "apps/mobile/src/walkthrough/back.ts"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_back_root",
+    "l": "root()",
+    "c": 14,
+    "f": "apps/mobile/src/walkthrough/back.ts"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_back_setrootback",
+    "l": "setRootBack()",
+    "c": 14,
+    "f": "apps/mobile/src/walkthrough/back.ts"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_back_useback",
+    "l": "useBack()",
+    "c": 14,
+    "f": "apps/mobile/src/walkthrough/back.ts"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_ui_dock",
+    "l": "Dock()",
+    "c": 14,
+    "f": "apps/mobile/src/walkthrough/ui.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_mybookings_mybookings_rate",
+    "l": "rate()",
+    "c": 17,
+    "f": "apps/mobile/src/walkthrough/MyBookings.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_mybookings_mybookings_remind",
+    "l": "remind()",
+    "c": 17,
+    "f": "apps/mobile/src/walkthrough/MyBookings.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_mybookings_nextup",
+    "l": "NextUp()",
+    "c": 17,
+    "f": "apps/mobile/src/walkthrough/MyBookings.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_model_distance",
+    "l": "distance()",
+    "c": 9,
+    "f": "apps/mobile/src/walkthrough/model.ts"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_model_found",
+    "l": "found()",
+    "c": 9,
+    "f": "apps/mobile/src/walkthrough/model.ts"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_model_nearness",
+    "l": "nearness()",
+    "c": 9,
+    "f": "apps/mobile/src/walkthrough/model.ts"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_model_plain",
+    "l": "plain()",
+    "c": 9,
+    "f": "apps/mobile/src/walkthrough/model.ts"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_model_stem",
+    "l": "stem()",
+    "c": 9,
+    "f": "apps/mobile/src/walkthrough/model.ts"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_model_wordmatches",
+    "l": "wordMatches()",
+    "c": 9,
+    "f": "apps/mobile/src/walkthrough/model.ts"
+   },
+   {
+    "id": "apps_mobile_src_app_not_found",
+    "l": "+not-found.tsx",
+    "c": 13,
+    "f": "apps/mobile/src/app/+not-found.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_back",
+    "l": "back.ts",
+    "c": 14,
+    "f": "apps/mobile/src/walkthrough/back.ts"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_back_screens",
+    "l": "screens",
+    "c": 14,
+    "f": "apps/mobile/src/walkthrough/back.ts"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_discover_recentsearches",
+    "l": "recentSearches",
+    "c": 9,
+    "f": "apps/mobile/src/walkthrough/Discover.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_model_synonyms",
+    "l": "synonyms",
+    "c": 9,
+    "f": "apps/mobile/src/walkthrough/model.ts"
+   },
+   {
+    "id": "docs_decisions_booking_details_actions",
+    "l": "Booking details actions (directions, add to calendar, Cancel under terms apart from Pay/Reschedule, rate once with hearts, book again)",
+    "c": 13,
+    "f": "docs/DECISIONS.md"
+   },
+   {
+    "id": "docs_decisions_continue_card",
+    "l": "Explore 'continue' card (payment due, else next session this week)",
+    "c": 13,
+    "f": "docs/DECISIONS.md"
+   },
+   {
+    "id": "docs_decisions_d90_open_items",
+    "l": "D90 open items for the owner: delete account/data export, support contact, Apple/Google sign-in, analytics",
+    "c": 13,
+    "f": "docs/DECISIONS.md"
+   },
+   {
+    "id": "docs_decisions_deep_links",
+    "l": "Deep links coachforall://?booking=REF, payment-return?ref=, ?skill=; unknown routes redirect home (+not-found)",
+    "c": 13,
+    "f": "docs/DECISIONS.md"
+   },
+   {
+    "id": "docs_decisions_forgiving_search",
+    "l": "Search forgives typos, plurals and synonyms; clear button; recent/popular searches; three closest skills instead of empty result",
+    "c": 13,
+    "f": "docs/DECISIONS.md"
+   },
+   {
+    "id": "docs_decisions_session_expiry_resume",
+    "l": "Expired session opens sign-in over the same screen and returns there",
+    "c": 13,
+    "f": "docs/DECISIONS.md"
+   },
+   {
+    "id": "docs_prototype_transition_user_flow",
+    "l": "User flow (D90): history stack, tab roots, deep links, continue card, forgiving search, booking details actions",
+    "c": 13,
+    "f": "docs/PROTOTYPE_TRANSITION.md"
+   },
+   {
+    "id": "docs_decisions_d90",
+    "l": "D90: Walkthrough user flow (one history stack, Dock tab roots, returning learners start on Explore, deep links, +not-found, forgiving search, booking details actions)",
+    "c": 13,
+    "f": "docs/DECISIONS.md"
+   },
+   {
+    "id": "docs_decisions_one_history_stack",
+    "l": "One history stack (arrows, Android back and iOS edge swipe go back the same way; inner pages register their own step)",
+    "c": 14,
+    "f": "docs/DECISIONS.md"
+   },
+   {
+    "id": "docs_decisions_tab_roots_dock",
+    "l": "Tab roots Explore, Saved, Bookings, Profile with the shared Dock and no back arrow; Explore stays mounted",
+    "c": 14,
+    "f": "docs/DECISIONS.md"
+   },
+   {
+    "id": "claude_navigation_rule",
+    "l": "Navigation rule (D90): push/pop the one history in app/index.tsx; inner pages register with useBack; tab roots show Dock, task screens hide it",
+    "c": 14,
+    "f": "CLAUDE.md"
+   }
+  ],
+  "removed": [
+   {
+    "id": "apps_mobile_src_walkthrough_account_useback",
+    "l": "useBack()",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/Account.tsx"
+   }
+  ],
+  "linkDelta": 135,
+  "files": [
+   "CLAUDE.md",
+   "apps/mobile/src/app/+not-found.tsx",
+   "apps/mobile/src/app/index.tsx",
+   "apps/mobile/src/walkthrough/Account.tsx",
+   "apps/mobile/src/walkthrough/Discover.tsx",
+   "apps/mobile/src/walkthrough/MyBookings.tsx",
+   "apps/mobile/src/walkthrough/back.ts",
+   "apps/mobile/src/walkthrough/model.ts",
+   "apps/mobile/src/walkthrough/ui.tsx",
+   "docs/DECISIONS.md",
+   "docs/PROTOTYPE_TRANSITION.md"
+  ]
+ },
+ {
+  "at": "2026-12-18T11:00:23.715Z",
+  "commit": "9b589a3",
+  "note": "Walkthrough UX pass (D89): every journey tested end to end; times grouped by day, clear done/problem notices, honest unbookable items, real session names, readable dates; design system updated with the walkthrough look",
+  "nodes": 1933,
+  "links": 6358,
+  "communities": 83,
+  "added": [
+   {
+    "id": "apps_mobile_src_app_index_screen",
+    "l": "Screen",
+    "c": 0,
+    "f": "apps/mobile/src/app/index.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_booking_phase",
+    "l": "Phase",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/Booking.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_booking_props",
+    "l": "Props",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/Booking.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_discover_props",
+    "l": "Props",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/Discover.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_model_offer",
+    "l": "Offer",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/model.ts"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_model_offers",
+    "l": "Offers",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/model.ts"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_model_profile",
+    "l": "Profile",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/model.ts"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_model_slot",
+    "l": "Slot",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/model.ts"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_mybookings_page",
+    "l": "Page",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/MyBookings.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_setup_props",
+    "l": "Props",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/Setup.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_setup_step",
+    "l": "Step",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/Setup.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_ui_format",
+    "l": "Format",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/ui.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_ui_glyph",
+    "l": "Glyph",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/ui.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_ui_skill",
+    "l": "Skill",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/ui.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_ui_tapprops",
+    "l": "TapProps",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/ui.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_credit_tfn",
+    "l": "TFn",
+    "c": 1,
+    "f": "apps/mobile/src/archived/credit.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_onboarding_who_where_pref",
+    "l": "Pref",
+    "c": 34,
+    "f": "apps/mobile/src/archived/(onboarding)/who-where.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_tabs_bookings_tab",
+    "l": "Tab",
+    "c": 7,
+    "f": "apps/mobile/src/archived/(tabs)/bookings.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_index_walkthrough",
+    "l": "Walkthrough()",
+    "c": 0,
+    "f": "apps/mobile/src/app/index.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_index_walkthrough_access",
+    "l": "access()",
+    "c": 0,
+    "f": "apps/mobile/src/app/index.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_index_walkthrough_load",
+    "l": "load()",
+    "c": 0,
+    "f": "apps/mobile/src/app/index.tsx"
+   },
+   {
+    "id": "apps_mobile_src_tests_manage_test_details",
+    "l": "details()",
+    "c": 0,
+    "f": "apps/mobile/src/__tests__/manage.test.tsx"
+   },
+   {
+    "id": "apps_mobile_src_tests_manage_test_tap",
+    "l": "tap()",
+    "c": 0,
+    "f": "apps/mobile/src/__tests__/manage.test.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_account_account",
+    "l": "Account()",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/Account.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_account_account_leave",
+    "l": "leave()",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/Account.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_account_account_previous",
+    "l": "previous()",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/Account.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_account_authmessage",
+    "l": "authMessage()",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/Account.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_account_signin",
+    "l": "SignIn()",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/Account.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_account_signin_perform",
+    "l": "perform()",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/Account.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_account_signin_send",
+    "l": "send()",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/Account.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_account_signin_verify",
+    "l": "verify()",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/Account.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_account_useback",
+    "l": "useBack()",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/Account.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_booking_booking",
+    "l": "Booking()",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/Booking.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_booking_booking_check",
+    "l": "check()",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/Booking.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_booking_booking_demo",
+    "l": "demo()",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/Booking.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_booking_booking_pay",
+    "l": "pay()",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/Booking.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_booking_booking_perform",
+    "l": "perform()",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/Booking.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_discover_detail",
+    "l": "Detail()",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/Discover.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_discover_discover",
+    "l": "Discover()",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/Discover.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_discover_heart",
+    "l": "Heart()",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/Discover.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_discover_included",
+    "l": "included()",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/Discover.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_discover_portrait",
+    "l": "Portrait()",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/Discover.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_model_category",
+    "l": "category()",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/model.ts"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_model_kind",
+    "l": "kind()",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/model.ts"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_model_lesson",
+    "l": "lesson()",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/model.ts"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_model_level",
+    "l": "level()",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/model.ts"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_model_money",
+    "l": "money()",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/model.ts"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_model_persist",
+    "l": "persist()",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/model.ts"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_model_restore",
+    "l": "restore()",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/model.ts"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_model_skillfor",
+    "l": "skillFor()",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/model.ts"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_model_stamp",
+    "l": "stamp()",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/model.ts"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_model_storagekey",
+    "l": "storageKey()",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/model.ts"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_model_toggle",
+    "l": "toggle()",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/model.ts"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_model_tutors",
+    "l": "tutors()",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/model.ts"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_model_useoffers",
+    "l": "useOffers()",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/model.ts"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_model_usetimes",
+    "l": "useTimes()",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/model.ts"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_model_when",
+    "l": "when()",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/model.ts"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_mybookings_date",
+    "l": "date()",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/MyBookings.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_mybookings_label",
+    "l": "label()",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/MyBookings.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_mybookings_mybookings",
+    "l": "MyBookings()",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/MyBookings.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_mybookings_mybookings_act",
+    "l": "act()",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/MyBookings.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_mybookings_mybookings_go",
+    "l": "go()",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/MyBookings.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_mybookings_mybookings_previous",
+    "l": "previous()",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/MyBookings.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_mybookings_name",
+    "l": "name()",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/MyBookings.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_mybookings_payable",
+    "l": "payable()",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/MyBookings.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_mybookings_summary",
+    "l": "Summary()",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/MyBookings.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_setup_learningprofile",
+    "l": "LearningProfile()",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/Setup.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_setup_setup",
+    "l": "Setup()",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/Setup.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_setup_welcome",
+    "l": "Welcome()",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/Setup.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_ui_appear",
+    "l": "Appear()",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/ui.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_ui_bar",
+    "l": "Bar()",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/ui.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_ui_body",
+    "l": "Body()",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/ui.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_ui_check",
+    "l": "Check()",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/ui.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_ui_choice",
+    "l": "Choice()",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/ui.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_ui_circle",
+    "l": "circle()",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/ui.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_ui_copy",
+    "l": "Copy()",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/ui.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_ui_field",
+    "l": "Field()",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/ui.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_ui_foot",
+    "l": "Foot()",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/ui.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_ui_heading",
+    "l": "Heading()",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/ui.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_ui_icon",
+    "l": "Icon()",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/ui.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_ui_link",
+    "l": "Link()",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/ui.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_ui_logo",
+    "l": "Logo()",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/ui.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_ui_notice",
+    "l": "Notice()",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/ui.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_ui_photo",
+    "l": "Photo()",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/ui.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_ui_primary",
+    "l": "Primary()",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/ui.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_ui_round",
+    "l": "Round()",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/ui.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_ui_sub",
+    "l": "Sub()",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/ui.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_ui_tap",
+    "l": "Tap()",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/ui.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_ui_thumb",
+    "l": "Thumb()",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/ui.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_ui_times",
+    "l": "Times()",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/ui.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_ui_title",
+    "l": "Title()",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/ui.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_gallery_sheet_gallerysheet",
+    "l": "GallerySheet()",
+    "c": 1,
+    "f": "apps/mobile/src/archived/gallery-sheet.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_chat_threadid_chat",
+    "l": "Chat()",
+    "c": 10,
+    "f": "apps/mobile/src/archived/chat/[threadId].tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_tabs_layout_tabslayout",
+    "l": "TabsLayout()",
+    "c": 10,
+    "f": "apps/mobile/src/archived/(tabs)/_layout.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_tabs_messages_messages",
+    "l": "Messages()",
+    "c": 10,
+    "f": "apps/mobile/src/archived/(tabs)/messages.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_onboarding_categories_categories",
+    "l": "Categories()",
+    "c": 13,
+    "f": "apps/mobile/src/archived/(onboarding)/categories.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_onboarding_interests_interests",
+    "l": "Interests()",
+    "c": 13,
+    "f": "apps/mobile/src/archived/(onboarding)/interests.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_preferences_preferences",
+    "l": "Preferences()",
+    "c": 13,
+    "f": "apps/mobile/src/archived/preferences.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_book_offeringid_book",
+    "l": "Book()",
+    "c": 20,
+    "f": "apps/mobile/src/archived/book/[offeringId].tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_layout_layout",
+    "l": "Layout()",
+    "c": 21,
+    "f": "apps/mobile/src/app/_layout.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_layout_apptoast",
+    "l": "AppToast()",
+    "c": 21,
+    "f": "apps/mobile/src/archived/_layout.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_layout_rootlayout",
+    "l": "RootLayout()",
+    "c": 21,
+    "f": "apps/mobile/src/archived/_layout.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_layout_rootnavigator",
+    "l": "RootNavigator()",
+    "c": 21,
+    "f": "apps/mobile/src/archived/_layout.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_filters_filterssheet",
+    "l": "FiltersSheet()",
+    "c": 22,
+    "f": "apps/mobile/src/archived/filters.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_confirmed_ref_confirmed",
+    "l": "Confirmed()",
+    "c": 28,
+    "f": "apps/mobile/src/archived/confirmed/[ref].tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_demo_checkout_democheckout",
+    "l": "DemoCheckout()",
+    "c": 28,
+    "f": "apps/mobile/src/archived/demo-checkout.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_remind_ref_remindsheet",
+    "l": "RemindSheet()",
+    "c": 28,
+    "f": "apps/mobile/src/archived/remind/[ref].tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_favourites_favourites",
+    "l": "Favourites()",
+    "c": 30,
+    "f": "apps/mobile/src/archived/favourites.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_gallery_galleryroute",
+    "l": "GalleryRoute()",
+    "c": 30,
+    "f": "apps/mobile/src/archived/gallery.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_rate_ref_ratesheet",
+    "l": "RateSheet()",
+    "c": 30,
+    "f": "apps/mobile/src/archived/rate/[ref].tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_auth_welcome_welcome",
+    "l": "Welcome()",
+    "c": 34,
+    "f": "apps/mobile/src/archived/(auth)/welcome.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_onboarding_levels_levels",
+    "l": "Levels()",
+    "c": 34,
+    "f": "apps/mobile/src/archived/(onboarding)/levels.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_onboarding_who_where_whowherescreen",
+    "l": "WhoWhereScreen()",
+    "c": 34,
+    "f": "apps/mobile/src/archived/(onboarding)/who-where.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_auth_sign_up_signup",
+    "l": "SignUp()",
+    "c": 36,
+    "f": "apps/mobile/src/archived/(auth)/sign-up.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_auth_sign_up_signup_submit",
+    "l": "submit()",
+    "c": 36,
+    "f": "apps/mobile/src/archived/(auth)/sign-up.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_auth_verify_clock",
+    "l": "clock()",
+    "c": 36,
+    "f": "apps/mobile/src/archived/(auth)/verify.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_auth_verify_verify",
+    "l": "Verify()",
+    "c": 36,
+    "f": "apps/mobile/src/archived/(auth)/verify.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_auth_verify_verify_onchange",
+    "l": "onChange()",
+    "c": 36,
+    "f": "apps/mobile/src/archived/(auth)/verify.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_auth_verify_verify_resend",
+    "l": "resend()",
+    "c": 36,
+    "f": "apps/mobile/src/archived/(auth)/verify.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_instructor_id_instructorprofile",
+    "l": "InstructorProfile()",
+    "c": 39,
+    "f": "apps/mobile/src/archived/instructor/[id].tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_tabs_index_home",
+    "l": "Home()",
+    "c": 40,
+    "f": "apps/mobile/src/archived/(tabs)/index.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_sort_sortsheet",
+    "l": "SortSheet()",
+    "c": 42,
+    "f": "apps/mobile/src/archived/sort.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_tabs_explore_explore",
+    "l": "Explore()",
+    "c": 42,
+    "f": "apps/mobile/src/archived/(tabs)/explore.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_appearance_appearancesheet",
+    "l": "AppearanceSheet()",
+    "c": 69,
+    "f": "apps/mobile/src/archived/appearance.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_language_languagesheet",
+    "l": "LanguageSheet()",
+    "c": 69,
+    "f": "apps/mobile/src/archived/language.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_sign_out_signoutsheet",
+    "l": "SignOutSheet()",
+    "c": 69,
+    "f": "apps/mobile/src/archived/sign-out.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_tabs_profile_profile",
+    "l": "Profile()",
+    "c": 69,
+    "f": "apps/mobile/src/archived/(tabs)/profile.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_booking_ref_bookingdetail",
+    "l": "BookingDetail()",
+    "c": 7,
+    "f": "apps/mobile/src/archived/booking/[ref].tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_bookings_filter_bookingsfilter",
+    "l": "BookingsFilter()",
+    "c": 7,
+    "f": "apps/mobile/src/archived/bookings-filter.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_reschedule_ref_reschedule",
+    "l": "Reschedule()",
+    "c": 7,
+    "f": "apps/mobile/src/archived/reschedule/[ref].tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_tabs_bookings_bookings",
+    "l": "Bookings()",
+    "c": 7,
+    "f": "apps/mobile/src/archived/(tabs)/bookings.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_workshop_id_workshop",
+    "l": "Workshop()",
+    "c": 70,
+    "f": "apps/mobile/src/archived/workshop/[id].tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_credit_credithistory",
+    "l": "CreditHistory()",
+    "c": 73,
+    "f": "apps/mobile/src/archived/credit.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_credit_creditsubtitle",
+    "l": "creditSubtitle()",
+    "c": 73,
+    "f": "apps/mobile/src/archived/credit.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_credit_credittitle",
+    "l": "creditTitle()",
+    "c": 73,
+    "f": "apps/mobile/src/archived/credit.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_auth_layout_authlayout",
+    "l": "AuthLayout()",
+    "c": 79,
+    "f": "apps/mobile/src/archived/(auth)/_layout.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_onboarding_layout_onboardinglayout",
+    "l": "OnboardingLayout()",
+    "c": 80,
+    "f": "apps/mobile/src/archived/(onboarding)/_layout.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_cancel_ref_cancelsheet",
+    "l": "CancelSheet()",
+    "c": 9,
+    "f": "apps/mobile/src/archived/cancel/[ref].tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_review_review",
+    "l": "Review()",
+    "c": 9,
+    "f": "apps/mobile/src/archived/review.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_index",
+    "l": "app/index.tsx",
+    "c": 0,
+    "f": "apps/mobile/src/app/index.tsx"
+   },
+   {
+    "id": "apps_mobile_src_tests_booking_flow_test",
+    "l": "booking-flow.test.tsx",
+    "c": 0,
+    "f": "apps/mobile/src/__tests__/booking-flow.test.tsx"
+   },
+   {
+    "id": "apps_mobile_src_tests_booking_flow_test_mockoffer",
+    "l": "mockOffer",
+    "c": 0,
+    "f": "apps/mobile/src/__tests__/booking-flow.test.tsx"
+   },
+   {
+    "id": "apps_mobile_src_tests_booking_flow_test_mockslot",
+    "l": "mockSlot",
+    "c": 0,
+    "f": "apps/mobile/src/__tests__/booking-flow.test.tsx"
+   },
+   {
+    "id": "apps_mobile_src_tests_manage_test",
+    "l": "manage.test.tsx",
+    "c": 0,
+    "f": "apps/mobile/src/__tests__/manage.test.tsx"
+   },
+   {
+    "id": "apps_mobile_src_tests_manage_test_mockbooking",
+    "l": "mockBooking",
+    "c": 0,
+    "f": "apps/mobile/src/__tests__/manage.test.tsx"
+   },
+   {
+    "id": "apps_mobile_src_tests_manage_test_mocknext",
+    "l": "mockNext",
+    "c": 0,
+    "f": "apps/mobile/src/__tests__/manage.test.tsx"
+   },
+   {
+    "id": "apps_mobile_src_tests_manage_test_mockrefresh",
+    "l": "mockRefresh",
+    "c": 0,
+    "f": "apps/mobile/src/__tests__/manage.test.tsx"
+   },
+   {
+    "id": "apps_mobile_src_tests_manage_test_mockrows",
+    "l": "mockRows",
+    "c": 0,
+    "f": "apps/mobile/src/__tests__/manage.test.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_account",
+    "l": "Account.tsx",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/Account.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_booking",
+    "l": "Booking.tsx",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/Booking.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_catalog",
+    "l": "catalog.ts",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/catalog.ts"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_catalog_catalog",
+    "l": "catalog",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/catalog.ts"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_catalog_categories",
+    "l": "categories",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/catalog.ts"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_catalog_formats",
+    "l": "formats",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/catalog.ts"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_catalog_icons",
+    "l": "icons",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/catalog.ts"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_catalog_languagesymbols",
+    "l": "languageSymbols",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/catalog.ts"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_catalog_levels",
+    "l": "levels",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/catalog.ts"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_catalog_photos",
+    "l": "photos",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/catalog.ts"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_catalog_teacherphotos",
+    "l": "teacherPhotos",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/catalog.ts"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_catalog_teachers",
+    "l": "teachers",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/catalog.ts"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_discover",
+    "l": "Discover.tsx",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/Discover.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_model",
+    "l": "model.ts",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/model.ts"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_model_empty",
+    "l": "empty",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/model.ts"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_model_skills",
+    "l": "skills",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/model.ts"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_model_writes",
+    "l": "writes",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/model.ts"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_mybookings",
+    "l": "MyBookings.tsx",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/MyBookings.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_mybookings_done",
+    "l": "done",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/MyBookings.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_setup",
+    "l": "Setup.tsx",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/Setup.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_ui",
+    "l": "ui.tsx",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/ui.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_ui_blue",
+    "l": "blue",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/ui.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_ui_center",
+    "l": "center",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/ui.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_ui_muted",
+    "l": "muted",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/ui.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_ui_navy",
+    "l": "navy",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/ui.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_ui_pad",
+    "l": "pad",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/ui.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_ui_row",
+    "l": "row",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/ui.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_ui_spread",
+    "l": "spread",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/ui.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_ui_w",
+    "l": "w",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/ui.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_ui_white",
+    "l": "white",
+    "c": 0,
+    "f": "apps/mobile/src/walkthrough/ui.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_appearance",
+    "l": "archived/appearance.tsx",
+    "c": 1,
+    "f": "apps/mobile/src/archived/appearance.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_appearance_styles",
+    "l": "styles",
+    "c": 1,
+    "f": "apps/mobile/src/archived/appearance.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_appearance_themes",
+    "l": "THEMES",
+    "c": 1,
+    "f": "apps/mobile/src/archived/appearance.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_auth_sign_up",
+    "l": "archived/(auth)/sign-up.tsx",
+    "c": 1,
+    "f": "apps/mobile/src/archived/(auth)/sign-up.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_auth_sign_up_styles",
+    "l": "styles",
+    "c": 1,
+    "f": "apps/mobile/src/archived/(auth)/sign-up.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_auth_verify",
+    "l": "archived/(auth)/verify.tsx",
+    "c": 1,
+    "f": "apps/mobile/src/archived/(auth)/verify.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_auth_verify_styles",
+    "l": "styles",
+    "c": 1,
+    "f": "apps/mobile/src/archived/(auth)/verify.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_auth_welcome",
+    "l": "archived/(auth)/welcome.tsx",
+    "c": 1,
+    "f": "apps/mobile/src/archived/(auth)/welcome.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_auth_welcome_styles",
+    "l": "styles",
+    "c": 1,
+    "f": "apps/mobile/src/archived/(auth)/welcome.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_cancel_ref",
+    "l": "cancel/[ref].tsx",
+    "c": 1,
+    "f": "apps/mobile/src/archived/cancel/[ref].tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_cancel_ref_reasons",
+    "l": "REASONS",
+    "c": 1,
+    "f": "apps/mobile/src/archived/cancel/[ref].tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_cancel_ref_styles",
+    "l": "styles",
+    "c": 1,
+    "f": "apps/mobile/src/archived/cancel/[ref].tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_confirmed_ref",
+    "l": "confirmed/[ref].tsx",
+    "c": 1,
+    "f": "apps/mobile/src/archived/confirmed/[ref].tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_confirmed_ref_styles",
+    "l": "styles",
+    "c": 1,
+    "f": "apps/mobile/src/archived/confirmed/[ref].tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_credit",
+    "l": "archived/credit.tsx",
+    "c": 1,
+    "f": "apps/mobile/src/archived/credit.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_credit_styles",
+    "l": "styles",
+    "c": 1,
+    "f": "apps/mobile/src/archived/credit.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_demo_checkout",
+    "l": "archived/demo-checkout.tsx",
+    "c": 1,
+    "f": "apps/mobile/src/archived/demo-checkout.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_demo_checkout_styles",
+    "l": "styles",
+    "c": 1,
+    "f": "apps/mobile/src/archived/demo-checkout.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_favourites",
+    "l": "archived/favourites.tsx",
+    "c": 1,
+    "f": "apps/mobile/src/archived/favourites.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_favourites_styles",
+    "l": "styles",
+    "c": 1,
+    "f": "apps/mobile/src/archived/favourites.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_gallery_sheet",
+    "l": "archived/gallery-sheet.tsx",
+    "c": 1,
+    "f": "apps/mobile/src/archived/gallery-sheet.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_gallery_sheet_styles",
+    "l": "styles",
+    "c": 1,
+    "f": "apps/mobile/src/archived/gallery-sheet.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_instructor_id",
+    "l": "instructor/[id].tsx",
+    "c": 1,
+    "f": "apps/mobile/src/archived/instructor/[id].tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_instructor_id_styles",
+    "l": "styles",
+    "c": 1,
+    "f": "apps/mobile/src/archived/instructor/[id].tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_language",
+    "l": "archived/language.tsx",
+    "c": 1,
+    "f": "apps/mobile/src/archived/language.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_language_langs",
+    "l": "LANGS",
+    "c": 1,
+    "f": "apps/mobile/src/archived/language.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_language_styles",
+    "l": "styles",
+    "c": 1,
+    "f": "apps/mobile/src/archived/language.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_rate_ref",
+    "l": "rate/[ref].tsx",
+    "c": 1,
+    "f": "apps/mobile/src/archived/rate/[ref].tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_rate_ref_styles",
+    "l": "styles",
+    "c": 1,
+    "f": "apps/mobile/src/archived/rate/[ref].tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_remind_ref",
+    "l": "remind/[ref].tsx",
+    "c": 1,
+    "f": "apps/mobile/src/archived/remind/[ref].tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_remind_ref_styles",
+    "l": "styles",
+    "c": 1,
+    "f": "apps/mobile/src/archived/remind/[ref].tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_reschedule_ref",
+    "l": "reschedule/[ref].tsx",
+    "c": 1,
+    "f": "apps/mobile/src/archived/reschedule/[ref].tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_reschedule_ref_styles",
+    "l": "styles",
+    "c": 1,
+    "f": "apps/mobile/src/archived/reschedule/[ref].tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_sign_out",
+    "l": "archived/sign-out.tsx",
+    "c": 1,
+    "f": "apps/mobile/src/archived/sign-out.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_sign_out_styles",
+    "l": "styles",
+    "c": 1,
+    "f": "apps/mobile/src/archived/sign-out.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_sort",
+    "l": "archived/sort.tsx",
+    "c": 1,
+    "f": "apps/mobile/src/archived/sort.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_sort_sorts",
+    "l": "SORTS",
+    "c": 1,
+    "f": "apps/mobile/src/archived/sort.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_sort_styles",
+    "l": "styles",
+    "c": 1,
+    "f": "apps/mobile/src/archived/sort.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_tabs_messages",
+    "l": "archived/(tabs)/messages.tsx",
+    "c": 1,
+    "f": "apps/mobile/src/archived/(tabs)/messages.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_tabs_messages_styles",
+    "l": "styles",
+    "c": 1,
+    "f": "apps/mobile/src/archived/(tabs)/messages.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_tabs_profile",
+    "l": "archived/(tabs)/profile.tsx",
+    "c": 1,
+    "f": "apps/mobile/src/archived/(tabs)/profile.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_tabs_profile_styles",
+    "l": "styles",
+    "c": 1,
+    "f": "apps/mobile/src/archived/(tabs)/profile.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_chat_threadid",
+    "l": "archived/chat/[threadId].tsx",
+    "c": 10,
+    "f": "apps/mobile/src/archived/chat/[threadId].tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_chat_threadid_styles",
+    "l": "styles",
+    "c": 10,
+    "f": "apps/mobile/src/archived/chat/[threadId].tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_tabs_layout",
+    "l": "(tabs)/_layout.tsx",
+    "c": 10,
+    "f": "apps/mobile/src/archived/(tabs)/_layout.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_tabs_layout_instructor_tabs",
+    "l": "INSTRUCTOR_TABS",
+    "c": 10,
+    "f": "apps/mobile/src/archived/(tabs)/_layout.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_tabs_layout_order",
+    "l": "ORDER",
+    "c": 10,
+    "f": "apps/mobile/src/archived/(tabs)/_layout.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_tabs_layout_route",
+    "l": "ROUTE",
+    "c": 10,
+    "f": "apps/mobile/src/archived/(tabs)/_layout.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_onboarding_categories",
+    "l": "archived/(onboarding)/categories.tsx",
+    "c": 13,
+    "f": "apps/mobile/src/archived/(onboarding)/categories.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_onboarding_categories_styles",
+    "l": "styles",
+    "c": 13,
+    "f": "apps/mobile/src/archived/(onboarding)/categories.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_onboarding_interests",
+    "l": "archived/(onboarding)/interests.tsx",
+    "c": 13,
+    "f": "apps/mobile/src/archived/(onboarding)/interests.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_onboarding_interests_styles",
+    "l": "styles",
+    "c": 13,
+    "f": "apps/mobile/src/archived/(onboarding)/interests.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_onboarding_levels",
+    "l": "archived/(onboarding)/levels.tsx",
+    "c": 13,
+    "f": "apps/mobile/src/archived/(onboarding)/levels.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_onboarding_levels_styles",
+    "l": "styles",
+    "c": 13,
+    "f": "apps/mobile/src/archived/(onboarding)/levels.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_preferences",
+    "l": "archived/preferences.tsx",
+    "c": 13,
+    "f": "apps/mobile/src/archived/preferences.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_preferences_styles",
+    "l": "styles",
+    "c": 13,
+    "f": "apps/mobile/src/archived/preferences.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_tabs_index",
+    "l": "(tabs)/index.tsx",
+    "c": 2,
+    "f": "apps/mobile/src/archived/(tabs)/index.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_tabs_index_styles",
+    "l": "styles",
+    "c": 2,
+    "f": "apps/mobile/src/archived/(tabs)/index.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_layout_faces",
+    "l": "faces",
+    "c": 21,
+    "f": "apps/mobile/src/app/_layout.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_layout",
+    "l": "archived/_layout.tsx",
+    "c": 21,
+    "f": "apps/mobile/src/archived/_layout.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_layout_brand_fonts",
+    "l": "BRAND_FONTS",
+    "c": 21,
+    "f": "apps/mobile/src/archived/_layout.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_layout_styles",
+    "l": "styles",
+    "c": 21,
+    "f": "apps/mobile/src/archived/_layout.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_filters",
+    "l": "archived/filters.tsx",
+    "c": 22,
+    "f": "apps/mobile/src/archived/filters.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_filters_styles",
+    "l": "styles",
+    "c": 22,
+    "f": "apps/mobile/src/archived/filters.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_filters_when",
+    "l": "WHEN",
+    "c": 22,
+    "f": "apps/mobile/src/archived/filters.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_gallery",
+    "l": "archived/gallery.tsx",
+    "c": 30,
+    "f": "apps/mobile/src/archived/gallery.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_onboarding_who_where",
+    "l": "archived/(onboarding)/who-where.tsx",
+    "c": 34,
+    "f": "apps/mobile/src/archived/(onboarding)/who-where.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_onboarding_who_where_area_order",
+    "l": "AREA_ORDER",
+    "c": 34,
+    "f": "apps/mobile/src/archived/(onboarding)/who-where.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_onboarding_who_where_prefs",
+    "l": "PREFS",
+    "c": 34,
+    "f": "apps/mobile/src/archived/(onboarding)/who-where.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_onboarding_who_where_styles",
+    "l": "styles",
+    "c": 34,
+    "f": "apps/mobile/src/archived/(onboarding)/who-where.tsx"
+   },
+   {
+    "id": "apps_mobile_src_data_auth_test_mockparams",
+    "l": "mockParams",
+    "c": 36,
+    "f": "apps/mobile/src/data/auth.test.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_booking_ref",
+    "l": "booking/[ref].tsx",
+    "c": 7,
+    "f": "apps/mobile/src/archived/booking/[ref].tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_booking_ref_styles",
+    "l": "styles",
+    "c": 7,
+    "f": "apps/mobile/src/archived/booking/[ref].tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_bookings_filter",
+    "l": "archived/bookings-filter.tsx",
+    "c": 7,
+    "f": "apps/mobile/src/archived/bookings-filter.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_bookings_filter_kinds",
+    "l": "KINDS",
+    "c": 7,
+    "f": "apps/mobile/src/archived/bookings-filter.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_bookings_filter_styles",
+    "l": "styles",
+    "c": 7,
+    "f": "apps/mobile/src/archived/bookings-filter.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_bookings_filter_times",
+    "l": "TIMES",
+    "c": 7,
+    "f": "apps/mobile/src/archived/bookings-filter.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_tabs_bookings",
+    "l": "archived/(tabs)/bookings.tsx",
+    "c": 7,
+    "f": "apps/mobile/src/archived/(tabs)/bookings.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_tabs_bookings_styles",
+    "l": "styles",
+    "c": 7,
+    "f": "apps/mobile/src/archived/(tabs)/bookings.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_tabs_bookings_tabs",
+    "l": "TABS",
+    "c": 7,
+    "f": "apps/mobile/src/archived/(tabs)/bookings.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_auth_layout",
+    "l": "(auth)/_layout.tsx",
+    "c": 79,
+    "f": "apps/mobile/src/archived/(auth)/_layout.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_auth_layout_unstable_settings",
+    "l": "unstable_settings",
+    "c": 79,
+    "f": "apps/mobile/src/archived/(auth)/_layout.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_tabs_explore",
+    "l": "archived/(tabs)/explore.tsx",
+    "c": 8,
+    "f": "apps/mobile/src/archived/(tabs)/explore.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_tabs_explore_styles",
+    "l": "styles",
+    "c": 8,
+    "f": "apps/mobile/src/archived/(tabs)/explore.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_onboarding_layout",
+    "l": "(onboarding)/_layout.tsx",
+    "c": 80,
+    "f": "apps/mobile/src/archived/(onboarding)/_layout.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_onboarding_layout_unstable_settings",
+    "l": "unstable_settings",
+    "c": 80,
+    "f": "apps/mobile/src/archived/(onboarding)/_layout.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_book_offeringid",
+    "l": "archived/book/[offeringId].tsx",
+    "c": 9,
+    "f": "apps/mobile/src/archived/book/[offeringId].tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_book_offeringid_styles",
+    "l": "styles",
+    "c": 9,
+    "f": "apps/mobile/src/archived/book/[offeringId].tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_review",
+    "l": "archived/review.tsx",
+    "c": 9,
+    "f": "apps/mobile/src/archived/review.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_review_styles",
+    "l": "styles",
+    "c": 9,
+    "f": "apps/mobile/src/archived/review.tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_workshop_id",
+    "l": "workshop/[id].tsx",
+    "c": 9,
+    "f": "apps/mobile/src/archived/workshop/[id].tsx"
+   },
+   {
+    "id": "apps_mobile_src_archived_workshop_id_styles",
+    "l": "styles",
+    "c": 9,
+    "f": "apps/mobile/src/archived/workshop/[id].tsx"
+   },
+   {
+    "id": "claude_navy_leads",
+    "l": "Navy leads: primary buttons and links navy, Process Blue for marks only",
+    "c": 0,
+    "f": "CLAUDE.md"
+   },
+   {
+    "id": "claude_walkthrough_rules",
+    "l": "Walkthrough rules (D86-D89): navy leads, build from walkthrough/ui pieces, stamp()/when() dates, no dead ends",
+    "c": 0,
+    "f": "CLAUDE.md"
+   },
+   {
+    "id": "claude_web_visual_check",
+    "l": "Visual check on web (EXPO_PUBLIC_E2E=1 expo start --web, react-native-web installed --no-save, never committed)",
+    "c": 0,
+    "f": "CLAUDE.md"
+   },
+   {
+    "id": "docs_brand_walkthrough_look",
+    "l": "Walkthrough look (light mode, white surfaces, navy #001e43 text and buttons, Process Blue #0082cb accents, 6.2cqw padding, pills)",
+    "c": 0,
+    "f": "docs/BRAND.md"
+   },
+   {
+    "id": "docs_decisions_archived_journeys",
+    "l": "Archived journeys (apps/mobile/src/archived, outside the router)",
+    "c": 0,
+    "f": "docs/DECISIONS.md"
+   },
+   {
+    "id": "docs_decisions_instructor_initials",
+    "l": "Navy initials for real instructors (never a stock face)",
+    "c": 0,
+    "f": "docs/DECISIONS.md"
+   },
+   {
+    "id": "docs_decisions_khatwa_html_walkthrough",
+    "l": "Khatwa.html phone walkthrough (active mobile reference)",
+    "c": 0,
+    "f": "docs/DECISIONS.md"
+   },
+   {
+    "id": "docs_decisions_unbookable_catalogue_items",
+    "l": "Unbookable catalogue items (\"No dates yet\" / \"Not taking bookings yet\")",
+    "c": 0,
+    "f": "docs/DECISIONS.md"
+   },
+   {
+    "id": "docs_prototype_transition_active_flow",
+    "l": "Active flow (Welcome, Interests, Levels, Format, Learning profile, dock, search, one-seat schedule)",
+    "c": 0,
+    "f": "docs/PROTOTYPE_TRANSITION.md"
+   },
+   {
+    "id": "docs_prototype_transition_data_boundaries",
+    "l": "Data boundaries (catalogue from the supplied file, live offerings by skill and format, first workshop per skill)",
+    "c": 0,
+    "f": "docs/PROTOTYPE_TRANSITION.md"
+   },
+   {
+    "id": "docs_prototype_transition_device_storage_profile",
+    "l": "Learning profile and saved skills in device storage (learning_profile migration for sync)",
+    "c": 0,
+    "f": "docs/PROTOTYPE_TRANSITION.md"
+   },
+   {
+    "id": "docs_prototype_transition_real_checkout_at_review",
+    "l": "Review booking uses existing sign-in and Supabase checkout instead of demo confirmation",
+    "c": 0,
+    "f": "docs/PROTOTYPE_TRANSITION.md"
+   },
+   {
+    "id": "docs_prototype_transition_restored_journeys",
+    "l": "Restored account and booking journeys (My account, sign-out, My bookings, pay outstanding, reschedule, cancel)",
+    "c": 0,
+    "f": "docs/PROTOTYPE_TRANSITION.md"
+   },
+   {
+    "id": "docs_prototype_transition_retained_journeys",
+    "l": "Journeys retained for later (archived routes table)",
+    "c": 0,
+    "f": "docs/PROTOTYPE_TRANSITION.md"
+   },
+   {
+    "id": "docs_prototype_transition_ux_pass",
+    "l": "UX pass (D89): end-to-end journeys against the hosted project",
+    "c": 0,
+    "f": "docs/PROTOTYPE_TRANSITION.md"
+   },
+   {
+    "id": "apps_mobile_e2e_walkthrough",
+    "l": "Walkthrough e2e journey (Maestro): setup, Saved, book Wheel-throwing taster at 11:00, sign in, pay, confirmed",
+    "c": 0,
+    "f": "apps/mobile/e2e/walkthrough.yaml"
+   },
+   {
+    "id": "docs_prototype_transition",
+    "l": "Khatwa mobile transition (docs/PROTOTYPE_TRANSITION.md)",
+    "c": 0,
+    "f": "docs/PROTOTYPE_TRANSITION.md"
+   },
+   {
+    "id": "docs_decisions_d86",
+    "l": "D86: Native mobile screens follow Khatwa.html (All Round Gothic kept; existing OTP and checkout restyled at review; omitted journeys archived and listed in PROTOTYPE_TRANSITION)",
+    "c": 0,
+    "f": "docs/DECISIONS.md"
+   },
+   {
+    "id": "docs_decisions_d88",
+    "l": "D88: Restore sign-in, account, sign-out, booking history and details, cancellation, rescheduling and outstanding payments with native walkthrough components",
+    "c": 0,
+    "f": "docs/DECISIONS.md"
+   },
+   {
+    "id": "docs_decisions_d89",
+    "l": "D89: Walkthrough UX pass (Times day pills, Notice tick/cross, muted placeholders, stamp dates, unbookable catalogue items say so, real session and instructor named, initials for real instructors)",
+    "c": 0,
+    "f": "docs/DECISIONS.md"
+   },
+   {
+    "id": "docs_decisions_d87",
+    "l": "D87: Restore the blue launch screen and D83 animation; Learning profile without Home button; native level sliders under custom artwork; dock remounts on return",
+    "c": 3,
+    "f": "docs/DECISIONS.md"
+   }
+  ],
+  "removed": [
+   {
+    "id": "apps_mobile_src_app_tabs_bookings_tab",
+    "l": "Tab",
+    "c": 19,
+    "f": "apps/mobile/src/app/(tabs)/bookings.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_onboarding_who_where_pref",
+    "l": "Pref",
+    "c": 29,
+    "f": "apps/mobile/src/app/(onboarding)/who-where.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_credit_tfn",
+    "l": "TFn",
+    "c": 54,
+    "f": "apps/mobile/src/app/credit.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_tabs_explore_explore",
+    "l": "Explore()",
+    "c": 0,
+    "f": "apps/mobile/src/app/(tabs)/explore.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_gallery_sheet_gallerysheet",
+    "l": "GallerySheet()",
+    "c": 1,
+    "f": "apps/mobile/src/app/gallery-sheet.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_bookings_filter_bookingsfilter",
+    "l": "BookingsFilter()",
+    "c": 10,
+    "f": "apps/mobile/src/app/bookings-filter.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_cancel_ref_cancelsheet",
+    "l": "CancelSheet()",
+    "c": 10,
+    "f": "apps/mobile/src/app/cancel/[ref].tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_filters_filterssheet",
+    "l": "FiltersSheet()",
+    "c": 12,
+    "f": "apps/mobile/src/app/filters.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_sort_sortsheet",
+    "l": "SortSheet()",
+    "c": 12,
+    "f": "apps/mobile/src/app/sort.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_remind_ref_remindsheet",
+    "l": "RemindSheet()",
+    "c": 13,
+    "f": "apps/mobile/src/app/remind/[ref].tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_booking_ref_bookingdetail",
+    "l": "BookingDetail()",
+    "c": 19,
+    "f": "apps/mobile/src/app/booking/[ref].tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_confirmed_ref_confirmed",
+    "l": "Confirmed()",
+    "c": 19,
+    "f": "apps/mobile/src/app/confirmed/[ref].tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_rate_ref_ratesheet",
+    "l": "RateSheet()",
+    "c": 19,
+    "f": "apps/mobile/src/app/rate/[ref].tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_tabs_bookings_bookings",
+    "l": "Bookings()",
+    "c": 19,
+    "f": "apps/mobile/src/app/(tabs)/bookings.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_tabs_index_home",
+    "l": "Home()",
+    "c": 20,
+    "f": "apps/mobile/src/app/(tabs)/index.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_layout_apptoast",
+    "l": "AppToast()",
+    "c": 28,
+    "f": "apps/mobile/src/app/_layout.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_layout_rootlayout",
+    "l": "RootLayout()",
+    "c": 28,
+    "f": "apps/mobile/src/app/_layout.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_layout_rootnavigator",
+    "l": "RootNavigator()",
+    "c": 28,
+    "f": "apps/mobile/src/app/_layout.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_onboarding_categories_categories",
+    "l": "Categories()",
+    "c": 38,
+    "f": "apps/mobile/src/app/(onboarding)/categories.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_onboarding_interests_interests",
+    "l": "Interests()",
+    "c": 38,
+    "f": "apps/mobile/src/app/(onboarding)/interests.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_onboarding_levels_levels",
+    "l": "Levels()",
+    "c": 38,
+    "f": "apps/mobile/src/app/(onboarding)/levels.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_auth_sign_up_signup",
+    "l": "SignUp()",
+    "c": 4,
+    "f": "apps/mobile/src/app/(auth)/sign-up.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_auth_sign_up_signup_submit",
+    "l": "submit()",
+    "c": 4,
+    "f": "apps/mobile/src/app/(auth)/sign-up.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_auth_welcome_welcome",
+    "l": "Welcome()",
+    "c": 4,
+    "f": "apps/mobile/src/app/(auth)/welcome.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_demo_checkout_democheckout",
+    "l": "DemoCheckout()",
+    "c": 4,
+    "f": "apps/mobile/src/app/demo-checkout.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_instructor_id_instructorprofile",
+    "l": "InstructorProfile()",
+    "c": 4,
+    "f": "apps/mobile/src/app/instructor/[id].tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_onboarding_who_where_whowherescreen",
+    "l": "WhoWhereScreen()",
+    "c": 4,
+    "f": "apps/mobile/src/app/(onboarding)/who-where.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_preferences_preferences",
+    "l": "Preferences()",
+    "c": 4,
+    "f": "apps/mobile/src/app/preferences.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_reschedule_ref_reschedule",
+    "l": "Reschedule()",
+    "c": 4,
+    "f": "apps/mobile/src/app/reschedule/[ref].tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_review_review",
+    "l": "Review()",
+    "c": 4,
+    "f": "apps/mobile/src/app/review.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_sign_out_signoutsheet",
+    "l": "SignOutSheet()",
+    "c": 4,
+    "f": "apps/mobile/src/app/sign-out.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_workshop_id_workshop",
+    "l": "Workshop()",
+    "c": 4,
+    "f": "apps/mobile/src/app/workshop/[id].tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_favourites_favourites",
+    "l": "Favourites()",
+    "c": 47,
+    "f": "apps/mobile/src/app/favourites.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_chat_threadid_chat",
+    "l": "Chat()",
+    "c": 5,
+    "f": "apps/mobile/src/app/chat/[threadId].tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_tabs_layout_tabslayout",
+    "l": "TabsLayout()",
+    "c": 5,
+    "f": "apps/mobile/src/app/(tabs)/_layout.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_book_offeringid_book",
+    "l": "Book()",
+    "c": 50,
+    "f": "apps/mobile/src/app/book/[offeringId].tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_credit_credithistory",
+    "l": "CreditHistory()",
+    "c": 54,
+    "f": "apps/mobile/src/app/credit.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_credit_creditsubtitle",
+    "l": "creditSubtitle()",
+    "c": 54,
+    "f": "apps/mobile/src/app/credit.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_credit_credittitle",
+    "l": "creditTitle()",
+    "c": 54,
+    "f": "apps/mobile/src/app/credit.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_tabs_profile_profile",
+    "l": "Profile()",
+    "c": 54,
+    "f": "apps/mobile/src/app/(tabs)/profile.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_tabs_messages_messages",
+    "l": "Messages()",
+    "c": 55,
+    "f": "apps/mobile/src/app/(tabs)/messages.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_appearance_appearancesheet",
+    "l": "AppearanceSheet()",
+    "c": 6,
+    "f": "apps/mobile/src/app/appearance.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_auth_verify_clock",
+    "l": "clock()",
+    "c": 6,
+    "f": "apps/mobile/src/app/(auth)/verify.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_auth_verify_verify",
+    "l": "Verify()",
+    "c": 6,
+    "f": "apps/mobile/src/app/(auth)/verify.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_auth_verify_verify_onchange",
+    "l": "onChange()",
+    "c": 6,
+    "f": "apps/mobile/src/app/(auth)/verify.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_auth_verify_verify_resend",
+    "l": "resend()",
+    "c": 6,
+    "f": "apps/mobile/src/app/(auth)/verify.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_language_languagesheet",
+    "l": "LanguageSheet()",
+    "c": 6,
+    "f": "apps/mobile/src/app/language.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_auth_layout_authlayout",
+    "l": "AuthLayout()",
+    "c": 63,
+    "f": "apps/mobile/src/app/(auth)/_layout.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_gallery_galleryroute",
+    "l": "GalleryRoute()",
+    "c": 63,
+    "f": "apps/mobile/src/app/gallery.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_onboarding_layout_onboardinglayout",
+    "l": "OnboardingLayout()",
+    "c": 63,
+    "f": "apps/mobile/src/app/(onboarding)/_layout.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_tabs_explore",
+    "l": "explore.tsx",
+    "c": 0,
+    "f": "apps/mobile/src/app/(tabs)/explore.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_tabs_explore_styles",
+    "l": "styles",
+    "c": 0,
+    "f": "apps/mobile/src/app/(tabs)/explore.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_gallery_sheet",
+    "l": "gallery-sheet.tsx",
+    "c": 1,
+    "f": "apps/mobile/src/app/gallery-sheet.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_gallery_sheet_styles",
+    "l": "styles",
+    "c": 1,
+    "f": "apps/mobile/src/app/gallery-sheet.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_tabs_profile",
+    "l": "profile.tsx",
+    "c": 1,
+    "f": "apps/mobile/src/app/(tabs)/profile.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_tabs_profile_styles",
+    "l": "styles",
+    "c": 1,
+    "f": "apps/mobile/src/app/(tabs)/profile.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_bookings_filter",
+    "l": "bookings-filter.tsx",
+    "c": 10,
+    "f": "apps/mobile/src/app/bookings-filter.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_bookings_filter_kinds",
+    "l": "KINDS",
+    "c": 10,
+    "f": "apps/mobile/src/app/bookings-filter.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_bookings_filter_styles",
+    "l": "styles",
+    "c": 10,
+    "f": "apps/mobile/src/app/bookings-filter.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_bookings_filter_times",
+    "l": "TIMES",
+    "c": 10,
+    "f": "apps/mobile/src/app/bookings-filter.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_cancel_ref",
+    "l": "cancel/[ref].tsx",
+    "c": 10,
+    "f": "apps/mobile/src/app/cancel/[ref].tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_cancel_ref_reasons",
+    "l": "REASONS",
+    "c": 10,
+    "f": "apps/mobile/src/app/cancel/[ref].tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_cancel_ref_styles",
+    "l": "styles",
+    "c": 10,
+    "f": "apps/mobile/src/app/cancel/[ref].tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_filters",
+    "l": "filters.tsx",
+    "c": 12,
+    "f": "apps/mobile/src/app/filters.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_filters_styles",
+    "l": "styles",
+    "c": 12,
+    "f": "apps/mobile/src/app/filters.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_filters_when",
+    "l": "WHEN",
+    "c": 12,
+    "f": "apps/mobile/src/app/filters.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_sort",
+    "l": "sort.tsx",
+    "c": 12,
+    "f": "apps/mobile/src/app/sort.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_sort_sorts",
+    "l": "SORTS",
+    "c": 12,
+    "f": "apps/mobile/src/app/sort.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_sort_styles",
+    "l": "styles",
+    "c": 12,
+    "f": "apps/mobile/src/app/sort.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_remind_ref",
+    "l": "remind/[ref].tsx",
+    "c": 13,
+    "f": "apps/mobile/src/app/remind/[ref].tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_remind_ref_styles",
+    "l": "styles",
+    "c": 13,
+    "f": "apps/mobile/src/app/remind/[ref].tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_booking_ref",
+    "l": "booking/[ref].tsx",
+    "c": 19,
+    "f": "apps/mobile/src/app/booking/[ref].tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_booking_ref_styles",
+    "l": "styles",
+    "c": 19,
+    "f": "apps/mobile/src/app/booking/[ref].tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_tabs_bookings",
+    "l": "bookings.tsx",
+    "c": 19,
+    "f": "apps/mobile/src/app/(tabs)/bookings.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_tabs_bookings_styles",
+    "l": "styles",
+    "c": 19,
+    "f": "apps/mobile/src/app/(tabs)/bookings.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_tabs_bookings_tabs",
+    "l": "TABS",
+    "c": 19,
+    "f": "apps/mobile/src/app/(tabs)/bookings.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_review",
+    "l": "review.tsx",
+    "c": 2,
+    "f": "apps/mobile/src/app/review.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_review_styles",
+    "l": "styles",
+    "c": 2,
+    "f": "apps/mobile/src/app/review.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_tabs_index",
+    "l": "index.tsx",
+    "c": 20,
+    "f": "apps/mobile/src/app/(tabs)/index.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_tabs_index_styles",
+    "l": "styles",
+    "c": 20,
+    "f": "apps/mobile/src/app/(tabs)/index.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_tabs_messages",
+    "l": "messages.tsx",
+    "c": 25,
+    "f": "apps/mobile/src/app/(tabs)/messages.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_tabs_messages_styles",
+    "l": "styles",
+    "c": 25,
+    "f": "apps/mobile/src/app/(tabs)/messages.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_layout_brand_fonts",
+    "l": "BRAND_FONTS",
+    "c": 28,
+    "f": "apps/mobile/src/app/_layout.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_layout_styles",
+    "l": "styles",
+    "c": 28,
+    "f": "apps/mobile/src/app/_layout.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_onboarding_who_where",
+    "l": "who-where.tsx",
+    "c": 29,
+    "f": "apps/mobile/src/app/(onboarding)/who-where.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_onboarding_who_where_area_order",
+    "l": "AREA_ORDER",
+    "c": 29,
+    "f": "apps/mobile/src/app/(onboarding)/who-where.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_onboarding_who_where_prefs",
+    "l": "PREFS",
+    "c": 29,
+    "f": "apps/mobile/src/app/(onboarding)/who-where.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_onboarding_who_where_styles",
+    "l": "styles",
+    "c": 29,
+    "f": "apps/mobile/src/app/(onboarding)/who-where.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_onboarding_categories",
+    "l": "categories.tsx",
+    "c": 38,
+    "f": "apps/mobile/src/app/(onboarding)/categories.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_onboarding_categories_styles",
+    "l": "styles",
+    "c": 38,
+    "f": "apps/mobile/src/app/(onboarding)/categories.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_onboarding_interests",
+    "l": "interests.tsx",
+    "c": 38,
+    "f": "apps/mobile/src/app/(onboarding)/interests.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_onboarding_interests_styles",
+    "l": "styles",
+    "c": 38,
+    "f": "apps/mobile/src/app/(onboarding)/interests.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_onboarding_levels",
+    "l": "levels.tsx",
+    "c": 38,
+    "f": "apps/mobile/src/app/(onboarding)/levels.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_onboarding_levels_styles",
+    "l": "styles",
+    "c": 38,
+    "f": "apps/mobile/src/app/(onboarding)/levels.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_book_offeringid",
+    "l": "[offeringId].tsx",
+    "c": 4,
+    "f": "apps/mobile/src/app/book/[offeringId].tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_book_offeringid_styles",
+    "l": "styles",
+    "c": 4,
+    "f": "apps/mobile/src/app/book/[offeringId].tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_reschedule_ref",
+    "l": "reschedule/[ref].tsx",
+    "c": 4,
+    "f": "apps/mobile/src/app/reschedule/[ref].tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_reschedule_ref_styles",
+    "l": "styles",
+    "c": 4,
+    "f": "apps/mobile/src/app/reschedule/[ref].tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_workshop_id",
+    "l": "workshop/[id].tsx",
+    "c": 4,
+    "f": "apps/mobile/src/app/workshop/[id].tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_workshop_id_styles",
+    "l": "styles",
+    "c": 4,
+    "f": "apps/mobile/src/app/workshop/[id].tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_chat_threadid",
+    "l": "[threadId].tsx",
+    "c": 5,
+    "f": "apps/mobile/src/app/chat/[threadId].tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_chat_threadid_styles",
+    "l": "styles",
+    "c": 5,
+    "f": "apps/mobile/src/app/chat/[threadId].tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_tabs_layout",
+    "l": "(tabs)/_layout.tsx",
+    "c": 5,
+    "f": "apps/mobile/src/app/(tabs)/_layout.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_tabs_layout_instructor_tabs",
+    "l": "INSTRUCTOR_TABS",
+    "c": 5,
+    "f": "apps/mobile/src/app/(tabs)/_layout.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_tabs_layout_order",
+    "l": "ORDER",
+    "c": 5,
+    "f": "apps/mobile/src/app/(tabs)/_layout.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_tabs_layout_route",
+    "l": "ROUTE",
+    "c": 5,
+    "f": "apps/mobile/src/app/(tabs)/_layout.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_auth_sign_up",
+    "l": "sign-up.tsx",
+    "c": 53,
+    "f": "apps/mobile/src/app/(auth)/sign-up.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_auth_sign_up_styles",
+    "l": "styles",
+    "c": 53,
+    "f": "apps/mobile/src/app/(auth)/sign-up.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_credit",
+    "l": "credit.tsx",
+    "c": 54,
+    "f": "apps/mobile/src/app/credit.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_credit_styles",
+    "l": "styles",
+    "c": 54,
+    "f": "apps/mobile/src/app/credit.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_appearance",
+    "l": "appearance.tsx",
+    "c": 6,
+    "f": "apps/mobile/src/app/appearance.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_appearance_styles",
+    "l": "styles",
+    "c": 6,
+    "f": "apps/mobile/src/app/appearance.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_appearance_themes",
+    "l": "THEMES",
+    "c": 6,
+    "f": "apps/mobile/src/app/appearance.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_auth_verify",
+    "l": "verify.tsx",
+    "c": 6,
+    "f": "apps/mobile/src/app/(auth)/verify.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_auth_verify_styles",
+    "l": "styles",
+    "c": 6,
+    "f": "apps/mobile/src/app/(auth)/verify.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_auth_welcome",
+    "l": "welcome.tsx",
+    "c": 6,
+    "f": "apps/mobile/src/app/(auth)/welcome.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_auth_welcome_styles",
+    "l": "styles",
+    "c": 6,
+    "f": "apps/mobile/src/app/(auth)/welcome.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_demo_checkout",
+    "l": "demo-checkout.tsx",
+    "c": 6,
+    "f": "apps/mobile/src/app/demo-checkout.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_demo_checkout_styles",
+    "l": "styles",
+    "c": 6,
+    "f": "apps/mobile/src/app/demo-checkout.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_favourites",
+    "l": "favourites.tsx",
+    "c": 6,
+    "f": "apps/mobile/src/app/favourites.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_favourites_styles",
+    "l": "styles",
+    "c": 6,
+    "f": "apps/mobile/src/app/favourites.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_language",
+    "l": "language.tsx",
+    "c": 6,
+    "f": "apps/mobile/src/app/language.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_language_langs",
+    "l": "LANGS",
+    "c": 6,
+    "f": "apps/mobile/src/app/language.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_language_styles",
+    "l": "styles",
+    "c": 6,
+    "f": "apps/mobile/src/app/language.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_rate_ref",
+    "l": "rate/[ref].tsx",
+    "c": 6,
+    "f": "apps/mobile/src/app/rate/[ref].tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_rate_ref_styles",
+    "l": "styles",
+    "c": 6,
+    "f": "apps/mobile/src/app/rate/[ref].tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_sign_out",
+    "l": "sign-out.tsx",
+    "c": 6,
+    "f": "apps/mobile/src/app/sign-out.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_sign_out_styles",
+    "l": "styles",
+    "c": 6,
+    "f": "apps/mobile/src/app/sign-out.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_auth_layout",
+    "l": "(auth)/_layout.tsx",
+    "c": 63,
+    "f": "apps/mobile/src/app/(auth)/_layout.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_auth_layout_unstable_settings",
+    "l": "unstable_settings",
+    "c": 63,
+    "f": "apps/mobile/src/app/(auth)/_layout.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_gallery",
+    "l": "gallery.tsx",
+    "c": 63,
+    "f": "apps/mobile/src/app/gallery.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_onboarding_layout",
+    "l": "(onboarding)/_layout.tsx",
+    "c": 63,
+    "f": "apps/mobile/src/app/(onboarding)/_layout.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_onboarding_layout_unstable_settings",
+    "l": "unstable_settings",
+    "c": 63,
+    "f": "apps/mobile/src/app/(onboarding)/_layout.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_preferences",
+    "l": "preferences.tsx",
+    "c": 66,
+    "f": "apps/mobile/src/app/preferences.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_preferences_styles",
+    "l": "styles",
+    "c": 66,
+    "f": "apps/mobile/src/app/preferences.tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_confirmed_ref",
+    "l": "confirmed/[ref].tsx",
+    "c": 9,
+    "f": "apps/mobile/src/app/confirmed/[ref].tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_confirmed_ref_styles",
+    "l": "styles",
+    "c": 9,
+    "f": "apps/mobile/src/app/confirmed/[ref].tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_instructor_id",
+    "l": "instructor/[id].tsx",
+    "c": 9,
+    "f": "apps/mobile/src/app/instructor/[id].tsx"
+   },
+   {
+    "id": "apps_mobile_src_app_instructor_id_styles",
+    "l": "styles",
+    "c": 9,
+    "f": "apps/mobile/src/app/instructor/[id].tsx"
+   }
+  ],
+  "linkDelta": 519,
+  "files": [
+   "CLAUDE.md",
+   "apps/mobile/e2e/walkthrough.yaml",
+   "apps/mobile/src/__tests__/booking-flow.test.tsx",
+   "apps/mobile/src/__tests__/manage.test.tsx",
+   "apps/mobile/src/app/(auth)/_layout.tsx",
+   "apps/mobile/src/app/(auth)/sign-up.tsx",
+   "apps/mobile/src/app/(auth)/verify.tsx",
+   "apps/mobile/src/app/(auth)/welcome.tsx",
+   "apps/mobile/src/app/(onboarding)/_layout.tsx",
+   "apps/mobile/src/app/(onboarding)/categories.tsx",
+   "apps/mobile/src/app/(onboarding)/interests.tsx",
+   "apps/mobile/src/app/(onboarding)/levels.tsx",
+   "apps/mobile/src/app/(onboarding)/who-where.tsx",
+   "apps/mobile/src/app/(tabs)/_layout.tsx",
+   "apps/mobile/src/app/(tabs)/bookings.tsx",
+   "apps/mobile/src/app/(tabs)/explore.tsx",
+   "apps/mobile/src/app/(tabs)/index.tsx",
+   "apps/mobile/src/app/(tabs)/messages.tsx",
+   "apps/mobile/src/app/(tabs)/profile.tsx",
+   "apps/mobile/src/app/_layout.tsx",
+   "apps/mobile/src/app/appearance.tsx",
+   "apps/mobile/src/app/book/[offeringId].tsx",
+   "apps/mobile/src/app/booking/[ref].tsx",
+   "apps/mobile/src/app/bookings-filter.tsx",
+   "apps/mobile/src/app/cancel/[ref].tsx",
+   "apps/mobile/src/app/chat/[threadId].tsx",
+   "apps/mobile/src/app/confirmed/[ref].tsx",
+   "apps/mobile/src/app/credit.tsx",
+   "apps/mobile/src/app/demo-checkout.tsx",
+   "apps/mobile/src/app/favourites.tsx",
+   "apps/mobile/src/app/filters.tsx",
+   "apps/mobile/src/app/gallery-sheet.tsx",
+   "apps/mobile/src/app/gallery.tsx",
+   "apps/mobile/src/app/index.tsx",
+   "apps/mobile/src/app/instructor/[id].tsx",
+   "apps/mobile/src/app/language.tsx",
+   "apps/mobile/src/app/preferences.tsx",
+   "apps/mobile/src/app/rate/[ref].tsx",
+   "apps/mobile/src/app/remind/[ref].tsx",
+   "apps/mobile/src/app/reschedule/[ref].tsx",
+   "apps/mobile/src/app/review.tsx",
+   "apps/mobile/src/app/sign-out.tsx",
+   "apps/mobile/src/app/sort.tsx",
+   "apps/mobile/src/app/workshop/[id].tsx",
+   "apps/mobile/src/archived/(auth)/_layout.tsx",
+   "apps/mobile/src/archived/(auth)/sign-up.tsx",
+   "apps/mobile/src/archived/(auth)/verify.tsx",
+   "apps/mobile/src/archived/(auth)/welcome.tsx",
+   "apps/mobile/src/archived/(onboarding)/_layout.tsx",
+   "apps/mobile/src/archived/(onboarding)/categories.tsx",
+   "apps/mobile/src/archived/(onboarding)/interests.tsx",
+   "apps/mobile/src/archived/(onboarding)/levels.tsx",
+   "apps/mobile/src/archived/(onboarding)/who-where.tsx",
+   "apps/mobile/src/archived/(tabs)/_layout.tsx",
+   "apps/mobile/src/archived/(tabs)/bookings.tsx",
+   "apps/mobile/src/archived/(tabs)/explore.tsx",
+   "apps/mobile/src/archived/(tabs)/index.tsx",
+   "apps/mobile/src/archived/(tabs)/messages.tsx",
+   "apps/mobile/src/archived/(tabs)/profile.tsx",
+   "apps/mobile/src/archived/_layout.tsx",
+   "apps/mobile/src/archived/appearance.tsx",
+   "apps/mobile/src/archived/book/[offeringId].tsx",
+   "apps/mobile/src/archived/booking/[ref].tsx",
+   "apps/mobile/src/archived/bookings-filter.tsx",
+   "apps/mobile/src/archived/cancel/[ref].tsx",
+   "apps/mobile/src/archived/chat/[threadId].tsx",
+   "apps/mobile/src/archived/confirmed/[ref].tsx",
+   "apps/mobile/src/archived/credit.tsx",
+   "apps/mobile/src/archived/demo-checkout.tsx",
+   "apps/mobile/src/archived/favourites.tsx",
+   "apps/mobile/src/archived/filters.tsx",
+   "apps/mobile/src/archived/gallery-sheet.tsx",
+   "apps/mobile/src/archived/gallery.tsx",
+   "apps/mobile/src/archived/instructor/[id].tsx",
+   "apps/mobile/src/archived/language.tsx",
+   "apps/mobile/src/archived/preferences.tsx",
+   "apps/mobile/src/archived/rate/[ref].tsx",
+   "apps/mobile/src/archived/remind/[ref].tsx",
+   "apps/mobile/src/archived/reschedule/[ref].tsx",
+   "apps/mobile/src/archived/review.tsx",
+   "apps/mobile/src/archived/sign-out.tsx",
+   "apps/mobile/src/archived/sort.tsx",
+   "apps/mobile/src/archived/workshop/[id].tsx",
+   "apps/mobile/src/data/auth.test.tsx",
+   "apps/mobile/src/walkthrough/Account.tsx",
+   "apps/mobile/src/walkthrough/Booking.tsx",
+   "apps/mobile/src/walkthrough/Discover.tsx",
+   "apps/mobile/src/walkthrough/MyBookings.tsx",
+   "apps/mobile/src/walkthrough/Setup.tsx",
+   "apps/mobile/src/walkthrough/catalog.ts",
+   "apps/mobile/src/walkthrough/model.ts",
+   "apps/mobile/src/walkthrough/ui.tsx",
+   "docs/BRAND.md",
+   "docs/DECISIONS.md",
+   "docs/PROTOTYPE_TRANSITION.md"
+  ]
+ },
+ {
   "at": "2026-12-16T14:09:38.254Z",
   "commit": "fe1de4e",
   "note": "Skip on every setup page ends the whole setup; flat status strip, plain back button, visible progress bar; test sign-in numbers extended",

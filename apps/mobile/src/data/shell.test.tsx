@@ -1,9 +1,9 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import '@/i18n';
-import Profile from '@/app/(tabs)/profile';
-import Appearance from '@/app/appearance';
-import Language from '@/app/language';
-import SignOut from '@/app/sign-out';
+import Profile from '@/archived/(tabs)/profile';
+import Appearance from '@/archived/appearance';
+import Language from '@/archived/language';
+import SignOut from '@/archived/sign-out';
 import { useSettings } from '@/theme/settings';
 
 jest.mock('expo-router', () => ({

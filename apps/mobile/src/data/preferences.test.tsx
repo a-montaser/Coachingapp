@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react-native';
 import '@/i18n';
-import Preferences from '@/app/preferences';
+import Preferences from '@/archived/preferences';
 import { useSettings } from '@/theme/settings';
 import { useOnboardingDraft } from './onboarding';
 

@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import '@/i18n';
-import Home from '@/app/(tabs)/index';
+import Home from '@/archived/(tabs)/index';
 import { useSettings, type Category } from '@/theme/settings';
 import {
   cairoDaysUntil,

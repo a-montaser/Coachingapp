@@ -1,8 +1,8 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import '@/i18n';
-import Explore from '@/app/(tabs)/explore';
-import Filters from '@/app/filters';
-import Sort from '@/app/sort';
+import Explore from '@/archived/(tabs)/explore';
+import Filters from '@/archived/filters';
+import Sort from '@/archived/sort';
 import { useSettings } from '@/theme/settings';
 import {
   DEFAULT_FILTERS,

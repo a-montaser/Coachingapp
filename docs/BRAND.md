@@ -1,8 +1,10 @@
 # Khatwa brand tokens
 
-The app's look comes only from the Khatwa brand book (`Branding files/Khatwa.pdf`, not in git) through the Khatwa Design System (https://claude.ai/artifact/LKFWK9qBEfa6A788b2XJEd). This file is the app's copy of that system's values, in the tables `packages/tokens/scripts/generate.ts` reads (`npm run tokens`). It replaces `docs/DESIGN_HANDOFF.md` §3 (DECISIONS D82). The token names stay the app's old ones so screens keep their code; the values are Khatwa's.
+The active app follows the supplied Khatwa.html mobile walkthrough. The React Native implementation lives in apps/mobile/src/walkthrough/. Keep All Round Gothic Book and Demi from §3.3 in place of Outfit. The wordmark and step mark are the supplied images.
 
-Rules from the book: three colours only (white, Process Blue `#0082cb`, navy `#001e43`); every other value below is a mix of those three. No gradients, shadows, glass or effects. Status has no colour of its own: it is a tint, an icon and words (owner, D82).
+The walkthrough uses light mode, white surfaces, navy #001e43 for text and primary buttons, and Process Blue #0082cb for accents. Use its container-relative sizing, 6.2cqw screen padding, pill controls, outlines, photo crops, transitions and reduced motion rules. Sign-in and payment reuse the same header, search field, choice rows, totals and footer.
+
+Use brand and label for navy, bg for white and gold for Process Blue. The tables below also support the archived native screens. Dark and semantic variants, fixed type sizes and legacy component dimensions remain available to those screens. Run npm run tokens after editing token tables.
 
 ### 3.1 Colour
 
@@ -16,8 +18,8 @@ Rules from the book: three colours only (white, Process Blue `#0082cb`, navy `#0
 | `label-3`          | `#8c9aaa`                | `#66788e`                | Disabled text and unavailable slots only                                                                                                                                |
 | `separator`        | `#e0e4e8`                | `#294261`                | DS `line`: card and list edges, row dividers, the tab bar edge                                                                                                          |
 | `control-border`   | `#7a8a9d`                | `#738398`                | DS `control-border`: outlines of fields, chips, secondary buttons, open time slots, the selected segment; switch off track                                              |
-| `brand`            | `#0064a2`                | `#59aedd`                | Solid selected and primary fills: blue 70% + navy 30% (white label 6.3:1); dark: blue 65% + white 35% (navy label 6.7:1)                                                |
-| `brand-text`       | `#0064a2`                | `#59aedd`                | Blue as text or icon: links, prices                                                                                                                                     |
+| `brand`            | `#001e43`                | `#59aedd`                | Primary buttons and solid panels use navy in the walkthrough. |
+| `brand-text`       | `#001e43`                | `#59aedd`                | Navy links, prices and text buttons. |
 | `brand-tint`       | `#e6f2fa`                | `#00325e`                | Quiet selected backgrounds, notices                                                                                                                                     |
 | `on-brand`         | `#ffffff`                | `#001e43`                | Text on `brand`                                                                                                                                                         |
 | `band`             | `#001e43`                | `#0f2c4e`                | Brand panel: Home header band, welcome                                                                                                                                  |
@@ -26,7 +28,7 @@ Rules from the book: three colours only (white, Process Blue `#0082cb`, navy `#0
 | `band-control`     | `rgba(255,255,255,0.16)` | `rgba(255,255,255,0.12)` | Capsules on `band`                                                                                                                                                      |
 | `board`            | `#001e43`                | `#0f2c4e`                | Home's "Starting soon near you" board                                                                                                                                   |
 | `board-line`       | `rgba(255,255,255,0.08)` | `rgba(255,255,255,0.10)` | Hairlines between the board's rows                                                                                                                                      |
-| `gold`             | `#0082cb`                | `#59aedd`                | Accent fill (was gold): stars, confirmation ring. Graphics only, never small text                                                                                       |
+| `gold`             | `#0082cb`                | `#59aedd`                | Accent fill (was gold): stars, confirmation ring. Also the walkthrough Process Blue                                                                                       |
 | `gold-ink`         | `#0064a2`                | `#59aedd`                | Accent as readable text                                                                                                                                                 |
 | `gold-tint`        | `#e6f2fa`                | `#00325e`                | Background behind `gold-ink`                                                                                                                                            |
 | `success`          | `#0064a2`                | `#59aedd`                | Confirmed status, switches on                                                                                                                                           |
@@ -43,7 +45,7 @@ Rules from the book: three colours only (white, Process Blue `#0082cb`, navy `#0
 | `glass-highlight`  | `rgba(255,255,255,0)`    | `rgba(255,255,255,0)`    | Unused (no sheen, D82)                                                                                                                                                  |
 | `glass-selected`   | `#e6f2fa`                | `#00325e`                | Selected capsule in a bar (active tab)                                                                                                                                  |
 | `glass-frosted`    | `#ffffff`                | `#0f2c4e`                | Bar fill                                                                                                                                                                |
-| `scrim`            | `rgba(0,30,67,0.32)`     | `rgba(0,30,67,0.72)`     | Dim behind sheets; top fade on photo heroes (navy)                                                                                                                      |
+| `scrim`            | `rgba(0,30,67,0.55)`     | `rgba(0,30,67,0.72)`     | Navy overlay behind the skill picker. |
 
 ### 3.2 Shadow, blur, radius, spacing
 

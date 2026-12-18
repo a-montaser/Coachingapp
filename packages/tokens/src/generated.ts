@@ -9,8 +9,8 @@ export const light = {
   "label3": "#8c9aaa",
   "separator": "#e0e4e8",
   "controlBorder": "#7a8a9d",
-  "brand": "#0064a2",
-  "brandText": "#0064a2",
+  "brand": "#001e43",
+  "brandText": "#001e43",
   "brandTint": "#e6f2fa",
   "onBrand": "#ffffff",
   "band": "#001e43",
@@ -36,7 +36,7 @@ export const light = {
   "glassHighlight": "rgba(255,255,255,0)",
   "glassSelected": "#e6f2fa",
   "glassFrosted": "#ffffff",
-  "scrim": "rgba(0,30,67,0.32)"
+  "scrim": "rgba(0,30,67,0.55)"
 } as const;
 export const dark = {
   "bg": "#001e43",

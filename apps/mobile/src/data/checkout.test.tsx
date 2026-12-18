@@ -1,9 +1,9 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import '@/i18n';
-import Confirmed from '@/app/confirmed/[ref]';
-import DemoCheckout from '@/app/demo-checkout';
-import Remind from '@/app/remind/[ref]';
-import Review from '@/app/review';
+import Confirmed from '@/archived/confirmed/[ref]';
+import DemoCheckout from '@/archived/demo-checkout';
+import Remind from '@/archived/remind/[ref]';
+import Review from '@/archived/review';
 import { useSettings } from '@/theme/settings';
 import { useBookDraft } from './book';
 import { bookingErrorKey, useReminders } from './checkout';

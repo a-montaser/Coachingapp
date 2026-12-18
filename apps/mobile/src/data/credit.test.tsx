@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react-native';
 import '@/i18n';
-import CreditHistory from '@/app/credit';
+import CreditHistory from '@/archived/credit';
 import { useSettings } from '@/theme/settings';
 import type { CreditLine } from './checkout';
 

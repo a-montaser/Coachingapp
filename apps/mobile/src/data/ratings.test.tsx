@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import '@/i18n';
-import RateSheet from '@/app/rate/[ref]';
+import RateSheet from '@/archived/rate/[ref]';
 import { useSettings } from '@/theme/settings';
 
 jest.mock('expo-router', () => ({

@@ -1,11 +1,11 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import '@/i18n';
-import BookingDetail from '@/app/booking/[ref]';
-import CancelSheet from '@/app/cancel/[ref]';
-import Reschedule from '@/app/reschedule/[ref]';
+import BookingDetail from '@/archived/booking/[ref]';
+import CancelSheet from '@/archived/cancel/[ref]';
+import Reschedule from '@/archived/reschedule/[ref]';
 import { useToast } from '@/ui/Toast';
-import Bookings from '@/app/(tabs)/bookings';
-import BookingsFilter from '@/app/bookings-filter';
+import Bookings from '@/archived/(tabs)/bookings';
+import BookingsFilter from '@/archived/bookings-filter';
 import { useSettings } from '@/theme/settings';
 import {
   bookingPolicy,
