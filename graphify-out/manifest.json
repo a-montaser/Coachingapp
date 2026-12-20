@@ -1,9 +1,9 @@
 {
   "docs/DECISIONS.md": {
-    "mtime": 1797752276.738266,
-    "seen": 1797752343.926406,
-    "ast_hash": "72210029d1ce212b4f38d28992c3ee25",
-    "semantic_hash": "72210029d1ce212b4f38d28992c3ee25"
+    "mtime": 1797758559.052582,
+    "seen": 1797758560.9913301,
+    "ast_hash": "b4a9dc719ed2b6d4590a24e9f4b4bb10",
+    "semantic_hash": "b4a9dc719ed2b6d4590a24e9f4b4bb10"
   },
   "docs/DESIGN_HANDOFF.md": {
     "mtime": 1797418027.428168,
@@ -1272,10 +1272,10 @@
     "semantic_hash": "54f88aedeb9799353ffdbf27610330d9"
   },
   "apps/mobile/src/app/index.tsx": {
-    "mtime": 1797752171.6808536,
-    "seen": 1797752343.925798,
-    "ast_hash": "3241e2a6c3ece2c4089aadeb06ad2364",
-    "semantic_hash": "3241e2a6c3ece2c4089aadeb06ad2364"
+    "mtime": 1797758434.7408118,
+    "seen": 1797758560.990719,
+    "ast_hash": "f9f6fef308064a03a19b970449defaf7",
+    "semantic_hash": "f9f6fef308064a03a19b970449defaf7"
   },
   "apps/mobile/src/archived/(auth)/_layout.tsx": {
     "mtime": 1792263635.5291378,
@@ -1554,10 +1554,10 @@
     "semantic_hash": "cac18ba6caaaab8229e012028004fe71"
   },
   "apps/mobile/src/walkthrough/ui.tsx": {
-    "mtime": 1797751720.9814107,
-    "seen": 1797751829.602224,
-    "ast_hash": "562b88951a116dd0f8363a3a9698cfde",
-    "semantic_hash": "562b88951a116dd0f8363a3a9698cfde"
+    "mtime": 1797758221.9523914,
+    "seen": 1797758301.997579,
+    "ast_hash": "89549fb5c2161cfd6f90cca0842c6a6c",
+    "semantic_hash": "89549fb5c2161cfd6f90cca0842c6a6c"
   },
   "supabase/migrations/20261217000000_learning_profile.sql": {
     "mtime": 1797524118.899695,
@@ -1650,9 +1650,9 @@
     "semantic_hash": "315f5309568b75f3f0a8077685f694fb"
   },
   "supabase/demo_inventory.sql": {
-    "mtime": 1797619501.2308311,
-    "seen": 1797633291.610285,
-    "ast_hash": "ffb7e2debb9683ee1b16c066393ee9c4",
-    "semantic_hash": "ffb7e2debb9683ee1b16c066393ee9c4"
+    "mtime": 1797758536.8977017,
+    "seen": 1797758560.991201,
+    "ast_hash": "57924db7fc8ea3e6e5646d36dd669ac2",
+    "semantic_hash": "57924db7fc8ea3e6e5646d36dd669ac2"
   }
 }

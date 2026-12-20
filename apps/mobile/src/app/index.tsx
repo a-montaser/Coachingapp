@@ -295,16 +295,19 @@ export default function Walkthrough() {
         {/* Explore stays mounted behind every other screen, so scroll, search and filters survive. */}
         {history.includes('discover') && (
           <View style={{ flex: 1, display: screen === 'discover' ? 'flex' : 'none' }}>
-            <Discover
-              key={shelf.fresh}
-              visible={screen === 'discover'}
-              {...shared}
-              open={open}
-              saved={shelf.saved}
-              explore={() => setShelf((s) => ({ saved: false, fresh: s.fresh + 1 }))}
-              dock={dock(Number(shelf.saved))}
-              banner={account && <NextUp userId={account} open={(ref) => access('bookings', ref)} />}
-            />
+            {/* Same fade as the other tabs each time Explore or Saved is shown, without remounting the list. */}
+            <Appear reduced={reduceMotion} replay={screen === 'discover' && `${shelf.saved}-${shelf.fresh}`}>
+              <Discover
+                key={shelf.fresh}
+                visible={screen === 'discover'}
+                {...shared}
+                open={open}
+                saved={shelf.saved}
+                explore={() => setShelf((s) => ({ saved: false, fresh: s.fresh + 1 }))}
+                dock={dock(Number(shelf.saved))}
+                banner={account && <NextUp userId={account} open={(ref) => access('bookings', ref)} />}
+              />
+            </Appear>
           </View>
         )}
         {screen !== 'discover' && (
@@ -438,7 +441,18 @@ export default function Walkthrough() {
             )}
           </Appear>
         )}
-        <View style={{ display: dockAt === null ? 'none' : 'flex' }}>{theDock}</View>
+        {/* Never unmounted, only made invisible: on the New Architecture display:none removes the native views, and
+            rebuilt or recycled image views are what left the dock icons blank (RN #58667; D98). */}
+        <View
+          pointerEvents={dockAt === null ? 'none' : 'auto'}
+          accessibilityElementsHidden={dockAt === null}
+          importantForAccessibility={dockAt === null ? 'no-hide-descendants' : 'auto'}
+          style={
+            dockAt === null ? { position: 'absolute', left: 0, right: 0, bottom: 0, opacity: 0 } : undefined
+          }
+        >
+          {theDock}
+        </View>
       </View>
     </KeyboardAvoidingView>
   );

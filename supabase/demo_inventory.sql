@@ -35,6 +35,9 @@ insert into public.disciplines (id, category_id, name_en, icon, code, sort) valu
   ('plants', 'hobbies', 'Houseplants', 'plants', null, 39),
   ('terrarium', 'hobbies', 'Terrariums', 'terrarium', null, 40),
   ('herbs', 'hobbies', 'Herb gardening', 'herbs', null, 41),
+  ('salsa', 'hobbies', 'Salsa', 'salsa', null, 42),
+  ('ballet', 'hobbies', 'Ballet', 'ballet', null, 43),
+  ('hiphop', 'hobbies', 'Hip-hop', 'hiphop', null, 44),
   ('japanese', 'languages', 'Japanese', null, 'JA', 8),
   ('mandarin', 'languages', 'Mandarin', null, 'ZH', 9)
 on conflict (id) do nothing;
@@ -75,7 +78,10 @@ insert into demo values
   ('Nesma Badr', 'female', 'flowers', 'garden-city', 'Garden City flower studio', 'workshop', 'Floristry', 'Beginners', 120, 600, 8, '{4,6}', '16:00'),
   ('Amr Lotfy', 'male', 'plants', 'garden-city', 'Garden City flower studio', 'workshop', 'Houseplants', 'Beginners', 90, 450, 10, '{2,6}', '11:00'),
   ('Hala Samy', 'female', 'terrarium', 'garden-city', 'Garden City flower studio', 'workshop', 'Terrariums', 'Beginners', 120, 550, 8, '{0,4}', '18:00'),
-  ('Sherine Kamal', 'female', 'herbs', 'maadi', 'Maadi garden', 'workshop', 'Herb gardening', 'Beginners', 90, 400, 10, '{3,6}', '10:00');
+  ('Sherine Kamal', 'female', 'herbs', 'maadi', 'Maadi garden', 'workshop', 'Herb gardening', 'Beginners', 90, 400, 10, '{3,6}', '10:00'),
+  ('Rania Helmy', 'female', 'salsa', 'dokki', 'Dokki dance studio', 'workshop', 'Salsa', 'All levels', 90, 400, 14, '{1,4}', '19:30'),
+  ('Farida Nassar', 'female', 'ballet', 'zamalek', 'Zamalek dance studio', 'workshop', 'Ballet', 'Beginners', 90, 450, 12, '{0,3}', '18:00'),
+  ('Youssef Kamel', 'male', 'hiphop', 'maadi', 'Maadi dance studio', 'workshop', 'Hip-hop', 'All levels', 90, 350, 14, '{2,6}', '17:00');
 
 insert into public.venues (name, area_id, lat, lng)
 select distinct on (d.venue) d.venue, d.area, a.lat, a.lng

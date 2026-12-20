@@ -521,13 +521,23 @@ export function Field({ children, after, ...props }: TextInputProps & { after?: 
     </View>
   );
 }
-export function Appear({ children, reduced }: { children: ReactNode; reduced: boolean }) {
+/** Fades and lifts its screen in on mount, and again whenever `replay` changes (a kept-mounted screen shown again). */
+export function Appear({
+  children,
+  reduced,
+  replay,
+}: {
+  children: ReactNode;
+  reduced: boolean;
+  replay?: unknown;
+}) {
   const [progress] = useState(() => new Animated.Value(reduced ? 1 : 0));
   useEffect(() => {
+    progress.setValue(reduced ? 1 : 0);
     // JS-driven on purpose: on Fabric a re-render mid-animation (the keyboard opening for an autofocused
     // field, as on sign-in) re-applies the JS-side opacity 0 to a native-driven view and leaves it blank.
     Animated.timing(progress, { toValue: 1, duration: reduced ? 0 : 240, useNativeDriver: false }).start();
-  }, [progress, reduced]);
+  }, [progress, reduced, replay]);
   return (
     <Animated.View
       style={{
