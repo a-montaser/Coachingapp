@@ -5,7 +5,9 @@ import {
   saveFirstName,
   formatEgMobile,
   isValidEgMobile,
+  isValidEmail,
   sendCode,
+  sendEmailLink,
   verifyCode,
   signOut,
   useProfile,
@@ -46,9 +48,10 @@ import {
   Check,
   Icon,
   blue,
+  circle,
 } from './ui';
 /** A sign-in provider button: outlined pill, logo pinned left, label centred. */
-function Social({ icon, label, on }: { icon: 'apple' | 'google'; label: string; on: () => void }) {
+function Social({ icon, label, on }: { icon: 'apple' | 'google' | 'mail'; label: string; on: () => void }) {
   return (
     <Tap
       label={label}
@@ -76,13 +79,16 @@ export function SignIn({
   login,
   back,
   note,
+  linked,
 }: {
   login: (id: string) => void;
   back: () => void;
-  /** Why sign-in is showing, when the app sent the learner here (an expired session). */
+  /** Why sign-in is showing, when the app sent the learner here (an expired session, a first setup). */
   note?: string;
+  /** What the emailed sign-in link did once it opened the app: signed in as `id`, or why not (D100). */
+  linked?: { id?: string; error?: string };
 }) {
-  const [phase, go] = useState<'phone' | 'code' | 'name'>('phone');
+  const [phase, go] = useState<'phone' | 'code' | 'email' | 'sent' | 'verified' | 'name'>('phone');
   // Signed in but no first name yet: who to finish signing in once the name is given (or skipped).
   const [pending, hold] = useState<string>();
   const [busy, setBusy] = useState(false),
@@ -92,7 +98,9 @@ export function SignIn({
     if (busy) return;
     report('');
     if (phase === 'name') login(pending!);
-    else if (phase === 'code') go('phone');
+    else if (phase === 'verified') void finish(linked!.id!);
+    else if (phase === 'code' || phase === 'email') go('phone');
+    else if (phase === 'sent') go('email');
     else back();
   };
   useBack(previous);
@@ -145,14 +153,38 @@ export function SignIn({
         return report(authMessage(error));
       }
       track('signed_in', { method: 'phone' });
-      const id = data.session.user.id;
-      // Instructors see the name on bookings and in chat: ask for it once, the first time.
-      if (!(await firstNameOf(id).catch(() => 'unknown'))) {
-        hold(id);
-        return go('name');
-      }
-      login(id);
+      await finish(data.session.user.id);
     });
+  }
+  /** Signed in: instructors see the name on bookings and in chat, so ask for it once, the first time. */
+  async function finish(id: string) {
+    if (!(await firstNameOf(id).catch(() => 'unknown'))) {
+      hold(id);
+      return go('name');
+    }
+    login(id);
+  }
+  const [email, mail] = useState('');
+  function sendLink() {
+    return perform(async () => {
+      if (!isValidEmail(email)) return report('Enter an email address like name@example.com.');
+      const { error } = await sendEmailLink(email);
+      if (error) return report(authMessage(error));
+      count(component.otp.resendSeconds);
+      go('sent');
+    });
+  }
+  // The link opened the app: show that it worked (or why not) on this screen, once per result.
+  const [shownLink, showLink] = useState(linked);
+  if (linked !== shownLink) {
+    showLink(linked);
+    if (linked?.id) {
+      report('');
+      go('verified');
+    } else if (linked?.error) {
+      report(linked.error);
+      go(email ? 'sent' : 'email');
+    }
   }
   // shortcut: Apple and Google are look-only until the Supabase providers are switched on before launch;
   // then call signInWithApple / signInWithGoogle from data/auth.ts here (D94).
@@ -191,6 +223,14 @@ export function SignIn({
             <Copy size={3.6}>or</Copy>
             <View style={{ flex: 1, height: 1, backgroundColor: navy + '1f' }} />
           </View>
+          <Social
+            icon="mail"
+            label="Continue with email"
+            on={() => {
+              report('');
+              go('email');
+            }}
+          />
           {Platform.OS === 'ios' && (
             <Social icon="apple" label="Continue with Apple" on={() => soon('Apple')} />
           )}
@@ -206,6 +246,96 @@ export function SignIn({
             label={busy ? en.review.processing : en.auth.sendCode}
             on={send}
             disabled={busy || !isValidEgMobile(phone)}
+          />
+        </Foot>
+      </>
+    );
+
+  if (phase === 'email')
+    return (
+      <>
+        {bar(en.auth.signIn)}
+        <Body>
+          {!!note && <Notice>{note}</Notice>}
+          <Title>What’s your email?</Title>
+          <Sub>
+            We email you a sign-in link. Open it on this phone. New to Khatwa? The same link creates your
+            account.
+          </Sub>
+          <Field
+            autoFocus
+            keyboardType="email-address"
+            autoCapitalize="none"
+            autoCorrect={false}
+            autoComplete="email"
+            textContentType="emailAddress"
+            placeholder="name@example.com"
+            placeholderTextColor={muted}
+            accessibilityLabel="Email"
+            value={email}
+            onChangeText={mail}
+            returnKeyType="send"
+            onSubmitEditing={() => void sendLink()}
+          >
+            <Icon name="mail" />
+          </Field>
+          <Sub>{en.auth.legal}</Sub>
+          <Link label="Use my phone number instead" on={previous} />
+        </Body>
+        <Foot>
+          {!!error && <Sub>{error}</Sub>}
+          <Primary
+            label={
+              busy ? en.review.processing : isValidEmail(email) ? 'Send sign-in link' : 'Enter your email'
+            }
+            on={() => void sendLink()}
+            disabled={busy || !isValidEmail(email)}
+          />
+        </Foot>
+      </>
+    );
+
+  if (phase === 'sent')
+    return (
+      <>
+        {bar(en.auth.signIn)}
+        <Body>
+          {!!error && <Notice>{error}</Notice>}
+          <Title>Check your email</Title>
+          <Sub>We sent a sign-in link to {email.trim()}. Open it on this phone to carry on.</Sub>
+          {wait ? (
+            <Copy>Send again in {wait}s</Copy>
+          ) : (
+            <Link label="Send the link again" on={() => void sendLink()} />
+          )}
+          <Link label="Use a different email" on={previous} />
+          <Link
+            label="Didn’t get the email? Contact support"
+            on={() => help('a sign-in email that didn’t arrive')}
+          />
+        </Body>
+      </>
+    );
+
+  if (phase === 'verified')
+    return (
+      <>
+        <Bar label="Email verified" />
+        <Body>
+          <View style={{ ...center, marginTop: 14 * w, marginBottom: 8 * w }}>
+            <View accessibilityLabel="Verified" style={{ ...circle(30), backgroundColor: blue }}>
+              <Icon name="tick" size={15 * w} color={white} />
+            </View>
+          </View>
+          <Title>Your email is verified</Title>
+          <Sub>You’re signed in to Khatwa. Next, your learning profile.</Sub>
+        </Body>
+        <Foot>
+          {!!error && <Sub>{error}</Sub>}
+          <Primary
+            label={busy ? en.review.processing : 'Continue'}
+            on={() => void perform(() => finish(linked!.id!))}
+            disabled={busy}
           />
         </Foot>
       </>

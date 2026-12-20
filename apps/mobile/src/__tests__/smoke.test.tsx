@@ -34,7 +34,7 @@ jest.mock('@/data/checkout', () => ({
   useCreditHistory: () => ({ data: [] }),
 }));
 
-test('a guest can select pottery, save it and reach a schedule without fabricated times', async () => {
+test('a guest picks pottery and is asked to sign up to keep it', async () => {
   await render(<Walkthrough />);
   await fireEvent.press(await screen.findByText('Find my next step'));
   await fireEvent.press(screen.getByText('Ceramics'));
@@ -49,8 +49,20 @@ test('a guest can select pottery, save it and reach a schedule without fabricate
   await fireEvent(screen.getByLabelText('Pottery wheel'), 'valueChange', 0);
   await fireEvent.press(screen.getByText('Continue'));
   await fireEvent.press(screen.getByText('Group workshops'));
+  // A first setup ends at sign-up (D100); back returns to the last step, so it is never a dead end.
   await fireEvent.press(screen.getByText('See my profile'));
-  await fireEvent.press(screen.getByText('See my matches'));
+  expect(screen.getByText(en.auth.phoneTitle)).toBeTruthy();
+  expect(screen.getByText(/we add them to it/)).toBeTruthy();
+  expect(screen.getByLabelText('Continue with email')).toBeTruthy();
+  await act(() => goBack());
+  expect(screen.getByText('See my profile')).toBeTruthy();
+});
+
+test('a guest can browse, save a session and reach a schedule without fabricated times', async () => {
+  // A first launch: the setup test above already marked the welcome as seen.
+  await jest.requireMock('@react-native-async-storage/async-storage').clear();
+  await render(<Walkthrough />);
+  await fireEvent.press(await screen.findByText('Browse as a guest'));
   await fireEvent.press(screen.getByLabelText('Save Pottery wheel'));
   await fireEvent.press(screen.getByText('Saved'));
   expect(screen.getByText('Saved sessions')).toBeTruthy();
@@ -93,7 +105,13 @@ test('a returning learner starts on Explore; tabs, back and search behave predic
   expect(screen.getByText('Learning profile')).toBeTruthy();
   await act(() => goBack());
   expect(screen.getByLabelText('Search sessions')).toHaveProp('value', 'guitr');
-  await fireEvent.press(screen.getByLabelText('Clear search'));
+  // Explore and Saved are separate kept lists: switching keeps each where it was (no photos rebuilt)...
+  await fireEvent.press(screen.getByText('Saved'));
+  expect(screen.getByText('Saved sessions')).toBeTruthy();
+  await fireEvent.press(screen.getByText('Explore'));
+  expect(screen.getByLabelText('Search sessions')).toHaveProp('value', 'guitr');
+  // ...and re-tapping the open tab starts it fresh in place.
+  await fireEvent.press(screen.getByText('Explore'));
   expect(screen.getByLabelText('Search sessions')).toHaveProp('value', '');
   await AsyncStorage.clear();
 });

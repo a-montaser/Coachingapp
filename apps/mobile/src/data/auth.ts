@@ -121,18 +121,42 @@ export async function signInWithGoogle(): Promise<string | null> {
   if (error) throw error;
   const result = await WebBrowser.openAuthSessionAsync(data.url, redirectTo);
   if (result.type !== 'success') return null;
-  const back = params(result.url.split('#')[1] ?? result.url.split('?')[1] ?? '');
+  return (await sessionFromUrl(result.url)) ?? Promise.reject(new Error('google_failed'));
+}
+
+/** Where the email link sends the learner back to: this app's /verified (D100). */
+export const emailLinkTarget = () => Linking.createURL('verified');
+/** True for the link the email sign-in sends back, with or without the session in it. */
+export const isEmailLink = (url: string) => /\/verified(?:[?#]|$)/.test(url);
+export const isValidEmail = (email: string) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim());
+
+/** Emails a sign-in link; a new address gets a new account (D100). */
+export function sendEmailLink(email: string) {
+  return supabase.auth.signInWithOtp({
+    email: email.trim().toLowerCase(),
+    options: { emailRedirectTo: emailLinkTarget(), shouldCreateUser: true },
+  });
+}
+
+/**
+ * Signs in from a link Supabase sent back (Google, or the email link): the session arrives either as a
+ * PKCE `code` or as tokens in the fragment. Resolves to the user id, or null when the link holds neither;
+ * rejects with Supabase's error (an expired link says so in `error_description`).
+ */
+export async function sessionFromUrl(url: string): Promise<string | null> {
+  const back = { ...params(url.split('?')[1]?.split('#')[0] ?? ''), ...params(url.split('#')[1] ?? '') };
+  if (back.error_description || back.error) throw new Error(back.error_description ?? back.error);
   if (back.code) {
     const { data: s, error: e } = await supabase.auth.exchangeCodeForSession(back.code);
     if (e) throw e;
     return s.user.id;
   }
-  if (!back.access_token || !back.refresh_token) throw new Error(back.error_description ?? 'google_failed');
+  if (!back.access_token || !back.refresh_token) return null;
   const { data: s, error: e } = await supabase.auth.setSession({
     access_token: back.access_token,
     refresh_token: back.refresh_token,
   });
-  if (e || !s.user) throw e ?? new Error('google_failed');
+  if (e || !s.user) throw e ?? new Error('link_failed');
   return s.user.id;
 }
 

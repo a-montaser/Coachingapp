@@ -41,6 +41,8 @@ const mockRefresh = jest.fn(async () => ({ data: mockRows }));
 jest.mock('@/data/auth', () => ({
   formatEgMobile: jest.requireActual('@/data/auth').formatEgMobile,
   isValidEgMobile: jest.requireActual('@/data/auth').isValidEgMobile,
+  isValidEmail: jest.requireActual('@/data/auth').isValidEmail,
+  sendEmailLink: jest.fn(async () => ({ error: null })),
   useSession: () => ({ session: { user: { id: 'learner', phone: '201000000000' } } }),
   useProfile: () => ({ data: { first_name: 'Omar' } }),
   signOut: jest.fn(async () => ({ error: null })),
@@ -210,5 +212,29 @@ test('a first sign-in asks for a first name before carrying on', async () => {
   await fireEvent.changeText(await screen.findByLabelText('First name'), 'Omar ');
   await fireEvent.press(screen.getByText('Continue'));
   expect(saveFirstName).toHaveBeenCalledWith('new-learner', 'Omar ');
+  expect(login).toHaveBeenCalledWith('new-learner');
+});
+
+test('email sign-in sends a link, and the opened link shows the verified page before carrying on (D100)', async () => {
+  const login = jest.fn();
+  const { sendEmailLink } = jest.requireMock('@/data/auth');
+  const view = await render(<SignIn login={login} back={jest.fn()} />);
+  await fireEvent.press(screen.getByLabelText('Continue with email'));
+  expect(screen.getByText('Enter your email')).toBeDisabled();
+  await fireEvent.changeText(screen.getByLabelText('Email'), ' Omar@Example.com ');
+  await fireEvent.press(screen.getByText('Send sign-in link'));
+  expect(sendEmailLink).toHaveBeenCalledWith(' Omar@Example.com ');
+  expect(screen.getByText('Check your email')).toBeTruthy();
+  // A spent link says so and offers a new one.
+  await view.rerender(<SignIn login={login} back={jest.fn()} linked={{ error: 'That link has expired.' }} />);
+  expect(screen.getByText('That link has expired.')).toBeTruthy();
+  expect(screen.getByText('Check your email')).toBeTruthy();
+  await view.rerender(<SignIn login={login} back={jest.fn()} linked={{ id: 'new-learner' }} />);
+  expect(screen.getByText('Your email is verified')).toBeTruthy();
+  expect(screen.getByLabelText('Verified')).toBeTruthy();
+  await fireEvent.press(screen.getByText('Continue'));
+  // No first name yet: asked once, as with a phone sign-in.
+  expect(await screen.findByLabelText('First name')).toBeTruthy();
+  await fireEvent.press(screen.getByText('Skip for now'));
   expect(login).toHaveBeenCalledWith('new-learner');
 });

@@ -1,5 +1,197 @@
 [
  {
+  "at": "2026-12-20T10:24:06.185Z",
+  "commit": "463a5c4",
+  "note": "First setup ends at sign-up with interests added to an existing account; Continue with email by link with a verified page (D100)",
+  "nodes": 2087,
+  "links": 6804,
+  "communities": 86,
+  "added": [
+   {
+    "id": "apps_mobile_src_data_auth_emaillinktarget",
+    "l": "emailLinkTarget()",
+    "c": 3,
+    "f": "apps/mobile/src/data/auth.ts"
+   },
+   {
+    "id": "apps_mobile_src_data_auth_isemaillink",
+    "l": "isEmailLink()",
+    "c": 3,
+    "f": "apps/mobile/src/data/auth.ts"
+   },
+   {
+    "id": "apps_mobile_src_data_auth_isvalidemail",
+    "l": "isValidEmail()",
+    "c": 3,
+    "f": "apps/mobile/src/data/auth.ts"
+   },
+   {
+    "id": "apps_mobile_src_data_auth_sendemaillink",
+    "l": "sendEmailLink()",
+    "c": 3,
+    "f": "apps/mobile/src/data/auth.ts"
+   },
+   {
+    "id": "apps_mobile_src_data_auth_sessionfromurl",
+    "l": "sessionFromUrl()",
+    "c": 3,
+    "f": "apps/mobile/src/data/auth.ts"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_account_signin_finish",
+    "l": "finish()",
+    "c": 3,
+    "f": "apps/mobile/src/walkthrough/Account.tsx"
+   },
+   {
+    "id": "apps_mobile_src_walkthrough_account_signin_sendlink",
+    "l": "sendLink()",
+    "c": 3,
+    "f": "apps/mobile/src/walkthrough/Account.tsx"
+   },
+   {
+    "id": "apps_mobile_src_tests_email_link_test",
+    "l": "email-link.test.ts",
+    "c": 3,
+    "f": "apps/mobile/src/__tests__/email-link.test.ts"
+   },
+   {
+    "id": "apps_mobile_src_tests_email_link_test_mockexchange",
+    "l": "mockExchange",
+    "c": 3,
+    "f": "apps/mobile/src/__tests__/email-link.test.ts"
+   },
+   {
+    "id": "apps_mobile_src_tests_email_link_test_mocksetsession",
+    "l": "mockSetSession",
+    "c": 3,
+    "f": "apps/mobile/src/__tests__/email-link.test.ts"
+   },
+   {
+    "id": "docs_decisions_email_link_signin",
+    "l": "Email sign-in by link: address → \"Check your email\" (resend, change address, help) → link opens /verified",
+    "c": 3,
+    "f": "docs/DECISIONS.md"
+   },
+   {
+    "id": "docs_decisions_interest_merge_on_login",
+    "l": "Interests merged into an existing account on sign-in (union; new level wins for the same skill)",
+    "c": 3,
+    "f": "docs/DECISIONS.md"
+   },
+   {
+    "id": "docs_decisions_setup_ends_at_signup",
+    "l": "Setup ends at sign-up (Find my next step → interests, levels, format → sign up or sign in → Learning profile)",
+    "c": 3,
+    "f": "docs/DECISIONS.md"
+   },
+   {
+    "id": "docs_decisions_supabase_mailer_limit",
+    "l": "Built-in Supabase mailer limit: 2 emails an hour per project until custom SMTP",
+    "c": 3,
+    "f": "docs/DECISIONS.md"
+   },
+   {
+    "id": "docs_decisions_verified_screen",
+    "l": "/verified screen: signs in from the link, big Process Blue check, \"Your email is verified\"; expired or used links say so",
+    "c": 3,
+    "f": "docs/DECISIONS.md"
+   },
+   {
+    "id": "docs_decisions_d100",
+    "l": "D100: First setup ends at sign-up (interests merged into an existing account); email sign-in by link with a /verified screen",
+    "c": 3,
+    "f": "docs/DECISIONS.md"
+   }
+  ],
+  "removed": [],
+  "linkDelta": 28,
+  "files": [
+   "apps/mobile/src/__tests__/email-link.test.ts",
+   "apps/mobile/src/data/auth.ts",
+   "apps/mobile/src/walkthrough/Account.tsx",
+   "docs/DECISIONS.md"
+  ]
+ },
+ {
+  "at": "2026-12-20T09:58:29.681Z",
+  "commit": "463a5c4",
+  "note": "Explore and Saved as two kept lists (D99); the tab fade's view can no longer be flattened, so fades land on the page, not the nav bar",
+  "nodes": 2071,
+  "links": 6776,
+  "communities": 83,
+  "added": [
+   {
+    "id": "docs_decisions_discover_reset_in_place",
+    "l": "Re-tapping the open tab resets the list in place (top, no search, All)",
+    "c": 12,
+    "f": "docs/DECISIONS.md"
+   },
+   {
+    "id": "docs_decisions_kept_mounted_discover_lists",
+    "l": "Two kept-mounted Discover lists (Explore, Saved), invisible not display:none when not shown",
+    "c": 12,
+    "f": "docs/DECISIONS.md"
+   },
+   {
+    "id": "docs_decisions_appear_fresh_value_replay",
+    "l": "Appear fade replays with a fresh animated value so its first frame is drawn invisible",
+    "c": 12,
+    "f": "docs/DECISIONS.md"
+   },
+   {
+    "id": "docs_decisions_d99",
+    "l": "D99: Explore and Saved are two kept-mounted Discover lists; tab switches fade them in whole like Bookings, Messages and Profile",
+    "c": 12,
+    "f": "docs/DECISIONS.md"
+   }
+  ],
+  "removed": [],
+  "linkDelta": 15,
+  "files": [
+   "docs/DECISIONS.md"
+  ]
+ },
+ {
+  "at": "2026-12-20T09:39:38.424Z",
+  "commit": "463a5c4",
+  "note": "Explore and Saved fade in through the same path as the other tabs: a fresh fade drawn invisible from the first frame",
+  "nodes": 2067,
+  "links": 6761,
+  "communities": 82,
+  "added": [
+   {
+    "id": "apps_mobile_src_tests_appear_test_opacity",
+    "l": "opacity()",
+    "c": 18,
+    "f": "apps/mobile/src/__tests__/appear.test.tsx"
+   },
+   {
+    "id": "apps_mobile_src_tests_appear_test",
+    "l": "appear.test.tsx",
+    "c": 18,
+    "f": "apps/mobile/src/__tests__/appear.test.tsx"
+   }
+  ],
+  "removed": [],
+  "linkDelta": 5,
+  "files": [
+   "apps/mobile/src/__tests__/appear.test.tsx"
+  ]
+ },
+ {
+  "at": "2026-12-20T09:29:05.744Z",
+  "commit": "463a5c4",
+  "note": "Explore and Saved stay on screen but invisible behind other tabs, so their fade plays like the other tabs",
+  "nodes": 2065,
+  "links": 6756,
+  "communities": 89,
+  "added": [],
+  "removed": [],
+  "linkDelta": 2,
+  "files": []
+ },
+ {
   "at": "2026-12-20T09:22:44.654Z",
   "commit": "a26cfbf",
   "note": "Nav bar never unmounted, only made invisible, so its icons stop going blank (D98); Dance workshops added to the demo data (D95)",
@@ -10457,459 +10649,6 @@
    "docs/DECISIONS.md",
    "specs/phase-1/design.md",
    "specs/phase-1/requirements.md"
-  ]
- },
- {
-  "at": "2026-10-18T12:20:41.079Z",
-  "commit": "368bbd2",
-  "note": "Owner fix: short labels never split a word across lines; they shrink slightly instead (D42)",
-  "nodes": 970,
-  "links": 2939,
-  "communities": 41,
-  "added": [
-   {
-    "id": "apps_mobile_src_ui_t_fitlines",
-    "l": "fitLines()",
-    "c": 2,
-    "f": "apps/mobile/src/ui/T.tsx"
-   },
-   {
-    "id": "apps_mobile_src_ui_fit_test",
-    "l": "fit.test.tsx",
-    "c": 2,
-    "f": "apps/mobile/src/ui/fit.test.tsx"
-   },
-   {
-    "id": "docs_decisions_d42",
-    "l": "D42 No word is ever split across lines in short labels",
-    "c": 8,
-    "f": "docs/DECISIONS.md"
-   }
-  ],
-  "removed": [],
-  "linkDelta": -7,
-  "files": [
-   "apps/mobile/src/ui/T.tsx",
-   "apps/mobile/src/ui/fit.test.tsx",
-   "docs/DECISIONS.md"
-  ]
- },
- {
-  "at": "2026-10-18T12:14:24.834Z",
-  "commit": "e628b97",
-  "note": "Owner fixes: Sign in label readable over the Welcome hero; workshop banners fill the card in Explore (D41)",
-  "nodes": 967,
-  "links": 2946,
-  "communities": 53,
-  "added": [
-   {
-    "id": "apps_mobile_src_ui_overmedia_test_labelcolor",
-    "l": "labelColor()",
-    "c": 22,
-    "f": "apps/mobile/src/ui/overMedia.test.tsx"
-   },
-   {
-    "id": "apps_mobile_src_ui_overmedia_test",
-    "l": "overMedia.test.tsx",
-    "c": 22,
-    "f": "apps/mobile/src/ui/overMedia.test.tsx"
-   },
-   {
-    "id": "docs_decisions_d41",
-    "l": "D41 (1) Glass over a photo or dark hero (Welcome's \"Sign in\") us",
-    "c": 10,
-    "f": "docs/DECISIONS.md"
-   }
-  ],
-  "removed": [],
-  "linkDelta": -4,
-  "files": [
-   "apps/mobile/src/ui/overMedia.test.tsx",
-   "docs/DECISIONS.md"
-  ]
- },
- {
-  "at": "2026-10-18T11:58:37.355Z",
-  "commit": "91ffd1b",
-  "note": "T14 Book: session types offered, kids child card, two weeks of days, slots by part of day, note, summary (D40)",
-  "nodes": 964,
-  "links": 2950,
-  "communities": 45,
-  "added": [
-   {
-    "id": "apps_mobile_src_data_book_bookdraft",
-    "l": "BookDraft",
-    "c": 3,
-    "f": "apps/mobile/src/data/book.ts"
-   },
-   {
-    "id": "apps_mobile_src_data_book_bookoffering",
-    "l": "BookOffering",
-    "c": 3,
-    "f": "apps/mobile/src/data/book.ts"
-   },
-   {
-    "id": "apps_mobile_src_app_book_offeringid_book",
-    "l": "Book()",
-    "c": 3,
-    "f": "apps/mobile/src/app/book/[offeringId].tsx"
-   },
-   {
-    "id": "apps_mobile_src_data_book_firstname",
-    "l": "firstName()",
-    "c": 3,
-    "f": "apps/mobile/src/data/book.ts"
-   },
-   {
-    "id": "apps_mobile_src_data_book_test_iso",
-    "l": "iso()",
-    "c": 3,
-    "f": "apps/mobile/src/data/book.test.tsx"
-   },
-   {
-    "id": "apps_mobile_src_data_book_test_offering",
-    "l": "offering()",
-    "c": 3,
-    "f": "apps/mobile/src/data/book.test.tsx"
-   },
-   {
-    "id": "apps_mobile_src_data_book_usebookoptions",
-    "l": "useBookOptions()",
-    "c": 3,
-    "f": "apps/mobile/src/data/book.ts"
-   },
-   {
-    "id": "apps_mobile_src_data_rules_cairoday",
-    "l": "cairoDay()",
-    "c": 3,
-    "f": "apps/mobile/src/data/rules.ts"
-   },
-   {
-    "id": "apps_mobile_src_data_rules_cairohm",
-    "l": "cairoHM()",
-    "c": 3,
-    "f": "apps/mobile/src/data/rules.ts"
-   },
-   {
-    "id": "apps_mobile_src_data_rules_isbookable",
-    "l": "isBookable()",
-    "c": 3,
-    "f": "apps/mobile/src/data/rules.ts"
-   },
-   {
-    "id": "apps_mobile_src_data_rules_samecairoday",
-    "l": "sameCairoDay()",
-    "c": 3,
-    "f": "apps/mobile/src/data/rules.ts"
-   },
-   {
-    "id": "apps_mobile_src_data_rules_weekdays",
-    "l": "weekDays()",
-    "c": 3,
-    "f": "apps/mobile/src/data/rules.ts"
-   },
-   {
-    "id": "apps_mobile_src_app_book_offeringid",
-    "l": "[offeringId].tsx",
-    "c": 3,
-    "f": "apps/mobile/src/app/book/[offeringId].tsx"
-   },
-   {
-    "id": "apps_mobile_src_app_book_offeringid_kids_age",
-    "l": "KIDS_AGE",
-    "c": 3,
-    "f": "apps/mobile/src/app/book/[offeringId].tsx"
-   },
-   {
-    "id": "apps_mobile_src_app_book_offeringid_styles",
-    "l": "styles",
-    "c": 3,
-    "f": "apps/mobile/src/app/book/[offeringId].tsx"
-   },
-   {
-    "id": "apps_mobile_src_data_book",
-    "l": "book.ts",
-    "c": 3,
-    "f": "apps/mobile/src/data/book.ts"
-   },
-   {
-    "id": "apps_mobile_src_data_book_test",
-    "l": "book.test.tsx",
-    "c": 3,
-    "f": "apps/mobile/src/data/book.test.tsx"
-   },
-   {
-    "id": "apps_mobile_src_data_book_test_days",
-    "l": "days",
-    "c": 3,
-    "f": "apps/mobile/src/data/book.test.tsx"
-   },
-   {
-    "id": "apps_mobile_src_data_book_test_mockdata",
-    "l": "mockData",
-    "c": 3,
-    "f": "apps/mobile/src/data/book.test.tsx"
-   },
-   {
-    "id": "apps_mobile_src_data_book_test_mockfamily",
-    "l": "mockFamily",
-    "c": 3,
-    "f": "apps/mobile/src/data/book.test.tsx"
-   },
-   {
-    "id": "apps_mobile_src_data_book_test_mockparams",
-    "l": "mockParams",
-    "c": 3,
-    "f": "apps/mobile/src/data/book.test.tsx"
-   },
-   {
-    "id": "apps_mobile_src_data_book_test_now",
-    "l": "now",
-    "c": 3,
-    "f": "apps/mobile/src/data/book.test.tsx"
-   },
-   {
-    "id": "apps_mobile_src_data_book_usebookdraft",
-    "l": "useBookDraft",
-    "c": 3,
-    "f": "apps/mobile/src/data/book.ts"
-   },
-   {
-    "id": "docs_decisions_d40",
-    "l": "D40: T14 Book",
-    "c": 36,
-    "f": "docs/DECISIONS.md"
-   },
-   {
-    "id": "docs_translations_ar_app_strings_book_strings",
-    "l": "Arabic strings: Book",
-    "c": 36,
-    "f": "docs/translations/ar-app-strings.md"
-   }
-  ],
-  "removed": [],
-  "linkDelta": 84,
-  "files": [
-   "apps/mobile/src/app/book/[offeringId].tsx",
-   "apps/mobile/src/data/book.test.tsx",
-   "apps/mobile/src/data/book.ts",
-   "apps/mobile/src/data/rules.ts",
-   "docs/DECISIONS.md",
-   "docs/translations/ar-app-strings.md"
-  ]
- },
- {
-  "at": "2026-10-18T11:49:56.289Z",
-  "commit": "7acb6b3",
-  "note": "T13 Workshop: dates with full ones disabled, seats stepper 1…min(3, left), included / take home / cancellation, total (D39)",
-  "nodes": 939,
-  "links": 2866,
-  "communities": 46,
-  "added": [
-   {
-    "id": "apps_mobile_src_data_instructor_workshopdetail",
-    "l": "WorkshopDetail",
-    "c": 20,
-    "f": "apps/mobile/src/data/instructor.ts"
-   },
-   {
-    "id": "apps_mobile_src_data_instructor_workshopinstructor",
-    "l": "WorkshopInstructor",
-    "c": 20,
-    "f": "apps/mobile/src/data/instructor.ts"
-   },
-   {
-    "id": "apps_mobile_src_ui_stepper_props",
-    "l": "Props",
-    "c": 25,
-    "f": "apps/mobile/src/ui/Stepper.tsx"
-   },
-   {
-    "id": "apps_mobile_src_data_instructor_useworkshop",
-    "l": "useWorkshop()",
-    "c": 20,
-    "f": "apps/mobile/src/data/instructor.ts"
-   },
-   {
-    "id": "apps_mobile_src_app_workshop_id_section",
-    "l": "Section()",
-    "c": 25,
-    "f": "apps/mobile/src/app/workshop/[id].tsx"
-   },
-   {
-    "id": "apps_mobile_src_app_workshop_id_workshop",
-    "l": "Workshop()",
-    "c": 25,
-    "f": "apps/mobile/src/app/workshop/[id].tsx"
-   },
-   {
-    "id": "apps_mobile_src_data_rules_clampseats",
-    "l": "clampSeats()",
-    "c": 25,
-    "f": "apps/mobile/src/data/rules.ts"
-   },
-   {
-    "id": "apps_mobile_src_data_rules_maxworkshopseats",
-    "l": "maxWorkshopSeats()",
-    "c": 25,
-    "f": "apps/mobile/src/data/rules.ts"
-   },
-   {
-    "id": "apps_mobile_src_data_workshop_test_indays",
-    "l": "inDays()",
-    "c": 25,
-    "f": "apps/mobile/src/data/workshop.test.tsx"
-   },
-   {
-    "id": "apps_mobile_src_ui_stepper_stepper",
-    "l": "Stepper()",
-    "c": 25,
-    "f": "apps/mobile/src/ui/Stepper.tsx"
-   },
-   {
-    "id": "apps_mobile_src_app_workshop_id",
-    "l": "workshop/[id].tsx",
-    "c": 25,
-    "f": "apps/mobile/src/app/workshop/[id].tsx"
-   },
-   {
-    "id": "apps_mobile_src_app_workshop_id_styles",
-    "l": "styles",
-    "c": 25,
-    "f": "apps/mobile/src/app/workshop/[id].tsx"
-   },
-   {
-    "id": "apps_mobile_src_data_rules",
-    "l": "rules.ts",
-    "c": 25,
-    "f": "apps/mobile/src/data/rules.ts"
-   },
-   {
-    "id": "apps_mobile_src_data_rules_workshop_max_seats",
-    "l": "WORKSHOP_MAX_SEATS",
-    "c": 25,
-    "f": "apps/mobile/src/data/rules.ts"
-   },
-   {
-    "id": "apps_mobile_src_data_workshop_test",
-    "l": "workshop.test.tsx",
-    "c": 25,
-    "f": "apps/mobile/src/data/workshop.test.tsx"
-   },
-   {
-    "id": "apps_mobile_src_data_workshop_test_mockdata",
-    "l": "mockData",
-    "c": 25,
-    "f": "apps/mobile/src/data/workshop.test.tsx"
-   },
-   {
-    "id": "apps_mobile_src_data_workshop_test_mockparams",
-    "l": "mockParams",
-    "c": 25,
-    "f": "apps/mobile/src/data/workshop.test.tsx"
-   },
-   {
-    "id": "apps_mobile_src_ui_stepper",
-    "l": "Stepper.tsx",
-    "c": 25,
-    "f": "apps/mobile/src/ui/Stepper.tsx"
-   },
-   {
-    "id": "apps_mobile_src_ui_stepper_styles",
-    "l": "styles",
-    "c": 25,
-    "f": "apps/mobile/src/ui/Stepper.tsx"
-   },
-   {
-    "id": "docs_decisions_d39",
-    "l": "D39: T13 Workshop open points",
-    "c": 31,
-    "f": "docs/DECISIONS.md"
-   },
-   {
-    "id": "docs_translations_ar_app_strings_messages_tab_strings",
-    "l": "Arabic strings: Messages tab",
-    "c": 19,
-    "f": "docs/translations/ar-app-strings.md"
-   },
-   {
-    "id": "docs_translations_ar_app_strings_instructor_and_workshop_cards_strings",
-    "l": "Arabic strings: Instructor and workshop cards",
-    "c": 23,
-    "f": "docs/translations/ar-app-strings.md"
-   },
-   {
-    "id": "docs_translations_ar_app_strings_workshop_strings",
-    "l": "Arabic strings: Workshop",
-    "c": 31,
-    "f": "docs/translations/ar-app-strings.md"
-   }
-  ],
-  "removed": [
-   {
-    "id": "docs_translations_ar_app_strings_app_string_keys",
-    "l": "i18n app string keys (tabs, category, card, slots, auth)",
-    "c": 10,
-    "f": "docs/translations/ar-app-strings.md"
-   },
-   {
-    "id": "docs_translations_ar_app_strings_auth_strings",
-    "l": "Sign-in and sign-out strings (auth.*)",
-    "c": 10,
-    "f": "docs/translations/ar-app-strings.md"
-   },
-   {
-    "id": "docs_translations_ar_app_strings_button_labels_strings",
-    "l": "Buttons (screen-reader labels) strings",
-    "c": 10,
-    "f": "docs/translations/ar-app-strings.md"
-   },
-   {
-    "id": "docs_translations_ar_app_strings_card_strings",
-    "l": "Instructor and workshop cards strings",
-    "c": 10,
-    "f": "docs/translations/ar-app-strings.md"
-   },
-   {
-    "id": "docs_translations_ar_app_strings_messages_strings",
-    "l": "Messages tab strings",
-    "c": 10,
-    "f": "docs/translations/ar-app-strings.md"
-   },
-   {
-    "id": "docs_translations_ar_app_strings_placeholder_braces",
-    "l": "Double-brace placeholders kept verbatim",
-    "c": 10,
-    "f": "docs/translations/ar-app-strings.md"
-   },
-   {
-    "id": "docs_translations_ar_app_strings_profile_family_strings",
-    "l": "Profile and Family & kids strings",
-    "c": 10,
-    "f": "docs/translations/ar-app-strings.md"
-   },
-   {
-    "id": "docs_decisions_cfa_design_system",
-    "l": "cfa design system artifact",
-    "c": 11,
-    "f": "docs/DECISIONS.md"
-   },
-   {
-    "id": "docs_decisions_design_canvas",
-    "l": "Design canvas 'Coach For All · Hobbies' artifact",
-    "c": 11,
-    "f": "docs/DECISIONS.md"
-   }
-  ],
-  "linkDelta": 104,
-  "files": [
-   "apps/mobile/src/app/workshop/[id].tsx",
-   "apps/mobile/src/data/instructor.ts",
-   "apps/mobile/src/data/rules.ts",
-   "apps/mobile/src/data/workshop.test.tsx",
-   "apps/mobile/src/ui/Stepper.tsx",
-   "docs/DECISIONS.md",
-   "docs/translations/ar-app-strings.md"
   ]
  }
 ]

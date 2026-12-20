@@ -1,4 +1,4 @@
-import { useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Image, ScrollView, View } from 'react-native';
 import { catalog, levels, photos } from './catalog';
 import { track } from '@/data/analytics';
@@ -70,8 +70,11 @@ export function Discover({
   explore,
   dock,
   banner,
+  reset,
 }: {
   visible: boolean;
+  /** Changes when the list should start fresh: back to the top with no search or filter. */
+  reset?: number;
   open: (k: Skill) => void;
   saved: boolean;
   explore: () => void;
@@ -86,6 +89,16 @@ export function Discover({
   const vertical = useRef<React.ComponentRef<typeof ScrollView>>(null),
     horizontal = useRef<React.ComponentRef<typeof ScrollView>>(null);
   const q = query.trim();
+  const lastReset = useRef(reset);
+  useEffect(() => {
+    if (lastReset.current === reset) return;
+    lastReset.current = reset;
+    filterBy('all');
+    search('');
+    slide(0);
+    vertical.current?.scrollTo({ y: 0, animated: false });
+    horizontal.current?.scrollTo({ x: 0, animated: false });
+  }, [reset]);
   const keep = () => {
     if (q.length < 2) return;
     const next = [q, ...recent.filter((x) => x.toLowerCase() !== q.toLowerCase())].slice(0, 4);

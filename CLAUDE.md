@@ -2,7 +2,7 @@ Current mobile reference (D86)
 
 The supplied Khatwa.html phone experience replaces previous UI and journey guidance. Use docs/PROTOTYPE_TRANSITION.md and docs/BRAND.md. Keep the native implementation in apps/mobile/src/walkthrough and the archived routes outside src/app. Keep changes local until the owner explicitly requests a push.
 
-Walkthrough rules (D86–D98; the design system artifact LKFWK9qBEfa6A788b2XJEd, section "The walkthrough look", mirrors them):
+Walkthrough rules (D86–D100; the design system artifact LKFWK9qBEfa6A788b2XJEd, section "The walkthrough look", mirrors them):
 
 - Navy leads: primary buttons and text links are navy. Process Blue (`blue` in `walkthrough/ui.tsx`) is for marks only: meter, check, dots, chip bar, selected outlines, hearts.
 - Build from `walkthrough/ui.tsx` pieces: `Primary` (arrow; disabled is dashed and names what's missing), `Choice`/`Check`, `Field` (`after` for a trailing action; `muted` placeholder for example values), `Times` (day-grouped pills, for booking and rescheduling), `Notice` (tick for done, navy cross for problems), `Link`.

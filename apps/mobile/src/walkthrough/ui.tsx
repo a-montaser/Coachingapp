@@ -531,15 +531,26 @@ export function Appear({
   reduced: boolean;
   replay?: unknown;
 }) {
-  const [progress] = useState(() => new Animated.Value(reduced ? 1 : 0));
+  // A replay takes exactly the mount path: a fresh value, created while rendering, so the frame that reveals the
+  // screen is already drawn at opacity 0 and 7 pt low, as a newly mounted screen's is. Resetting the old value
+  // afterwards painted one frame at full opacity first, and on Fabric could leave Explore popping in unfaded.
+  const [shown, setShown] = useState(() => ({ replay, progress: new Animated.Value(reduced ? 1 : 0) }));
+  let progress = shown.progress;
+  if (shown.replay !== replay) {
+    progress = new Animated.Value(reduced ? 1 : 0);
+    setShown({ replay, progress });
+  }
   useEffect(() => {
-    progress.setValue(reduced ? 1 : 0);
     // JS-driven on purpose: on Fabric a re-render mid-animation (the keyboard opening for an autofocused
     // field, as on sign-in) re-applies the JS-side opacity 0 to a native-driven view and leaves it blank.
     Animated.timing(progress, { toValue: 1, duration: reduced ? 0 : 240, useNativeDriver: false }).start();
-  }, [progress, reduced, replay]);
+  }, [progress, reduced]);
   return (
     <Animated.View
+      // Never flattened away: once the fade ends (opacity 1, no offset) the New Architecture may merge this view
+      // into its parent, and the next fade then landed on the wrong native view, fading the dock with the page,
+      // leaving Explore unfaded, and setting stray views (dock icons) invisible. RN's guidance for animated views.
+      collapsable={false}
       style={{
         flex: 1,
         opacity: progress,

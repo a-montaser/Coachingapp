@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { BackHandler, KeyboardAvoidingView, PanResponder, Platform, View } from 'react-native';
+import { BackHandler, KeyboardAvoidingView, PanResponder, Platform, StyleSheet, View } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Linking from 'expo-linking';
 import * as Notifications from 'expo-notifications';
@@ -7,6 +7,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { supabase } from '@/data/supabase';
 import { track } from '@/data/analytics';
+import { isEmailLink, sessionFromUrl } from '@/data/auth';
 import { notifyMessage, startThread, useChatRealtime, useThreads } from '@/data/chat';
 import { useReminderSync } from '@/data/reminders';
 import { Chat, Inbox } from '@/walkthrough/Messages';
@@ -34,7 +35,7 @@ type Screen =
   | 'chat'
   | 'signin';
 type Tab = 'discover' | 'bookings' | 'messages' | 'profile';
-type Gate = 'settings' | 'bookings' | 'messages' | 'discover';
+type Gate = 'settings' | 'bookings' | 'messages' | 'discover' | 'profile';
 const seenKey = 'khatwa.seen';
 /** Tabs sit on Explore: the base is the history up to Explore (or Explore alone). */
 function onTab(history: Screen[], to: Tab): Screen[] {
@@ -53,6 +54,23 @@ export default function Walkthrough() {
   /** Deep links: coachforall://?booking=CFA-12345 opens that booking (after sign-in if needed);
    * ?skill=pottery opens that skill. Anything else lands where the app would anyway. */
   function follow(url: string, id: string | undefined) {
+    // The email sign-in link (D100): sign in from it, then sign-in shows "verified" (or why the link failed).
+    if (isEmailLink(url)) {
+      setHistory((h) => (h[h.length - 1] === 'signin' ? h : [...h, 'signin']));
+      void sessionFromUrl(url)
+        .then((linkedId) => {
+          if (linkedId) track('signed_in', { method: 'email' });
+          setLinked(linkedId ? { id: linkedId } : { error: 'That link didn’t sign you in. Send a new one.' });
+        })
+        .catch((e: { message?: string }) =>
+          setLinked({
+            error: /expired|invalid/i.test(e.message ?? '')
+              ? 'That link has expired or was already used. Send a new one.'
+              : 'That link didn’t sign you in. Send a new one.',
+          }),
+        );
+      return;
+    }
     const { booking, ref, skill: k } = Linking.parse(url).queryParams ?? {};
     // ?ref= is how card checkout returns (coachforall://payment-return?ref=…): show that booking.
     const linked = typeof booking === 'string' ? booking : typeof ref === 'string' ? ref : undefined;
@@ -66,6 +84,7 @@ export default function Walkthrough() {
     }
   }
   const [destination, target] = useState<Gate>('discover');
+  const [linked, setLinked] = useState<{ id?: string; error?: string }>();
   const [chat, setChat] = useState<string>();
   const [reference, viewRef] = useState<string>();
   const [account, setAccount] = useState<string>();
@@ -137,7 +156,10 @@ export default function Walkthrough() {
   const back = () => {
     if (history.length < 2) return false;
     if (history[history.length - 2] === 'welcome') setGuest(false);
-    if (screen === 'signin') expire(false);
+    if (screen === 'signin') {
+      expire(false);
+      setLinked(undefined);
+    }
     setHistory((h) => h.slice(0, -1));
     return true;
   };
@@ -219,10 +241,11 @@ export default function Walkthrough() {
       .catch(() => empty)
       .then((old) => {
         if (current !== generation.current) return;
+        // What was just picked joins what the account already had (D100), never replaces it.
         update(
           {
             ...profile,
-            interests: profile.interests.length ? profile.interests : old.interests,
+            interests: [...new Set([...old.interests, ...profile.interests])],
             levels: { ...old.levels, ...profile.levels },
             format: profile.interests.length ? profile.format : old.format,
             saved: [...new Set([...old.saved, ...profile.saved])],
@@ -234,6 +257,7 @@ export default function Walkthrough() {
   function arrive(to: Gate) {
     if (to === 'settings') setHistory((h) => [...h.filter((x) => x !== 'signin'), 'settings']);
     else tab(to);
+    setLinked(undefined);
   }
   function access(to: Gate, ref?: string) {
     target(to);
@@ -261,10 +285,12 @@ export default function Walkthrough() {
         if (i === 2) return access('bookings');
         if (i === 3) return access('messages');
         if (i === 4) return tab('profile');
-        // Re-tapping Explore or switching to Saved starts that list fresh; coming back from another tab
-        // keeps the scroll, search and filters where they were.
-        if (screen === 'discover' || shelf.saved !== (i === 1))
-          setShelf((s) => ({ saved: i === 1, fresh: s.fresh + 1 }));
+        // Re-tapping the open list starts it fresh (top, no search or filter); switching between Explore and
+        // Saved, or coming back from another tab, keeps each list where it was.
+        setShelf((s) => ({
+          saved: i === 1,
+          fresh: screen === 'discover' && s.saved === (i === 1) ? s.fresh + 1 : s.fresh,
+        }));
         tab('discover');
       }}
     />
@@ -293,28 +319,47 @@ export default function Walkthrough() {
         }}
       >
         {/* Explore stays mounted behind every other screen, so scroll, search and filters survive. */}
-        {history.includes('discover') && (
-          <View style={{ flex: 1, display: screen === 'discover' ? 'flex' : 'none' }}>
-            {/* Same fade as the other tabs each time Explore or Saved is shown, without remounting the list. */}
-            <Appear reduced={reduceMotion} replay={screen === 'discover' && `${shelf.saved}-${shelf.fresh}`}>
-              <Discover
-                key={shelf.fresh}
-                visible={screen === 'discover'}
-                {...shared}
-                open={open}
-                saved={shelf.saved}
-                explore={() => setShelf((s) => ({ saved: false, fresh: s.fresh + 1 }))}
-                dock={dock(Number(shelf.saved))}
-                banner={account && <NextUp userId={account} open={(ref) => access('bookings', ref)} />}
-              />
-            </Appear>
-          </View>
-        )}
+        {/* Explore and Saved are two lists, both kept mounted, so switching tabs never rebuilds their photos
+            (a rebuilt list showed blank pictures popping in, where the other tabs fade in whole). The hidden one is
+            invisible rather than display:none, which on the New Architecture would rebuild its native views too. */}
+        {history.includes('discover') &&
+          ([false, true] as const).map((savedList) => {
+            const shown = screen === 'discover' && shelf.saved === savedList;
+            return (
+              <View
+                key={String(savedList)}
+                pointerEvents={shown ? 'auto' : 'none'}
+                accessibilityElementsHidden={!shown}
+                importantForAccessibility={shown ? 'auto' : 'no-hide-descendants'}
+                style={shown ? { flex: 1 } : [StyleSheet.absoluteFill, { opacity: 0 }]}
+              >
+                <Appear reduced={reduceMotion} replay={shown && shelf.fresh}>
+                  <Discover
+                    visible={shown}
+                    reset={shelf.fresh}
+                    {...shared}
+                    open={open}
+                    saved={savedList}
+                    explore={() => setShelf((s) => ({ saved: false, fresh: s.fresh + 1 }))}
+                    dock={dock(Number(savedList))}
+                    banner={account && <NextUp userId={account} open={(ref) => access('bookings', ref)} />}
+                  />
+                </Appear>
+              </View>
+            );
+          })}
         {screen !== 'discover' && (
           <Appear key={screen} reduced={reduceMotion}>
             {screen === 'signin' ? (
               <SignIn
-                note={expired ? 'Your session ended. Sign in again to carry on where you were.' : undefined}
+                linked={linked}
+                note={
+                  expired
+                    ? 'Your session ended. Sign in again to carry on where you were.'
+                    : destination === 'profile'
+                      ? 'Sign up or sign in to keep your interests. If you already have an account, we add them to it.'
+                      : undefined
+                }
                 back={back}
                 login={(id) => {
                   login(id);
@@ -435,7 +480,11 @@ export default function Walkthrough() {
                   update(p);
                   setDraft(p);
                   edit(false);
-                  tab('profile');
+                  // A first setup ends at sign-up (D100): an existing account gets these interests added,
+                  // a new number or email gets a new account; either way the learning profile comes next.
+                  if (account || editing) return tab('profile');
+                  target('profile');
+                  go('signin');
                 }}
               />
             )}
