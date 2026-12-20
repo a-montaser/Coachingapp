@@ -1,11 +1,15 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { BackHandler, KeyboardAvoidingView, PanResponder, Platform, View } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Linking from 'expo-linking';
+import * as Notifications from 'expo-notifications';
 import { StatusBar } from 'expo-status-bar';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { supabase } from '@/data/supabase';
 import { track } from '@/data/analytics';
+import { notifyMessage, startThread, useChatRealtime, useThreads } from '@/data/chat';
+import { useReminderSync } from '@/data/reminders';
+import { Chat, Inbox } from '@/walkthrough/Messages';
 import { useA11y } from '@/theme/useA11y';
 import { LearningProfile, Setup, Welcome, type Step } from '@/walkthrough/Setup';
 import { Discover, Detail } from '@/walkthrough/Discover';
@@ -18,8 +22,19 @@ import { empty, persist, restore, toggle, useOffers, type Offer, type Profile } 
 import { Appear, Dock, white, w, type Skill } from '@/walkthrough/ui';
 
 type Screen =
-  'welcome' | Step | 'profile' | 'discover' | 'detail' | 'booking' | 'settings' | 'bookings' | 'signin';
-type Tab = 'discover' | 'bookings' | 'profile';
+  | 'welcome'
+  | Step
+  | 'profile'
+  | 'discover'
+  | 'detail'
+  | 'booking'
+  | 'settings'
+  | 'bookings'
+  | 'messages'
+  | 'chat'
+  | 'signin';
+type Tab = 'discover' | 'bookings' | 'messages' | 'profile';
+type Gate = 'settings' | 'bookings' | 'messages' | 'discover';
 const seenKey = 'khatwa.seen';
 /** Tabs sit on Explore: the base is the history up to Explore (or Explore alone). */
 function onTab(history: Screen[], to: Tab): Screen[] {
@@ -50,7 +65,8 @@ export default function Walkthrough() {
       setHistory((h) => [...onTab(h, 'discover'), 'detail']);
     }
   }
-  const [destination, target] = useState<'settings' | 'bookings' | 'discover'>('discover');
+  const [destination, target] = useState<Gate>('discover');
+  const [chat, setChat] = useState<string>();
   const [reference, viewRef] = useState<string>();
   const [account, setAccount] = useState<string>();
   const signedIn = useRef<string>(undefined),
@@ -59,6 +75,19 @@ export default function Walkthrough() {
     signedIn.current = account;
     showing.current = screen;
   });
+  /** A tapped notification: a message opens its chat, a session reminder (id = booking ref) its booking. */
+  function tapped(r: Notifications.NotificationResponse | null) {
+    if (!r || !signedIn.current) return;
+    const { identifier, content } = r.notification.request;
+    const thread = content.data?.threadId;
+    if (typeof thread === 'string') {
+      setChat(thread);
+      setHistory((h) => [...onTab(h, 'messages'), 'chat']);
+    } else if (/^CFA-\d{5}$/.test(identifier)) {
+      viewRef(identifier);
+      setHistory((h) => onTab(h, 'bookings'));
+    }
+  }
   const [expired, expire] = useState(false);
   const [profile, setProfile] = useState<Profile>(empty),
     [draft, setDraft] = useState(empty);
@@ -75,10 +104,11 @@ export default function Walkthrough() {
     async function load() {
       const { data } = await supabase.auth.getSession();
       const id = data.session?.user.id;
-      const [p, seen, link] = await Promise.all([
+      const [p, seen, link, response] = await Promise.all([
         restore(id),
         AsyncStorage.getItem(seenKey),
         Linking.getInitialURL().catch(() => null),
+        Notifications.getLastNotificationResponseAsync().catch(() => null),
       ]);
       if (active) {
         setProfile(p);
@@ -87,6 +117,7 @@ export default function Walkthrough() {
         // Returning learners skip the welcome and land on Explore.
         if (id || seen || p.interests.length || p.saved.length) setHistory(['discover']);
         if (link) follow(link, id);
+        tapped(response);
       }
     }
     void load()
@@ -114,9 +145,11 @@ export default function Walkthrough() {
   useEffect(() => {
     const h = BackHandler.addEventListener('hardwareBackPress', goBack);
     const l = Linking.addEventListener('url', ({ url }) => follow(url, signedIn.current));
+    const n = Notifications.addNotificationResponseReceivedListener(tapped);
     return () => {
       h.remove();
       l.remove();
+      n.remove();
     };
   }, []);
   // iOS: a swipe from the left edge goes back, as in any native stack. Explore's carousel is out of reach:
@@ -139,14 +172,32 @@ export default function Walkthrough() {
         signedIn.current = undefined;
         setAccount(undefined);
         const top = showing.current;
-        if (top !== 'bookings') return; // Settings works signed out: it just shows the guest version.
-        target(top);
+        // Settings works signed out: it just shows the guest version.
+        if (top !== 'bookings' && top !== 'messages' && top !== 'chat') return;
+        target(top === 'chat' ? 'messages' : top);
         expire(true);
         setHistory((h) => [...h, 'signin']);
       });
     });
     return () => data.subscription.unsubscribe();
   }, []);
+  // Signed in: reminders follow the bookings, and messages arrive live with a phone notification.
+  useReminderSync();
+  const threads = useThreads(account).data;
+  const unread = threads?.reduce((n, th) => n + th.unread, 0) ?? 0;
+  const names = useRef<Record<string, string>>({});
+  useEffect(() => {
+    names.current = Object.fromEntries((threads ?? []).map((th) => [th.id, th.other_name ?? '']));
+  });
+  useChatRealtime(account, (m) => {
+    void notifyMessage(names.current[m.thread_id] || 'New message', m.body, m.thread_id, () => {}).catch(
+      () => {},
+    );
+  });
+  async function message(instructor: string) {
+    setChat(await startThread(instructor));
+    go('chat');
+  }
   const update = (p: Profile, id = account) => {
     setProfile(p);
     void persist(p, id).catch(() => console.warn('Could not save learning profile'));
@@ -180,11 +231,11 @@ export default function Walkthrough() {
         );
       });
   };
-  function arrive(to: 'bookings' | 'settings' | 'discover') {
+  function arrive(to: Gate) {
     if (to === 'settings') setHistory((h) => [...h.filter((x) => x !== 'signin'), 'settings']);
     else tab(to);
   }
-  function access(to: 'bookings' | 'settings' | 'discover', ref?: string) {
+  function access(to: Gate, ref?: string) {
     target(to);
     viewRef(ref);
     if (account) arrive(to);
@@ -198,12 +249,18 @@ export default function Walkthrough() {
     choose(k);
     go('detail');
   };
-  const dock = (active: number) => (
+  // One dock for every tab, mounted once: rebuilding its icons on each screen left them blank on iOS.
+  // A tab screen places <DockSlot/> where the dock goes; the real one below shows while a slot is mounted.
+  const [dockAt, setDockAt] = useState<number | null>(null);
+  const dock = (active: number) => <DockSlot at={active} show={setDockAt} />;
+  const theDock = (
     <Dock
-      active={active}
+      active={dockAt ?? 0}
+      unread={unread}
       pick={(i) => {
         if (i === 2) return access('bookings');
-        if (i === 3) return tab('profile');
+        if (i === 3) return access('messages');
+        if (i === 4) return tab('profile');
         // Re-tapping Explore or switching to Saved starts that list fresh; coming back from another tab
         // keeps the scroll, search and filters where they were.
         if (screen === 'discover' || shelf.saved !== (i === 1))
@@ -289,7 +346,25 @@ export default function Walkthrough() {
                 initialRef={reference}
                 back={back}
                 again={open}
+                chat={message}
                 dock={dock(2)}
+              />
+            ) : screen === 'messages' ? (
+              <Inbox
+                userId={account!}
+                open={(id) => {
+                  setChat(id);
+                  go('chat');
+                }}
+                dock={dock(3)}
+              />
+            ) : screen === 'chat' ? (
+              <Chat
+                key={chat}
+                userId={account!}
+                threadId={chat!}
+                back={back}
+                booking={(ref) => access('bookings', ref)}
               />
             ) : screen === 'welcome' ? (
               <Welcome
@@ -306,7 +381,7 @@ export default function Walkthrough() {
                 settings={() => go('settings')}
                 p={visible}
                 edit={() => start(true)}
-                dock={dock(3)}
+                dock={dock(4)}
                 matches={() => tab('discover')}
               />
             ) : screen === 'detail' ? (
@@ -363,7 +438,17 @@ export default function Walkthrough() {
             )}
           </Appear>
         )}
+        <View style={{ display: dockAt === null ? 'none' : 'flex' }}>{theDock}</View>
       </View>
     </KeyboardAvoidingView>
   );
+}
+
+/** Marks where a tab screen wants the dock; the shared dock shows while this is mounted. */
+function DockSlot({ at, show }: { at: number; show: (at: number | null) => void }) {
+  useLayoutEffect(() => {
+    show(at);
+    return () => show(null);
+  }, [at, show]);
+  return null;
 }

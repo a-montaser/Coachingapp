@@ -159,7 +159,7 @@ export const component = {
     ink: '#ffffff',
     figure: 120,
     wordmark: 280,
-    morphMs: 1700,
+    morphMs: 2700, // owner D97: one second slower than the original 1700
     holdMs: 450,
     fadeMs: 350,
   },

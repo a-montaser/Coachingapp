@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { View } from 'react-native';
+import { Asset } from 'expo-asset';
 import * as SplashScreen from 'expo-splash-screen';
 import { SplashIntro } from '@/ui/SplashIntro';
 import { Slot } from 'expo-router';
@@ -7,8 +8,18 @@ import { useFonts } from 'expo-font';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { font } from '@cfa/tokens';
 import { queryClient } from '@/data/queryClient';
+import { photos } from '@/walkthrough/catalog';
 
 void SplashScreen.preventAutoHideAsync();
+
+// Expo Go fetches each photo from Metro the first time it shows. Asset.loadAsync saves them on the phone, and
+// from then on require() resolves to that local copy, so the dashboard opens with its pictures in (D97).
+// shortcut: 20 s cap so a very slow phone still gets in; photos that miss it load in place as before.
+const preloadPhotos = () =>
+  Promise.race([
+    Asset.loadAsync(Object.values(photos)).catch(() => undefined),
+    new Promise((done) => setTimeout(done, 20000)),
+  ]);
 
 const faces = Object.fromEntries(
   [
@@ -25,7 +36,7 @@ export default function Layout() {
     <QueryClientProvider client={queryClient}>
       <View style={{ flex: 1 }}>
         <Slot />
-        {intro && <SplashIntro onDone={() => setIntro(false)} />}
+        {intro && <SplashIntro waitFor={preloadPhotos} onDone={() => setIntro(false)} />}
       </View>
     </QueryClientProvider>
   );

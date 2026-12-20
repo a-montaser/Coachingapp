@@ -5,11 +5,11 @@ import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 
 const dir = new URL('../assets/walkthrough/', import.meta.url);
 const lines = readdirSync(dir)
-  .filter((f) => /^icon-[a-z]+\.png$/.test(f))
+  .filter((f) => /^icon-[a-z-]+\.png$/.test(f))
   .sort()
   .map(
     (f) =>
-      `  ${f.slice(5, -4)}: 'data:image/png;base64,${readFileSync(new URL(f, dir)).toString('base64')}',`,
+      `  '${f.slice(5, -4)}': 'data:image/png;base64,${readFileSync(new URL(f, dir)).toString('base64')}',`,
   );
 writeFileSync(
   new URL('../src/walkthrough/icons.ts', import.meta.url),

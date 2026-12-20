@@ -89,6 +89,7 @@ export function MyBookings({
   initialRef,
   back,
   again,
+  chat,
   dock,
 }: {
   userId: string;
@@ -96,6 +97,8 @@ export function MyBookings({
   back: () => void;
   /** Book the same skill again from a past booking. */
   again: (k: Skill) => void;
+  /** Open (or start) the chat with this booking's instructor. */
+  chat: (instructorId: string) => Promise<void>;
   dock: ReactNode;
 }) {
   const q = useMyBookings(userId),
@@ -423,6 +426,16 @@ export function MyBookings({
           </View>
         )}
         <View style={{ alignItems: 'flex-start' }}>
+          <Link
+            underline
+            icon="chat"
+            label={'Message ' + b.instructor_name.split(' ')[0]}
+            on={() =>
+              void chat(b.instructor_id).catch(() =>
+                notify('The chat could not open. Check your connection and try again.'),
+              )
+            }
+          />
           <Link underline label="Need help with this booking?" on={() => help('booking ' + b.ref)} />
         </View>
         {canRate(b.display_status) && (

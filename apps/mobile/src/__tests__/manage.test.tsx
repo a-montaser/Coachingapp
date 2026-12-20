@@ -2,7 +2,7 @@ import { fireEvent, render, screen } from '@testing-library/react-native';
 import { MyBookings } from '@/walkthrough/MyBookings';
 import { cancelBooking, rescheduleBooking, runCheckout } from '@/data/checkout';
 import { Settings, SignIn } from '@/walkthrough/Account';
-import { signOut } from '@/data/auth';
+import { saveFirstName, signOut } from '@/data/auth';
 import { found, when } from '@/walkthrough/model';
 import { rateBooking } from '@/data/ratings';
 import { deleteMyAccount } from '@/data/privacy';
@@ -22,6 +22,7 @@ const mockBooking = {
   title: 'Wheel throwing',
   discipline_en: 'Pottery',
   instructor_name: 'Yasmine',
+  instructor_id: 'yasmine',
   venue_name: 'Clay Room',
   starts_at: '2032-04-10T09:00:00Z',
   ends_at: '2032-04-10T11:00:00Z',
@@ -43,6 +44,11 @@ jest.mock('@/data/auth', () => ({
   useSession: () => ({ session: { user: { id: 'learner', phone: '201000000000' } } }),
   useProfile: () => ({ data: { first_name: 'Omar' } }),
   signOut: jest.fn(async () => ({ error: null })),
+  sendCode: jest.fn(async () => ({ error: null })),
+  verifyCode: jest.fn(async () => ({ data: { session: { user: { id: 'new-learner' } } }, error: null })),
+  firstNameOf: jest.fn(async () => null),
+  saveFirstName: jest.fn(async () => {}),
+  authErrorKey: () => 'auth.genericError',
 }));
 jest.mock('@/data/bookings', () => ({
   ...jest.requireActual('@/data/bookings'),
@@ -81,7 +87,15 @@ jest.mock('@/data/checkout', () => ({
 }));
 const tap = async (label: string) => fireEvent.press(await screen.findByText(label));
 async function details() {
-  await render(<MyBookings userId="learner" back={jest.fn()} again={jest.fn()} dock={null} />);
+  await render(
+    <MyBookings
+      userId="learner"
+      back={jest.fn()}
+      again={jest.fn()}
+      chat={jest.fn(async () => {})}
+      dock={null}
+    />,
+  );
   await tap('Wheel throwing');
 }
 test('a cancellation shows credit and requires explicit confirmation', async () => {
@@ -139,11 +153,14 @@ test('a finished session can be rated once and booked again', async () => {
     starts_at: '2020-04-10T09:00:00Z',
     ends_at: '2020-04-10T11:00:00Z',
   };
-  const again = jest.fn();
-  await render(<MyBookings userId="learner" back={jest.fn()} again={again} dock={null} />);
+  const again = jest.fn(),
+    chat = jest.fn(async () => {});
+  await render(<MyBookings userId="learner" back={jest.fn()} again={again} chat={chat} dock={null} />);
   await tap('Past');
   await tap('Wheel throwing');
   expect(screen.queryByText('Get directions')).toBeNull();
+  await tap('Message ' + mockBooking.instructor_name.split(' ')[0]);
+  expect(chat).toHaveBeenCalledWith(mockBooking.instructor_id);
   await fireEvent.press(screen.getByLabelText('Rate 5 out of 5'));
   expect(rateBooking).toHaveBeenCalledWith('REF123', 5, '');
   expect(await screen.findByText('Thanks for rating')).toBeTruthy();
@@ -182,4 +199,16 @@ test('Google sign-in is look-only for now and says so instead of failing', async
   await fireEvent.press(screen.getByLabelText('Continue with Google'));
   expect(screen.getByText('Google sign-in is coming soon. Use your phone number for now.')).toBeTruthy();
   expect(login).not.toHaveBeenCalled();
+});
+
+test('a first sign-in asks for a first name before carrying on', async () => {
+  const login = jest.fn();
+  await render(<SignIn login={login} back={jest.fn()} />);
+  await fireEvent.changeText(screen.getByLabelText('Phone number'), '1002345678');
+  await fireEvent.press(screen.getByText('Send code'));
+  await fireEvent.changeText(await screen.findByPlaceholderText('6-digit code'), '111111');
+  await fireEvent.changeText(await screen.findByLabelText('First name'), 'Omar ');
+  await fireEvent.press(screen.getByText('Continue'));
+  expect(saveFirstName).toHaveBeenCalledWith('new-learner', 'Omar ');
+  expect(login).toHaveBeenCalledWith('new-learner');
 });

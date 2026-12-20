@@ -1,6 +1,8 @@
 import { component } from '@cfa/tokens';
 import {
   authErrorKey,
+  firstNameOf,
+  saveFirstName,
   formatEgMobile,
   isValidEgMobile,
   sendCode,
@@ -80,14 +82,17 @@ export function SignIn({
   /** Why sign-in is showing, when the app sent the learner here (an expired session). */
   note?: string;
 }) {
-  const [phase, go] = useState<'phone' | 'code'>('phone');
+  const [phase, go] = useState<'phone' | 'code' | 'name'>('phone');
+  // Signed in but no first name yet: who to finish signing in once the name is given (or skipped).
+  const [pending, hold] = useState<string>();
   const [busy, setBusy] = useState(false),
     [error, report] = useState('');
   const lock = useRef(false);
   const previous = () => {
     if (busy) return;
     report('');
-    if (phase === 'code') go('phone');
+    if (phase === 'name') login(pending!);
+    else if (phase === 'code') go('phone');
     else back();
   };
   useBack(previous);
@@ -106,6 +111,14 @@ export function SignIn({
     }
   }
   const bar = (label: string) => <Bar label={label} back={previous} />;
+  const [name, call] = useState('');
+  function named() {
+    return perform(async () => {
+      await saveFirstName(pending!, name);
+      void queryClient.invalidateQueries({ queryKey: ['profile', pending] });
+      login(pending!);
+    });
+  }
   const [phone, number] = useState(''),
     [code, token] = useState(''),
     [wait, count] = useState(0);
@@ -132,7 +145,13 @@ export function SignIn({
         return report(authMessage(error));
       }
       track('signed_in', { method: 'phone' });
-      login(data.session.user.id);
+      const id = data.session.user.id;
+      // Instructors see the name on bookings and in chat: ask for it once, the first time.
+      if (!(await firstNameOf(id).catch(() => 'unknown'))) {
+        hold(id);
+        return go('name');
+      }
+      login(id);
     });
   }
   // shortcut: Apple and Google are look-only until the Supabase providers are switched on before launch;
@@ -192,6 +211,41 @@ export function SignIn({
       </>
     );
 
+  if (phase === 'name')
+    return (
+      <>
+        <Bar label="Your name" />
+        <Body>
+          <Title>What should we call you?</Title>
+          <Sub>Your instructor sees your first name on the booking and in messages.</Sub>
+          <Field
+            autoFocus
+            autoComplete="given-name"
+            textContentType="givenName"
+            autoCapitalize="words"
+            maxLength={40}
+            placeholder="First name"
+            placeholderTextColor={muted}
+            accessibilityLabel="First name"
+            value={name}
+            onChangeText={call}
+            returnKeyType="done"
+            onSubmitEditing={() => void named()}
+          />
+        </Body>
+        <Foot>
+          {!!error && <Sub>{error}</Sub>}
+          <Primary
+            label={busy ? en.review.processing : name.trim() ? 'Continue' : 'Add your first name'}
+            on={() => void named()}
+            disabled={busy || !name.trim()}
+          />
+          <View style={{ alignItems: 'center' }}>
+            <Link label="Skip for now" on={() => login(pending!)} />
+          </View>
+        </Foot>
+      </>
+    );
   return (
     <>
       {bar(en.auth.signIn)}

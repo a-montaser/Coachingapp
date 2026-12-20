@@ -12,6 +12,17 @@ jest.mock('@/data/supabase', () => ({
     },
   },
 }));
+jest.mock('expo-notifications', () => ({
+  getLastNotificationResponseAsync: async () => null,
+  addNotificationResponseReceivedListener: () => ({ remove: jest.fn() }),
+}));
+jest.mock('@/data/reminders', () => ({ useReminderSync: jest.fn(), askReminderPermission: jest.fn() }));
+jest.mock('@/data/chat', () => ({
+  useThreads: () => ({ data: undefined }),
+  useChatRealtime: jest.fn(),
+  notifyMessage: jest.fn(),
+  startThread: jest.fn(),
+}));
 jest.mock('@/theme/useA11y', () => ({ useA11y: () => ({ reduceMotion: true }) }));
 jest.mock('@/walkthrough/model', () => ({
   ...jest.requireActual('@/walkthrough/model'),

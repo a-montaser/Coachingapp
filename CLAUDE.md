@@ -2,13 +2,13 @@ Current mobile reference (D86)
 
 The supplied Khatwa.html phone experience replaces previous UI and journey guidance. Use docs/PROTOTYPE_TRANSITION.md and docs/BRAND.md. Keep the native implementation in apps/mobile/src/walkthrough and the archived routes outside src/app. Keep changes local until the owner explicitly requests a push.
 
-Walkthrough rules (D86–D93; the design system artifact LKFWK9qBEfa6A788b2XJEd, section "The walkthrough look", mirrors them):
+Walkthrough rules (D86–D98; the design system artifact LKFWK9qBEfa6A788b2XJEd, section "The walkthrough look", mirrors them):
 
 - Navy leads: primary buttons and text links are navy. Process Blue (`blue` in `walkthrough/ui.tsx`) is for marks only: meter, check, dots, chip bar, selected outlines, hearts.
 - Build from `walkthrough/ui.tsx` pieces: `Primary` (arrow; disabled is dashed and names what's missing), `Choice`/`Check`, `Field` (`after` for a trailing action; `muted` placeholder for example values), `Times` (day-grouped pills, for booking and rescheduling), `Notice` (tick for done, navy cross for problems), `Link`.
 - Icons: add the PNG to `assets/walkthrough/` and run `node apps/mobile/scripts/embed-icons.mjs`; never `require` icons (D93).
 - Dates: `stamp()` / `when()` from `walkthrough/model.ts`, never `toLocaleString`.
-- Navigation (D90): push and pop the one history in `app/index.tsx`; a screen with inner pages registers them with `useBack` from `walkthrough/back.ts`. Tab roots (Explore, Saved, Bookings, Profile) show `Dock` and no back arrow; task screens hide it.
+- Navigation (D90): push and pop the one history in `app/index.tsx`; a screen with inner pages registers them with `useBack` from `walkthrough/back.ts`. Tab roots (Explore, Saved, Bookings, Messages, Profile) show `Dock` and no back arrow; task screens hide it.
 - Help, privacy, sign-in (D91): "Contact support" via `help()` in `walkthrough/help.ts` on any screen where money, codes or accounts can go wrong; usage events via `track()` in `data/analytics.ts` (no names or numbers). Apple sign-in is iOS only. Settings (D92) opens from the cog on the learning profile and holds account, credit, privacy and help.
 - Never let a learner reach a dead end or an unseen name. Unbookable catalogue items say so. The detail names the real session and instructor. Real instructors get initials, not stock faces.
 - Visual check without a phone: `EXPO_PUBLIC_E2E=1 npx expo start --web`, with react-native-web and a react-dom matching react exactly, both installed `--no-save` (owner approval each time) and removed afterwards. Web needs stubs for `AccessibilityInfo.isReduceTransparencyEnabled` and friends, and hosted Edge Functions have no CORS, so card checkout only works there with web security off. Never commit any of it.

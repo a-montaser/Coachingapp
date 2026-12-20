@@ -43,6 +43,7 @@ export function Copy({
   color = navy,
   style,
   fit = false,
+  lines,
 }: {
   children: ReactNode;
   size?: number;
@@ -50,11 +51,13 @@ export function Copy({
   color?: string;
   style?: TextStyle;
   fit?: boolean;
+  /** Cut off with an ellipsis after this many lines. */
+  lines?: number;
 }) {
   return (
     <Text
       adjustsFontSizeToFit={fit}
-      numberOfLines={fit ? 1 : undefined}
+      numberOfLines={fit ? 1 : lines}
       style={[
         face(bold ? 'headline' : 'body'),
         {
@@ -312,32 +315,63 @@ export function Bar({
     </View>
   );
 }
-/** The tab bar on the four tab roots (Explore, Saved, Bookings, Profile); task screens hide it. */
-export function Dock({ active, pick }: { active: number; pick: (tab: number) => void }) {
+/** The tab bar on the tab roots (Explore, Saved, Bookings, Messages, Profile); task screens hide it. */
+const labels = ['Explore', 'Saved', 'Bookings', 'Messages', 'Profile'];
+export function Dock({
+  active,
+  pick,
+  unread = 0,
+}: {
+  active: number;
+  pick: (tab: number) => void;
+  /** Unread messages: a dot on Messages. */
+  unread?: number;
+}) {
   return (
     <View
       style={{
         ...row,
         flexShrink: 0,
         backgroundColor: white,
-        justifyContent: 'space-around',
         paddingVertical: 2 * w,
         borderTopWidth: 1,
         borderColor: navy + '1f',
       }}
     >
-      {(['compass', 'heart', 'calendar', 'private'] as const).map((icon, i) => {
+      {(['compass', 'heart', 'calendar', 'chat', 'private'] as const).map((icon, i) => {
         const on = i === active;
         return (
           <Tap
             key={icon}
             on={() => pick(i)}
             selected={on}
-            style={{ ...center, minHeight: 46, gap: w, flex: 1 }}
+            label={labels[i] + (i === 3 && unread ? ', ' + unread + ' unread' : '')}
+            style={{ ...center, minHeight: 46, gap: w, width: '20%' }}
           >
-            <Icon key={on ? 'selected' : 'idle'} name={icon} color={on ? blue : navy} size={6.4 * w} />
-            <Copy size={3.45} bold={on}>
-              {['Explore', 'Saved', 'Bookings', 'Profile'][i]}
+            {/* Pre-coloured and both kept mounted: tinting or remounting images on iOS left dock icons blank. */}
+            <View style={{ width: 6.4 * w, height: 6.4 * w }}>
+              <View style={{ position: 'absolute', opacity: on ? 0 : 1 }}>
+                <Icon name={`dock-${icon}`} color={null} size={6.4 * w} />
+              </View>
+              <View style={{ position: 'absolute', opacity: on ? 1 : 0 }}>
+                <Icon name={`dock-${icon}-on`} color={null} size={6.4 * w} />
+              </View>
+              {i === 3 && unread > 0 && (
+                <View
+                  style={{
+                    ...circle(2.6),
+                    position: 'absolute',
+                    top: -0.4 * w,
+                    right: -0.8 * w,
+                    backgroundColor: blue,
+                    borderWidth: 1.5,
+                    borderColor: white,
+                  }}
+                />
+              )}
+            </View>
+            <Copy fit size={3.3} bold={on}>
+              {labels[i]}
             </Copy>
           </Tap>
         );

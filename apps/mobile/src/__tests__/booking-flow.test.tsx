@@ -20,6 +20,7 @@ const mockOffer: Offer = {
   venue: { area: { name_en: 'Maadi' } },
   instructor: { display_name: 'Yasmine' },
 };
+jest.mock('@/data/reminders', () => ({ askReminderPermission: jest.fn(async () => {}) }));
 jest.mock('@/data/auth', () => ({
   ...jest.requireActual('@/data/auth'),
   useSession: () => ({ session: mockSession }),

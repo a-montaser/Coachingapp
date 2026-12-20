@@ -59,6 +59,17 @@ export function useProfile(userId: string | undefined) {
   });
 }
 
+/** The first name instructors see on bookings and in chat; null until the learner gives one. */
+export async function firstNameOf(userId: string) {
+  const { data, error } = await supabase.from('profiles').select('first_name').eq('id', userId).maybeSingle();
+  if (error) throw error;
+  return (data?.first_name as string | null | undefined) ?? null;
+}
+export async function saveFirstName(userId: string, name: string) {
+  const { error } = await supabase.from('profiles').update({ first_name: name.trim() }).eq('id', userId);
+  if (error) throw error;
+}
+
 /**
  * The signed-in person's instructor row id, or null for a learner (SQL `my_instructor_id()`). Instructors
  * sign in for chat only until Phase 3's instructor mode (D67), so the tabs show Messages and Profile.

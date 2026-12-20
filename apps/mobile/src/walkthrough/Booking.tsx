@@ -1,3 +1,4 @@
+import { askReminderPermission } from '@/data/reminders';
 import { useState } from 'react';
 import { ActivityIndicator, View } from 'react-native';
 import {
@@ -165,6 +166,8 @@ export function Booking({
       for (const key of ['credit', 'myBookings', 'walkthrough-slots'])
         void queryClient.invalidateQueries({ queryKey: [key] });
       track('booked', { skill: k, method, status: data.display_status });
+      // Reminders (2 hours before, by default) need notifications: asked once, right after the first booking.
+      void askReminderPermission().catch(() => {});
       go('success');
       return true;
     }
@@ -351,6 +354,10 @@ export function Booking({
           {summary}
           <Copy style={{ textAlign: 'center' }}>
             {time?.day} at {time?.time} · Cairo time
+          </Copy>
+          <Copy size={3.7} style={{ textAlign: 'center', marginTop: 2 * w }}>
+            With notifications on, we remind you 2 hours before. Message your instructor from the booking any
+            time.
           </Copy>
         </Body>
         {footer(

@@ -49,7 +49,7 @@ Owner setup before these work on the hosted project (and, for Apple and Google, 
 ## Data boundaries
 
 - The catalogue and lesson previews come from the supplied file. Published workshop and private offerings with matching skill and format supply live details. Pottery titles distinguish wheel, handbuilding and glazing, watercolour maps to watercolor, and calligraphy maps to lettering. See `src/walkthrough/model.ts` for the mapping. Only the first workshop per skill is presented, ordered by price and ID. Tutor selection can show multiple private offers.
-- The repo seed has matching workshops for wheel pottery, handbuilding, glazing, watercolor and calligraphy, plus private oud, English and French lessons. Availability also requires an upcoming slot with space. Other prototype entries retain their sample content and cannot be reserved until matching inventory exists. The provided portraits illustrate the designs and are not verified instructor photos. No sample slots or new instructors have been inserted.
+- The repo seed has matching workshops for wheel pottery, handbuilding, glazing, watercolor and calligraphy, plus private oud, English and French lessons. Availability also requires an upcoming slot with space. `supabase/demo_inventory.sql` (D95) adds a fictional bookable session for every other catalogue skill (the catalogue's first teacher for private lessons, named instructors for workshops, the catalogue's area and price) and tops every lesson's dates up to six weeks ahead; run it again to refresh the dates. The provided portraits illustrate the designs and are not verified instructor photos.
 - Learning profiles and saved skills use device storage. Account sync needs `supabase/migrations/20261217000000_learning_profile.sql`. This adds a separate table with owner-only row policies. Existing compatible interests can initialize a profile. Saved skills and instructor favourites have different keys and stay separate.
 - No backend deployment is part of this local change. Payment provider selection continues to follow server configuration.
 
@@ -57,17 +57,20 @@ Owner setup before these work on the hosted project (and, for Apple and Google, 
 
 The former routes are under `apps/mobile/src/archived`, outside the active router. Supporting modules remain in `src/data`, `src/ui`, `src/theme`, `src/i18n`, and `supabase`. The original Phase 1 and Phase 2 Maestro flows remain under `apps/mobile/e2e`.
 
-| Journey omitted or replaced | Retained screens |
+Brought back since: cancel and reschedule, directions, Book again, add to calendar, rating, credit history, sign out and settings (D90–D92); messaging, session reminders and first-name capture (D96).
+
+| Still omitted, most critical first | Retained screens |
 | --- | --- |
-| First-name registration, previous category and interest setup, area and instructor preferences | `_layout`, `(auth)`, `(onboarding)`, `preferences` |
-| Home, category tray, starting soon board and old tab navigation | `(tabs)/index`, `(tabs)/_layout` |
-| Map search, location, sorting, advanced filters, previous sports and education categories | `(tabs)/explore`, `filters`, `sort` |
-| Detailed instructor pages, month calendar, instructor ratings and instructor favourites | `instructor`, `favourites` |
-| Legacy workshop pages, group sessions, multiple seats, notes, repeat weekly and series checkout | `workshop`, `book`, `review` |
-| Advanced booking filters, directions and Book again | `(tabs)/bookings`, `bookings-filter`, `booking`, `cancel`, `reschedule` |
-| Confirmation sharing, reminders, calendar export and rating a session | `confirmed`, `remind`, `rate` |
-| Learner and instructor messaging, typing, read receipts, replies and notifications | `(tabs)/messages`, `chat` |
-| Appearance, language and RTL controls, credit ledger | `(tabs)/profile`, `appearance`, `language`, `credit`, `sign-out` |
+| Instructor pages, bio and ratings before booking | `instructor` |
+| Sports and Education categories (their offerings exist in the database) | `(tabs)/explore` |
+| Location: map, near me, area preference, distance | `(tabs)/explore`, `preferences` |
+| Sorting and advanced filters (price, time, instructor gender) | `filters`, `sort` |
+| Multiple seats, notes, repeat weekly and series checkout | `book`, `review` |
+| Swipe to reply in chat; reminder timing choice | `chat/[threadId]`, `remind` |
+| Confirmation sharing | `confirmed` |
+| Instructor favourites | `favourites` |
+| My bookings filters | `bookings-filter` |
+| Appearance (dark mode); language and RTL (deferred to the last phase) | `appearance`, `language` |
 | Development gallery and sheet previews | `gallery`, `gallery-sheet` |
 
 Kids and family had already been removed before this transition. Their existing database rules remain intact.

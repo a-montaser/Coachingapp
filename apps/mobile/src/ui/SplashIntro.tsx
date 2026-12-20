@@ -1,12 +1,11 @@
 import * as SplashScreen from 'expo-splash-screen';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { StyleSheet, View, type ImageSourcePropType } from 'react-native';
 import Animated, {
   Easing,
   interpolate,
   useAnimatedStyle,
   useSharedValue,
-  withDelay,
   withTiming,
 } from 'react-native-reanimated';
 import { component } from '@cfa/tokens';
@@ -70,20 +69,35 @@ const Piece = ({ src, style }: { src: ImageSourcePropType; style: object }) => (
  * slide out from behind the K to spell KHATWA, and the whole layer fades to the app. Reduce Motion: the wordmark, still.
  * Touches pass through and screen readers skip it, so it never blocks the app or the e2e journey.
  */
-export function SplashIntro({ onDone }: { onDone: () => void }) {
+export function SplashIntro({ onDone, waitFor }: { onDone: () => void; waitFor?: () => Promise<unknown> }) {
   const { reduceMotion } = useA11y();
   const p = useSharedValue(reduceMotion ? 1 : 0);
   const fade = useSharedValue(1);
+  const [held, setHeld] = useState(false);
+  const [loaded, setLoaded] = useState(!waitFor);
 
   useEffect(() => {
     const morph = reduceMotion ? 0 : sp.morphMs;
     if (!reduceMotion) p.set(withTiming(1, { duration: morph, easing: Easing.inOut(Easing.cubic) }));
-    fade.set(withDelay(morph + sp.holdMs, withTiming(0, { duration: sp.fadeMs })));
-    const done = setTimeout(onDone, morph + sp.holdMs + sp.fadeMs);
-    return () => clearTimeout(done);
+    // waitFor starts only once the morph has played, so it never competes with the animation's own pieces (D97).
+    const start = setTimeout(() => void waitFor?.().finally(() => setLoaded(true)), morph);
+    const hold = setTimeout(() => setHeld(true), morph + sp.holdMs);
+    return () => {
+      clearTimeout(start);
+      clearTimeout(hold);
+    };
     // Plays once, on mount.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // After the animation the wordmark stays until waitFor settles, then fades as before (D97).
+  useEffect(() => {
+    if (!held || !loaded) return;
+    fade.set(withTiming(0, { duration: sp.fadeMs }));
+    const done = setTimeout(onDone, sp.fadeMs);
+    return () => clearTimeout(done);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [held, loaded]);
 
   const layer = useAnimatedStyle(() => ({ opacity: fade.get() }));
   const headStyle = useAnimatedStyle(() => {
